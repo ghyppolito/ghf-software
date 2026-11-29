@@ -28,7 +28,10 @@ Checa:
      remoto (aviso), ref padrão com texto diferente (aviso). Sem o repositório (o CI, D15): um aviso
      por repositório, sem erro
   5. copy do LottoExpert respeita jogo responsável (mesma régua do PaywallCopyComplianceTest do app),
-     no publicado (PAGINAS_LOTTO) e nas fontes Astro (FONTES_LOTTO)
+     no publicado (PAGINAS_LOTTO) e nas fontes Astro (FONTES_LOTTO); e a régua de publicidade do
+     app 2.07.02 (COPY_PUBLICIDADE_LOTTO, WP-33: sem ROI, "especialista", conferência vendida como
+     do plano pago…), sem acento e sem caixa, só na copy de produto: FONTES_PUBLICIDADE_LOTTO por
+     linha, o HTML e o JSON-LD da Home e da landing (PAGINAS_PUBLICIDADE_LOTTO), nunca o texto legal
   6. .well-known/assetlinks.json é JSON válido com o package do LottoExpert
   7. toda página de PUBLICADAS existe em `dist/`; as chaves de `paginas` do mapa mais o convite são
      PUBLICADAS (regra xii); toda língua do mapa gerou a página (regra v); nada em `<código>/` para
@@ -239,7 +242,62 @@ COPY_PROIBIDA = [
     r"increase\w*\s+(your\s+)?(odds|chances)",
     r"guarantee\w*\s+(a\s+|your\s+)?(prize|win)",
 ]
+# Publicidade (WP-33, D36): a régua de compliance de publicidade do app 2.07.02, só na copy de
+# produto. A lista só cresce, como a de cima. Origem: ../lotto-expert em c6ed3e9b,
+# app/src/test/java/br/com/ghfsoftware/lottoexpert/ui/screens/AdScreensCopyComplianceTest.kt:606-612
+# (TERMOS_TRECHO, TERMOS_PALAVRA `roi` e `sorte`, exceções "Dia de Sorte" e "Mês de Sorte") e
+# ui/components/ConferenciaGratuitaCopyTest.kt (NOMES_ANTIGOS_DO_RESUMO; a conferência é de todos,
+# não do plano pago), mais o equivalente em inglês. Ficam fora, por decisão: "lucro"/"profit" (D36 b1,
+# ressalva de jogo responsável do fechamento), "retorno simulado" (D69 do app: só o painel reprova) e
+# "algoritmo" (só nas saídas do app, D73). Comparação sem acento e sem caixa (normaliza_publicidade).
+# Não lê o texto legal (src/content/legal/, src/i18n/legal.ts): o espelho do app diz "conferência
+# automática" e "algoritmo", e o site não o redige.
+COPY_PUBLICIDADE_LOTTO = [
+    r"\broi\b",
+    r"especialista", r"expert algorithm",
+    r"apostador", r"bettor",
+    r"fezinha",
+    r"boa sorte", r"good luck",
+    r"dezenas quentes", r"hot numbers",
+    r"resumo da conferencia", r"resumo de acertos",
+    r"jogar agora", r"qual sua aposta", r"divida a sorte",
+    r"\bsorte\b",  # depois de apagar "dia de sorte" e "mes de sorte" (EXCECOES_SORTE)
+]
+EXCECOES_SORTE = r"\b(dia|mes) de sorte\b"
+# A conferência vendida como do plano pago: "Pro"/"Premium" e "confer…/check… autom…" na mesma
+# frase, nas duas ordens. `{SEP}` é o que não fecha a frase (no HTML, também não cruza tag).
+PUBLICIDADE_FRASE = [
+    r"\b(pro|premium)\b{SEP}{{0,80}}(confer|check)\w*{SEP}{{0,40}}autom",
+    r"(confer|check)\w*{SEP}{{0,80}}autom\w*{SEP}{{0,80}}\b(pro|premium)\b",
+]
+# A linha da tabela de planos com "Manual" no grátis e "Automátic…" no pago.
+PUBLICIDADE_TABELA = r"(confer|check|verification)\w*[^.;]{0,80}\bmanual\b[^.;]{0,80}autom"
+FONTES_PUBLICIDADE_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
+                            "src/i18n/lottoexpert.ts", "src/components/LottoExpert.astro",
+                            "src/i18n/apps.ts"]
+
+
+def normaliza_publicidade(texto):
+    """Sem acento (NFKD sem as marcas combinantes) e em minúsculas."""
+    return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c)).lower()
+
+
+def publicidade_lotto(texto, sep=r"[^.;]", tabela=True):
+    """(padrão, trecho) de cada termo de COPY_PUBLICIDADE_LOTTO, de PUBLICIDADE_FRASE e, com
+    `tabela`, de PUBLICIDADE_TABELA no texto. As exceções de `sorte` viram espaços do mesmo tamanho."""
+    t = normaliza_publicidade(texto)
+    t_sorte = re.sub(EXCECOES_SORTE, lambda m: " " * len(m.group(0)), t)
+    padroes = COPY_PUBLICIDADE_LOTTO + [f.format(SEP=sep) for f in PUBLICIDADE_FRASE]
+    padroes += [PUBLICIDADE_TABELA] if tabela else []
+    achados = []
+    for padrao in padroes:
+        for m in re.finditer(padrao, t_sorte):
+            achados.append((padrao, re.sub(r"\s+", " ", t_sorte[max(0, m.start() - 40): m.end() + 40]).strip()))
+    return achados
+
+
 PAGINAS_LOTTO = ["index.html", "lottoexpert.html", "lottoexpert-privacy.html", "lottoexpert-terms.html"]
+PAGINAS_PUBLICIDADE_LOTTO = [i18n.arquivo(l, x) for x in ("index.html", "lottoexpert.html") for l in linguas_de(x)]
 PAGINAS_LOTTO = ([i18n.arquivo(l, x) for x in PAGINAS_LOTTO for l in linguas_de(x)]
                  + ["lotto-expert/sweepstake-invite/lottoexpert-invite.html"])
 # Fontes das páginas do LottoExpert (src/): a régua roda sobre elas, lidas da raiz do repositório,
@@ -576,6 +634,29 @@ for rel, caminho in [(r, p(r)) for r in PAGINAS_LOTTO] + [(r, os.path.join(REPO,
                 # Trecho em volta do match: em dist/ a página sai minificada numa linha só.
                 trecho = re.sub(r"\s+", " ", linha[max(0, m.start() - 40): m.end() + 40]).strip()
                 erros.append(f"{rel}:{n}: copy fere jogo responsável (`{padrao}`): …{trecho}…")
+
+# Publicidade (COPY_PUBLICIDADE_LOTTO): fontes por linha; no HTML da Home e da landing, o texto sem
+# <script>/<style> (o JSON-LD é lido no §14), com a frase sem cruzar tag, e cada <tr> sem tags.
+for rel in FONTES_PUBLICIDADE_LOTTO:
+    caminho = os.path.join(REPO, rel)
+    if not os.path.exists(caminho):
+        erros.append(f"{rel}: fonte do LottoExpert em FONTES_PUBLICIDADE_LOTTO ausente — atualize a lista")
+        continue
+    for n, linha in enumerate(ler(caminho).splitlines(), 1):
+        for padrao, trecho in publicidade_lotto(linha):
+            erros.append(f"{rel}:{n}: copy fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
+for rel in PAGINAS_PUBLICIDADE_LOTTO:
+    if not os.path.exists(p(rel)):
+        continue  # o §7 já acusa a página ausente
+    html = re.sub(r"<(script|style)\b.*?</\1>", lambda m: "\n" * m.group(0).count("\n"), ler(p(rel)), flags=re.S | re.I)
+    for n, linha in enumerate(html.splitlines(), 1):
+        for padrao, trecho in publicidade_lotto(linha, sep=r"[^.;<>]", tabela=False):
+            erros.append(f"{rel}:{n}: copy fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
+    for m in re.finditer(r"<tr\b.*?</tr>", html, re.S | re.I):
+        n = html.count("\n", 0, m.start()) + 1
+        if re.search(PUBLICIDADE_TABELA, normaliza_publicidade(sem_tags(m.group(0)))):
+            erros.append(f"{rel}:{n}: copy fere a régua de publicidade do app (`{PUBLICIDADE_TABELA}`): "
+                         f"…{sem_tags(m.group(0)).strip()[:160]}…")
 
 # ------------------------------------------------------------ 6: assetlinks
 try:
@@ -1228,6 +1309,9 @@ for rel, c in sorted(cabecas.items()):
         for padrao in COPY_PROIBIDA:
             for m in re.finditer(padrao, texto, re.I):
                 erros.append(f"{rel}: JSON-LD fere jogo responsável (`{padrao}`): …{texto[max(0, m.start() - 40): m.end() + 40]}…")
+        if rel in PAGINAS_PUBLICIDADE_LOTTO:
+            for padrao, trecho in publicidade_lotto(texto):
+                erros.append(f"{rel}: JSON-LD fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
     app_pg = next((a for a in dados_apps.values() if a.get("pagina") == i18n.pagina_de(rel)[1]), None)
     erros.extend(regras_apps.confere_adr009(rel, ler(p(rel)), app_pg if JSONLD_TIPO.get(rel) == "MobileApplication" else None,
                                             SITE, lambda r_: os.path.isfile(p(r_)), ano_fundacao))
