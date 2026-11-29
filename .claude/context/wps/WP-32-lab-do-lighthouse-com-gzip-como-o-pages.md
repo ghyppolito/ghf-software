@@ -2,7 +2,7 @@
 id: WP-32
 titulo: O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega
 area: infra
-status: todo
+status: doing
 depende_de: []
 adr: []
 spec: ""
