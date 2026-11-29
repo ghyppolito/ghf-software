@@ -7,10 +7,10 @@
 
 ## 1. Onde parei
 
-- Mesclados pelo usuário na integração: #54/#55 (WP-30 revisão visual, WP-10 fatia 9 parcial, WP-27/29/31/32 escritos), #58 (WP-10 fatias 7–8, WP-26, WP-27; reparo, porque #56/#57 tinham sido mesclados em branches empilhadas), #59 (WP-28).
-- `done` nesta sessão: WP-30 (direção em `design/REVISAO-VISUAL.md` §7), WP-26 (termos e política do TopoWalk, ADR-010), WP-27 (termos do EclipseGo, `origemCommit` reancorado), WP-28 (termos do Pole Position, origem `../pole-position-app`). Escritos, `todo`: WP-29 (prévia do convite, D32), WP-31 (conteúdo SEO, D34), WP-32 (lab Lighthouse com gzip, emenda da D20).
-- **WP-10 `blocked`.** Fatias 1–8 e 10a entregues; **fatia 9 (LottoExpert) parcial**; 10b não começou.
-- **Próximo:** fila do `gen_estado.py`: WP-10 → WP-32 → …; WP-31 e WP-29 só depois do deploy único.
+- **WP-32 implementado e auditado** na branch `feat/wp-32-lighthouse-com-gzip` (`bcc112d`, status `doing`). Falta push e PR para `feat/wp-08-layout-unico`; com o job `lighthouse` verde vira `done`.
+- Triagem feita: `ORCAMENTO-LH-FOLGA-01` e `LANDING-HTML-PESO-01` resolvidos; `ORCAMENTO-LH-IMG-01` → WP-34; `APPS-TAG-LOTTO-01` → WP-33 (`apps.ts` entrou nos alvos); três `LH-GUARDA-*` em backlog.
+- WP-10 segue `blocked` (fatia 9 parcial, 10b não começou); WP-30, 26, 27, 28 `done`.
+- **Próximo da sequência:** WP-33 (D36 decidida). WP-31 e WP-29 só depois do deploy único.
 
 ## 2. Quebrado ou pela metade agora
 
