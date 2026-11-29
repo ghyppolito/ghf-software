@@ -2,9 +2,9 @@
 """Lighthouse no PR (WP-12, D20 B) — orçamento de desempenho sobre `dist/`.
 
 Só biblioteca padrão, de propósito; o `lighthouse` é o do lockfile (13.5.0 exato, `npx`). Serve
-`dist/` com o mesmo servidor da medição do WP-12 (`http.server`, sem gzip), roda o Lighthouse
-mobile (padrão: throttling simulado) N vezes em cada página de `tools/orcamento-lighthouse.json`
-e confere a mediana — a run do meio pela nota de performance, como na tabela do WP. Falha com
+`dist/` com `http.server`, com gzip nos tipos de texto, como o Pages (sem brotli; WP-32, emenda da
+D20), roda o Lighthouse mobile (padrão: throttling simulado) N vezes em cada página de
+`tools/orcamento-lighthouse.json` e confere a mediana — a run do meio pela nota de performance, como na tabela do WP. Falha com
 código 1 se encontrar erro.
 
 Regras (veredito do WP-12 §7):
@@ -13,16 +13,22 @@ Regras (veredito do WP-12 §7):
           reprovar); performance < 0,85; LCP > 3,0 s; CLS > 0,1; requisição a outra origem em
           qualquer run; bytes totais ou bytes de imagem acima do orçamento da página
   aviso — performance < 0,90; LCP > 2,5 s
+  erro  — documento, CSS ou JS da origem local com mais de 1 KB transferido sem compressão
+          (`transferSize` >= `resourceSize`): "lab sem compressão", em qualquer run, também com
+          `--medir`; sem isso, um handler que deixasse de comprimir voltaria a medir cru sem sinal
 A folga entre erro e aviso é a variação do runner (até 10 pontos nas páginas leves). Bytes e
 terceiros não variam entre runs: são eles que pegam a regressão de verdade.
 
-O orçamento em bytes é o medido no fechamento do WP-12 + 20%. Mudou uma página de propósito?
+O orçamento em bytes conta o transferido (`transferSize`, comprimido como o Pages entrega) e é o
+medido com gzip na recalibração do WP-32 + 20%. Mudou uma página de propósito?
 `--medir` imprime os bytes de cada uma; o novo número entra no JSON no mesmo PR.
 
 Uso: python3 tools/lighthouse.py [--raiz dist] [--runs 3] [--medir]
 """
 import functools
+import gzip
 import http.server
+import io
 import json
 import os
 import statistics
@@ -54,13 +60,70 @@ with open(ORCAMENTO, encoding="utf-8") as f:
 regras = orcamento["regras"]
 
 
-class Silencioso(http.server.SimpleHTTPRequestHandler):
+# Tipo comprimível decidido pela extensão, lista fixa: o mapa do `mimetypes` muda entre versões do
+# Python e lê `/etc/mime.types`, e o lab tem de medir igual no runner e na máquina local. O
+# `Content-Type` enviado continua o do `guess_type` do `SimpleHTTPRequestHandler`.
+COMPRIMIVEIS = (".html", ".css", ".js", ".mjs", ".json", ".xml", ".txt", ".svg", ".webmanifest")
+_gzip = {}  # caminho → corpo comprimido; `dist/` não muda durante a medição
+
+
+def aceita_gzip(cabecalho):
+    for token in (cabecalho or "").split(","):
+        nome, _, params = token.strip().partition(";")
+        if nome.strip().lower() != "gzip":
+            continue
+        q = 1.0
+        for par in params.split(";"):
+            chave, _, valor = par.strip().partition("=")
+            if chave.strip().lower() == "q":
+                try:
+                    q = float(valor)
+                except ValueError:
+                    q = 0.0
+        if q > 0:
+            return True
+    return False
+
+
+class ComGzip(http.server.SimpleHTTPRequestHandler):
+    """Serve como o Pages: gzip nos tipos de texto quando o pedido aceita; o resto, byte a byte."""
+
     def log_message(self, *args):
         pass
 
+    def send_head(self):
+        if not aceita_gzip(self.headers.get("Accept-Encoding")):
+            return super().send_head()
+        caminho = self.translate_path(self.path)
+        if os.path.isdir(caminho):
+            # Só diretório com `/` final (a Home é `/`); sem a barra, o pai responde o 301.
+            if not urlsplit(self.path).path.endswith("/"):
+                return super().send_head()
+            caminho = os.path.join(caminho, "index.html")
+        if not caminho.endswith(COMPRIMIVEIS) or not os.path.isfile(caminho):
+            # Imagem, fonte, 404 e diretório sem índice saem como no `SimpleHTTPRequestHandler`,
+            # sem `Vary`: o `transferSize` soma os cabeçalhos e `bytes_imagem` não pode mudar.
+            return super().send_head()
+        corpo = _gzip.get(caminho)
+        if corpo is None:
+            with open(caminho, "rb") as f:
+                corpo = _gzip[caminho] = gzip.compress(f.read(), compresslevel=6, mtime=0)
+        # Sempre 200, sem olhar If-Modified-Since: o Lighthouse abre um perfil limpo por run e a
+        # resposta comprimida não é a do arquivo em disco, então o 304 do pai não se aplica. Range
+        # não é implementado (o pai também não implementa).
+        self.send_response(200)
+        self.send_header("Content-type", self.guess_type(caminho))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Last-Modified", self.date_time_string(int(os.path.getmtime(caminho))))
+        self.end_headers()
+        # O `do_HEAD` do pai fecha o objeto sem copiar; o `do_GET` copia: os cabeçalhos são os mesmos.
+        return io.BytesIO(corpo)
+
 
 servidor = http.server.ThreadingHTTPServer(
-    ("127.0.0.1", 0), functools.partial(Silencioso, directory=os.path.abspath(raiz)))
+    ("127.0.0.1", 0), functools.partial(ComGzip, directory=os.path.abspath(raiz)))
 threading.Thread(target=servidor.serve_forever, daemon=True).start()
 origem = f"http://127.0.0.1:{servidor.server_address[1]}"
 
@@ -131,6 +194,14 @@ with tempfile.TemporaryDirectory() as tmp:
                             and not r["url"].startswith(origem + "/")})
         for u in terceiros:
             erros.append(f"{caminho}: requisição a outra origem — {u} (ADR-006)")
+        crus = sorted({r["url"] for rel in relatorios
+                       for r in rel["audits"]["network-requests"]["details"]["items"]
+                       if r.get("resourceType") in ("Document", "Stylesheet", "Script")
+                       and r["url"].startswith(origem + "/")
+                       and r.get("resourceSize", 0) > 1024
+                       and r.get("transferSize", 0) >= r.get("resourceSize", 0)})
+        for u in crus:
+            erros.append(f"{caminho}: lab sem compressão — {u[len(origem):]} saiu sem gzip (WP-32)")
         if not medir:
             if total > pagina["bytes_total"]:
                 erros.append(f"{caminho}: {total} bytes no total > orçamento {pagina['bytes_total']}")
