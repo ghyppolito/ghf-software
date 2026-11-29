@@ -2,7 +2,7 @@
 id: WP-32
 titulo: O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega
 area: infra
-status: doing
+status: done
 depende_de: []
 adr: []
 spec: ""
@@ -161,3 +161,5 @@ Se o workflow precisar mudar, parar e reportar.
   `ORCAMENTO-LH-IMG-01` → WP-34; `LH-GUARDA-SEM-RESOURCESIZE-01`, `LH-GUARDA-LIMIAR-CABECALHO-01`,
   `LH-GUARDA-SCRIPT-NAO-EXERCIDA-01` → backlog (WP de manutenção do lab, via `/novo-wp`);
   `APPS-TAG-LOTTO-01` → WP-33.
+
+**CI (2026-11-29):** job `lighthouse` verde no PR #37 depois do merge do #62 (`6608fbc`), run 46306923527: "✅ orçamento cumprido", perf 100 nas 9 páginas. WP fechado (`done`).
