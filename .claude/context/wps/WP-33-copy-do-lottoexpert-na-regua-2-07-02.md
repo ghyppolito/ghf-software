@@ -2,7 +2,7 @@
 id: WP-33
 titulo: A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-007]
 spec: ""
