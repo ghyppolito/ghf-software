@@ -17,18 +17,32 @@
 //   premiação mínima", que a landing não usa), ASO:41 (mais os
 //   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Pro na landing (o texto legal não muda).
 //   Scanner e prestação de contas ainda sem captura (D26): só texto, sem placeholder.
-// - `todas`: LT `feat16_*` e FC:43-44 (Teimosinha), LC:82-87 e ASO:43 (conferência), ASO:45
-//   (resultados), ASO:47 e LC:88-93 (Meu Desempenho), LT `feat12_*` (backup).
+// - `todas`: LT `feat16_*` e FC:43-44 (Teimosinha), LC:82-87 e APP:102@c6ed3e9b (conferência:
+//   "Vincule cada jogo a um concurso." de LC:82-87 + P2, "Premium" trocado por "Pro"; WP-33, D36 a1),
+//   ASO:45 (resultados), APP:117@c6ed3e9b (Meu Desempenho, com "inclusive dos seus bolões" e a amostra
+//   desfocada que já estavam aqui; WP-33), LT `feat12_*` (backup). APP = ../lotto-expert,
+//   app/src/main/java/br/com/ghfsoftware/lottoexpert/ui/components/PaywallBottomSheet.kt.
+// - O ASO deixou de ser origem das frases da conferência, do Meu Desempenho e da tabela (WP-33): está
+//   parado em c7f11f0a (2026-08-08), antes da régua de publicidade do app 2.07.00–2.07.02
+//   (LOTTO-ASO-DESATUALIZADO-2-07-01, no repositório do app). A origem é o código do app.
 // - `prova`: ASO:62 e LC:36; LC:47; ASO:63 e ASO:72.
 // - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; preços e textos de ASO:68-72; a nota
 //   de idade de TERMOS (pt:34, en:33); a tabela é a `price_*` de LT, "Premium" trocado por "Pro",
 //   com a linha do fechamento (8 modalidades) e a da Teimosinha (FC:43-44; TEIMOSINHA-FORA-DA-TABELA-01).
+//   Conferência e resumo (WP-33): a conferência é de todos (LottoExpertContent.md:17 @7826e93e); a
+//   linha usa o nome do item de `todas` ("Conferência dos Jogos" / "Ticket Checking"). "Resumo do
+//   Sorteio por Notificação" é APP:101@c6ed3e9b, o nome do perk em
+//   domain/journey/PremiumJourney.kt:61@c6ed3e9b; "Meu Desempenho (Gastos, Prêmios e Evolução)" é
+//   APP:158@c6ed3e9b. As três em Title Case, como as outras linhas (decisão do usuário, 2026-11-29).
+//   `principais` acompanha a linha nova (índice 5).
 // - `privacidade`: LC:35, "Premium" trocado por "Pro".
 // - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais com "Premium" trocado por "Pro".
 // - `aviso`: ASO:74.
 //
 // Jogo responsável: tools/check_site.py §5 (COPY_PROIBIDA) lê este arquivo (FONTES_LOTTO). A regra
 // é por linha: frase com "garant"/"guarantee" fica numa linha só.
+// Publicidade: o §5 também aplica a este arquivo, por linha, a régua do app 2.07.02
+// (COPY_PUBLICIDADE_LOTTO, WP-33; termos e motivos na lista, em tools/check_site.py).
 import type { Idioma } from './idiomas';
 import type { ConteudoApp } from './landing';
 
@@ -41,7 +55,7 @@ export const lottoexpert = {
     resumo: {
       tag: 'Estatística & OCR',
       descricao:
-        'Engenharia estatística para loterias com motor combinatório offline, scanner de bilhetes via OCR, gestão de bolões e simulação de ROI histórico.',
+        'Engenharia estatística para loterias com motor combinatório offline, scanner de bilhetes via OCR e gestão de bolões.',
       curta: 'Análise matemática e fechamentos offline.',
     },
     hero: {
@@ -91,7 +105,7 @@ export const lottoexpert = {
           {
             nome: 'Conferência dos jogos',
             descricao:
-              'Vincule cada jogo a um concurso. No plano gratuito você confere manualmente; no Pro, a conferência é automática após o sorteio, com notificação do resultado.',
+              'Vincule cada jogo a um concurso. O app já confere seus jogos sozinho, também na versão gratuita. No Pro, após cada sorteio chega uma notificação por loteria com os acertos e o valor do prêmio das suas participações, sem precisar abrir o app.',
           },
           {
             nome: 'Resultados oficiais',
@@ -106,7 +120,7 @@ export const lottoexpert = {
           {
             nome: 'Meu Desempenho',
             descricao:
-              'Painel financeiro com total apostado, prêmios, saldo real e ROI, inclusive dos seus bolões. O plano gratuito mostra uma amostra desfocada.',
+              'Quanto você gastou e recebeu: evolução mensal e desempenho por loteria, inclusive dos seus bolões — cresce a cada concurso registrado. O plano gratuito mostra uma amostra desfocada.',
             etiqueta: { texto: 'Pro', pro: true },
           },
           {
@@ -163,14 +177,15 @@ export const lottoexpert = {
         colGratis: 'Grátis',
         colPago: 'Pro',
         colPagoSub: 'Mensal · Anual · Vitalício',
-        principais: [0, 1, 2, 3, 4, 5, 14, 18],
+        principais: [0, 1, 2, 3, 4, 5, 6, 15, 19],
         linhas: [
           ['Loterias Básicas (Mega-Sena/Lotofácil)', 'Incluído', 'Incluído'],
           ['Gerador para todas as loterias (9 modalidades)', 'Não incluído', 'Incluído'],
           ['Fechamento com garantia (8 modalidades)', 'Não incluído', 'Incluído'],
           ['Scanner de Bilhetes (OCR)', '3 capturas de teste', 'Ilimitado'],
-          ['Conferência das Participações', 'Manual', 'Automática pós-sorteio'],
-          ['Dashboard "Meu Desempenho" (ROI & Saldo)', 'Amostra desfocada', 'Análise Completa'],
+          ['Conferência dos Jogos', 'Automática', 'Automática'],
+          ['Resumo do Sorteio por Notificação', 'Não incluído', 'Incluído'],
+          ['Meu Desempenho (Gastos, Prêmios e Evolução)', 'Amostra desfocada', 'Análise Completa'],
           ['Estratégias Salvas (Presets)', '1 Preset', 'Ilimitados'],
           ['Alertas Inteligentes (Limiar & Dezenas)', 'Não incluído', 'Incluído'],
           ['Backtesting Histórico', 'Não incluído', 'Incluído'],
@@ -227,7 +242,7 @@ export const lottoexpert = {
     resumo: {
       tag: 'Statistics & OCR',
       descricao:
-        'Statistical engineering for lotteries featuring an offline combinatorial engine, OCR ticket scanner, sweepstakes management, and historical ROI simulation.',
+        'Statistical engineering for lotteries featuring an offline combinatorial engine, OCR ticket scanner and sweepstakes management.',
       curta: 'Mathematical analysis and offline lotto wheels.',
     },
     hero: {
@@ -277,7 +292,7 @@ export const lottoexpert = {
           {
             nome: 'Ticket checking',
             descricao:
-              'Link each ticket to a draw. On the free plan you check manually; on Pro, checking is automatic after the draw, with a result notification.',
+              'Link each ticket to a draw. The app already checks your tickets on its own, on the free version too. On Pro, after each draw a notification arrives for each lottery with the matched numbers and the prize amount of your entries, without having to open the app.',
           },
           {
             nome: 'Official results',
@@ -292,7 +307,7 @@ export const lottoexpert = {
           {
             nome: 'My Performance',
             descricao:
-              'Financial dashboard with total wagered, prizes, real balance and ROI, including your sweepstakes. The free plan shows a blurred sample.',
+              'How much you spent and received: monthly evolution and performance by lottery, including your sweepstakes — it grows with each draw you record. The free plan shows a blurred sample.',
             etiqueta: { texto: 'Pro', pro: true },
           },
           {
@@ -349,14 +364,15 @@ export const lottoexpert = {
         colGratis: 'Free',
         colPago: 'Pro',
         colPagoSub: 'Monthly · Annual · Lifetime',
-        principais: [0, 1, 2, 3, 4, 5, 14, 18],
+        principais: [0, 1, 2, 3, 4, 5, 6, 15, 19],
         linhas: [
           ['Basic Lotteries (Mega-Sena/Lotofácil)', 'Included', 'Included'],
           ['Generator for all lotteries (9 modalities)', 'Not included', 'Included'],
           ['Wheeling with guarantee (8 modalities)', 'Not included', 'Included'],
           ['Ticket Scanner (OCR)', '3 test captures', 'Unlimited'],
-          ['Participation Verification', 'Manual', 'Automatic post-draw'],
-          ['"My Performance" Dashboard (ROI & Balance)', 'Blurred sample', 'Full Analysis'],
+          ['Ticket Checking', 'Automatic', 'Automatic'],
+          ['Draw Summary by Notification', 'Not included', 'Included'],
+          ['My Performance (Spending, Prizes and Evolution)', 'Blurred sample', 'Full Analysis'],
           ['Saved Strategies (Presets)', '1 Preset', 'Unlimited'],
           ['Smart Alerts (Threshold & Numbers)', 'Not included', 'Included'],
           ['Historical Backtesting', 'Not included', 'Included'],

@@ -2,7 +2,7 @@
 id: WP-33
 titulo: A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -181,3 +181,58 @@ publicidade.
 - Os critérios também diferem: a copy se prova por `check_site.py`; o tema claro se prova pela
   luminância e pelo olho do usuário.
 - Os dois tocam `src/i18n/lottoexpert.ts`: o WP-34 só nos `alt`. Quem entrar depois rebaseia.
+
+---
+
+## Estado (2026-11-29): implementado e auditado, falta o relato do navegador
+
+Commits: `57ae4dd` (início), `d92332b` (implementação), `feaaacf` (correções da auditoria). Status
+`doing` porque `visual: true` e o usuário ainda não reportou o que viu. Vai ao ar no deploy único (D36 (d)).
+
+**Veredito do `site-arquiteto`:** APROVADO. Origem `@c6ed3e9b` (2.07.02, ancestral de `origin/develop`
+`223f5ffb`, sem diff em `app/src/main`): `PaywallBottomSheet.kt:101`, `:102`, `:117`, `:158`,
+`PremiumJourney.kt:61` e `LottoExpertContent.md:17@7826e93e`. `site-ux` (DESENHAR) dispensado: sem
+componente nem token novo.
+
+**Prova vermelho para verde:**
+- Com a copy antiga, a regra deu 18 erros (pt e en: `lottoexpert.ts:44,94,109,172,173,230,280,295,358,359`
+  e o HTML de pt e en). Depois da troca, verde.
+- Mutação frase a frase: todas as frases antigas falham.
+- Após o endurecimento da auditoria: a mutação dá 8 erros (fonte `:108`/`:295` frase, `:186`/`:373` tabela,
+  HTML pt e en). A injeção no `dist` de `<p>No <strong>Pro</strong>, a conferência é automática</p>` e a
+  de uma meta description reprovam. A sondagem de frases legítimas deu 0 falhas.
+- `PUBLICIDADE_FRASE`: as duas regex antigas foram trocadas por lookaheads, que são superconjunto (qualquer
+  ordem, sem limite de distância na frase). A cobertura só cresceu.
+
+**Tabela de planos:** 21 linhas em pt e en; `principais` = [0,1,2,3,4,5,6,15,19]; 9 na principal e 12 em
+"Ver tabela completa", sem repetição nem ausência.
+
+**Decisões do usuário durante a auditoria (2026-11-29, complemento da D36):**
+1. As linhas da tabela vindas do app usam Title Case como as demais, com o mesmo nome do item de `todas`:
+   "Conferência dos Jogos"/"Ticket Checking", "Resumo do Sorteio por Notificação"/"Draw Summary by
+   Notification", "Meu Desempenho (Gastos, Prêmios e Evolução)"/"My Performance (Spending, Prizes and Evolution)".
+2. O rótulo "Resumo do sorteio" fica (nome do app, WP-216), sem explicação no rótulo.
+3. "aposta(s)" no lugar de venda fica neste WP (nota para o app: `LOTTO-VOCAB-APOSTA-VENDA-01`).
+
+**`apps.ts`:** tag `v2.07.00`, `2026-11-26` (tag anotada, a mais nova; não há `v2.07.01` nem `v2.07.02`).
+
+**`/verify`:** build, `check_site.py` (28 páginas, 808 links), contrato, html-validate, unittest 43 e
+`test:css` 21/0 passaram. `lychee` não está instalado: **não verificado** (o CI cobre).
+
+**Auditoria:** `site-qa`, `site-seo-perf` e `site-ux` sem achado alto. SEO: `head` e JSON-LD idênticos à
+base; `/lottoexpert.html` +355 B cru / +184 B gzip (12033); en +73 B gzip; orçamento folgado.
+
+**Triagem:** `APPS-TAG-LOTTO-01` resolvido (`d92332b`); cinco notas em `achados-novos.md`
+(`LOTTO-VOCAB-APOSTA-VENDA-01`, `LOTTO-TAG-2-07-02-AUSENTE-01`, `COPY-PUBLICIDADE-SEM-UNITTEST-01`,
+`COPY-PUBLICIDADE-LACUNAS-01`, `COPY-PUBLICIDADE-FONTE-POR-LINHA-01`).
+
+**Falta (usuário), depois de `npm run build` e `python3 -m http.server 8080 -d dist`:**
+1. `/lottoexpert.html` e `/en/lottoexpert.html`, a 360 e 1280 px: em "Ver todas as funcionalidades",
+   "Conferência dos jogos"/"Ticket checking" e "Meu Desempenho"/"My Performance" com o texto novo, legíveis,
+   sem estourar.
+2. Tabela de planos a 360 px: 9 linhas na ordem Loterias, Gerador, Fechamento, Scanner, Conferência dos
+   Jogos (Automática/Automática), Resumo do Sorteio por Notificação (Não incluído/Incluído), Meu Desempenho
+   (Gastos, Prêmios e Evolução), Bolões Simultâneos, Backup; rolagem lateral com foco visível; "Ver tabela
+   completa" com 12 linhas.
+3. Home `/` e `/en/`: card do LottoExpert com v2.07.00 e 26/11/2026 (en: Nov 26, 2026).
+4. en sem nenhum trecho em pt.

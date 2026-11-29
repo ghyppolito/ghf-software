@@ -7,10 +7,10 @@
 
 ## 1. Onde parei
 
-- **WP-32 implementado e auditado** na branch `feat/wp-32-lighthouse-com-gzip` (`bcc112d`, status `doing`). Falta push e PR para `feat/wp-08-layout-unico`; com o job `lighthouse` verde vira `done`.
-- Triagem feita: `ORCAMENTO-LH-FOLGA-01` e `LANDING-HTML-PESO-01` resolvidos; `ORCAMENTO-LH-IMG-01` → WP-34; `APPS-TAG-LOTTO-01` → WP-33 (`apps.ts` entrou nos alvos); três `LH-GUARDA-*` em backlog.
-- WP-10 segue `blocked` (fatia 9 parcial, 10b não começou); WP-30, 26, 27, 28 `done`.
-- **Próximo da sequência:** WP-33 (D36 decidida). WP-31 e WP-29 só depois do deploy único.
+- **WP-33 implementado e auditado** na branch `feat/wp-33-copy-lottoexpert-2-07-02` (`57ae4dd`, `d92332b`, `feaaacf`; status `doing`: `visual: true`, falta o checklist do usuário no navegador, no WP). Falta push e PR para `feat/wp-08-layout-unico`; vai ao ar no deploy único, sem `/release` próprio.
+- Triagem: `APPS-TAG-LOTTO-01` resolvido; cinco notas (`LOTTO-VOCAB-APOSTA-VENDA-01`, `LOTTO-TAG-2-07-02-AUSENTE-01`, três `COPY-PUBLICIDADE-*`). `lychee` não rodou localmente.
+- WP-32 segue na própria branch; WP-10 `blocked`; WP-30, 26, 27, 28 `done`.
+- **Próximo:** WP-34 espera as capturas do LottoExpert em tema claro (D35, do usuário).
 
 ## 2. Quebrado ou pela metade agora
 
@@ -31,6 +31,8 @@ Ambiente: nenhum emulador ligado; o servidor `python3 -m http.server 8080 -d dis
 ## 3. O que só o navegador prova (pendente)
 
 O usuário aprovou o visual de Home, landings e legais, mas **não reportou** o que segue. `python3 -m http.server 8080 -d dist`.
+
+**WP-33** (`/lottoexpert.html` e `/en/`, 360 e 1280 px): cartões "Conferência dos jogos" e "Meu Desempenho" legíveis; tabela de planos com 9 linhas na principal e 12 em "Ver tabela completa"; card do LottoExpert na Home com v2.07.00 e 26/11/2026; en sem trecho em pt. Checklist completo no WP-33.
 
 **WP-30:**
 - foco por Tab nas 4 cores de acento (Home, landings, legais);
