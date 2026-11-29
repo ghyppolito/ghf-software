@@ -29,10 +29,12 @@
 // - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; preços e textos de ASO:68-72; a nota
 //   de idade de TERMOS (pt:34, en:33); a tabela é a `price_*` de LT, "Premium" trocado por "Pro",
 //   com a linha do fechamento (8 modalidades) e a da Teimosinha (FC:43-44; TEIMOSINHA-FORA-DA-TABELA-01).
-//   Conferência e resumo (WP-33): "Conferência das participações" é de todos (LottoExpertContent.md:17
-//   @7826e93e); "Resumo do sorteio por notificação" é APP:101@c6ed3e9b, o nome do perk em
-//   domain/journey/PremiumJourney.kt:61@c6ed3e9b; "Meu desempenho (gastos, prêmios e evolução)" é
-//   APP:158@c6ed3e9b. `principais` acompanha a linha nova (índice 5).
+//   Conferência e resumo (WP-33): a conferência é de todos (LottoExpertContent.md:17 @7826e93e); a
+//   linha usa o nome do item de `todas` ("Conferência dos Jogos" / "Ticket Checking"). "Resumo do
+//   Sorteio por Notificação" é APP:101@c6ed3e9b, o nome do perk em
+//   domain/journey/PremiumJourney.kt:61@c6ed3e9b; "Meu Desempenho (Gastos, Prêmios e Evolução)" é
+//   APP:158@c6ed3e9b. As três em Title Case, como as outras linhas (decisão do usuário, 2026-11-29).
+//   `principais` acompanha a linha nova (índice 5).
 // - `privacidade`: LC:35, "Premium" trocado por "Pro".
 // - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais com "Premium" trocado por "Pro".
 // - `aviso`: ASO:74.
@@ -181,9 +183,9 @@ export const lottoexpert = {
           ['Gerador para todas as loterias (9 modalidades)', 'Não incluído', 'Incluído'],
           ['Fechamento com garantia (8 modalidades)', 'Não incluído', 'Incluído'],
           ['Scanner de Bilhetes (OCR)', '3 capturas de teste', 'Ilimitado'],
-          ['Conferência das participações', 'Automática', 'Automática'],
-          ['Resumo do sorteio por notificação', 'Não incluído', 'Incluído'],
-          ['Meu desempenho (gastos, prêmios e evolução)', 'Amostra desfocada', 'Análise Completa'],
+          ['Conferência dos Jogos', 'Automática', 'Automática'],
+          ['Resumo do Sorteio por Notificação', 'Não incluído', 'Incluído'],
+          ['Meu Desempenho (Gastos, Prêmios e Evolução)', 'Amostra desfocada', 'Análise Completa'],
           ['Estratégias Salvas (Presets)', '1 Preset', 'Ilimitados'],
           ['Alertas Inteligentes (Limiar & Dezenas)', 'Não incluído', 'Incluído'],
           ['Backtesting Histórico', 'Não incluído', 'Incluído'],
@@ -368,9 +370,9 @@ export const lottoexpert = {
           ['Generator for all lotteries (9 modalities)', 'Not included', 'Included'],
           ['Wheeling with guarantee (8 modalities)', 'Not included', 'Included'],
           ['Ticket Scanner (OCR)', '3 test captures', 'Unlimited'],
-          ['Participation verification', 'Automatic', 'Automatic'],
-          ['Draw summary by notification', 'Not included', 'Included'],
-          ['My performance (spending, prizes and evolution)', 'Blurred sample', 'Full Analysis'],
+          ['Ticket Checking', 'Automatic', 'Automatic'],
+          ['Draw Summary by Notification', 'Not included', 'Included'],
+          ['My Performance (Spending, Prizes and Evolution)', 'Blurred sample', 'Full Analysis'],
           ['Saved Strategies (Presets)', '1 Preset', 'Unlimited'],
           ['Smart Alerts (Threshold & Numbers)', 'Not included', 'Included'],
           ['Historical Backtesting', 'Not included', 'Included'],

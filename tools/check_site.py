@@ -149,6 +149,7 @@ import re
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
+from html import unescape as desescapa_html
 from html.parser import HTMLParser
 
 sys.dont_write_bytecode = True  # importar sync_legal não deixa tools/__pycache__ no repositório
@@ -262,16 +263,35 @@ COPY_PUBLICIDADE_LOTTO = [
     r"resumo da conferencia", r"resumo de acertos",
     r"jogar agora", r"qual sua aposta", r"divida a sorte",
     r"\bsorte\b",  # depois de apagar "dia de sorte" e "mes de sorte" (EXCECOES_SORTE)
+    r"play now", r"what['’]?s your bet", r"share the luck",
+    r"\bluck(y)?\b",  # o par en de `sorte`; o nome da loteria fica em português ("Dia de Sorte")
 ]
-EXCECOES_SORTE = r"\b(dia|mes) de sorte\b"
-# A conferência vendida como do plano pago: "Pro"/"Premium" e "confer…/check… autom…" na mesma
-# frase, nas duas ordens. `{SEP}` é o que não fecha a frase (no HTML, também não cruza tag).
+EXCECOES_SORTE = r"\b(dia|mes)[\s-]+de[\s-]+sorte\b"
+# A conferência vendida como do plano pago, por frase (o texto partido em `.` e `;`; no HTML, cada
+# bloco sem tags, publicidade_html): "Pro"/"Premium"/"plano pago", "confer…/check…" e "autom…" na
+# mesma frase, em qualquer ordem; o plano pago que confere ("Premium confere", "No Pro, o app confere"); e a
+# exclusividade falsa ("só no Pro", "only on Pro", "Pro-only", "exclusiva do Pro") em frase que fala
+# da conferência. As formas são as `formasProibidas` do ConferenciaGratuitaCopyTest (c6ed3e9b),
+# com "Pro" ao lado de "Premium" e o equivalente em inglês.
 PUBLICIDADE_FRASE = [
-    r"\b(pro|premium)\b{SEP}{{0,80}}(confer|check)\w*{SEP}{{0,40}}autom",
-    r"(confer|check)\w*{SEP}{{0,80}}autom\w*{SEP}{{0,80}}\b(pro|premium)\b",
+    r"^(?=.*(\b(pro|premium)\b|plano\s+pago|paid\s+plan))(?=.*(confer|check))(?=.*autom)",
+    r"\b(pro|premium)\s+(confere|checks)\b",
+    r"\b(no|on)\s+(o\s+|the\s+)?(pro|premium)\s*,?\s*(o\s+app\s+confere|the\s+app\s+checks)",
+    r"^(?=.*(confer|\bavis))(?=.*\b(so|apenas)\s+(o\s+|no\s+)?(pro|premium)\b)",
+    r"^(?=.*confer)(?=.*exclusiv\w*\s+(do|no|para\s+o)\s+(plano\s+)?(pro|premium|pago)\b)",
+    r"^(?=.*check)(?=.*(\bonly\s+(on\s+|in\s+|with\s+)?(pro|premium)\b|\b(pro|premium)[\s-]+(only|exclusive)\b"
+    r"|\bexclusive\s+to\s+(pro|premium)\b))",
 ]
-# A linha da tabela de planos com "Manual" no grátis e "Automátic…" no pago.
-PUBLICIDADE_TABELA = r"(confer|check|verification)\w*[^.;]{0,80}\bmanual\b[^.;]{0,80}autom"
+# "Conferência automática" como nome de benefício (célula da tabela, `nome` de item, título): o texto
+# que começa com ela. `{INICIO}` é o que abre o nome em cada fonte (o lead, que a diz no meio da
+# frase, passa).
+PUBLICIDADE_NOME = r"{INICIO}(conferencia\s+automatica|automatic\s+(result\s+)?check)"
+INICIO_FONTE = r"(\bnome\s*:\s*|[\[,]\s*)['\"`]\s*"  # `nome: '…'` e célula `['…', …]` dos .ts
+INICIO_JSON = r"(:\s*|[\[,]\s*)\"\s*"
+INICIO_BLOCO = r"^\s*"
+# A linha da tabela de planos com "Manual" (ou "Não automática") no grátis e "Automátic…" no pago.
+PUBLICIDADE_TABELA = (r"(confer|check|verification)\w*[^.;]{0,80}\b(manual(ly|mente)?|(nao|not)\s+autom\w*)\b"
+                      r"[^.;]{0,80}autom")
 FONTES_PUBLICIDADE_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
                             "src/i18n/lottoexpert.ts", "src/components/LottoExpert.astro",
                             "src/i18n/apps.ts"]
@@ -282,18 +302,64 @@ def normaliza_publicidade(texto):
     return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c)).lower()
 
 
-def publicidade_lotto(texto, sep=r"[^.;]", tabela=True):
-    """(padrão, trecho) de cada termo de COPY_PUBLICIDADE_LOTTO, de PUBLICIDADE_FRASE e, com
-    `tabela`, de PUBLICIDADE_TABELA no texto. As exceções de `sorte` viram espaços do mesmo tamanho."""
+def publicidade_lotto(texto, tabela=True, inicio=INICIO_FONTE):
+    """(padrão, trecho) de cada termo de COPY_PUBLICIDADE_LOTTO, de PUBLICIDADE_FRASE (por frase),
+    de PUBLICIDADE_NOME (com `inicio`) e, com `tabela`, de PUBLICIDADE_TABELA no texto. As exceções
+    de `sorte` viram espaços do mesmo tamanho."""
     t = normaliza_publicidade(texto)
     t_sorte = re.sub(EXCECOES_SORTE, lambda m: " " * len(m.group(0)), t)
-    padroes = COPY_PUBLICIDADE_LOTTO + [f.format(SEP=sep) for f in PUBLICIDADE_FRASE]
+    padroes = COPY_PUBLICIDADE_LOTTO + [PUBLICIDADE_NOME.format(INICIO=inicio)]
     padroes += [PUBLICIDADE_TABELA] if tabela else []
     achados = []
     for padrao in padroes:
         for m in re.finditer(padrao, t_sorte):
             achados.append((padrao, re.sub(r"\s+", " ", t_sorte[max(0, m.start() - 40): m.end() + 40]).strip()))
+    for frase in re.split(r"[.;]", t_sorte):
+        for padrao in PUBLICIDADE_FRASE:
+            if re.search(padrao, frase, re.S):
+                achados.append((padrao, re.sub(r"\s+", " ", frase).strip()[:160]))
     return achados
+
+
+# Tags que não quebram o bloco de texto: "No <strong>Pro</strong>, a conferência…" é uma frase só.
+TAGS_INLINE = {"a", "abbr", "b", "bdi", "bdo", "cite", "code", "data", "dfn", "em", "i", "kbd", "mark",
+               "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr"}
+# Atributos com copy lida pelo usuário ou pela busca/compartilhamento (o <head>: description, og:*,
+# twitter:*; o <title> é bloco).
+ATRIBUTOS_COPY = r"\b(content|alt|title|aria-label|placeholder)\s*=\s*(\"[^\"]*\"|'[^']*')"
+
+
+def publicidade_html(html):
+    """(linha, texto, é_bloco) da copy do HTML: o texto de cada bloco, sem tags (as de TAGS_INLINE
+    não partem o bloco), e o valor de cada atributo de ATRIBUTOS_COPY. <script>/<style> e
+    comentários ficam fora (o JSON-LD é lido no §14)."""
+    html = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"),
+                  html, flags=re.S | re.I)
+    unidades, partes, inicio, pos = [], [], None, 0
+
+    def fecha():
+        nonlocal partes, inicio
+        texto = desescapa_html("".join(partes))
+        if texto.strip():
+            unidades.append((html.count("\n", 0, inicio) + 1, texto, True))
+        partes, inicio = [], None
+
+    for m in re.finditer(r"<(/?)([a-zA-Z][\w-]*)\b[^>]*>", html):
+        if html[pos:m.start()]:
+            inicio = pos if inicio is None else inicio
+            partes.append(html[pos:m.start()])
+        if m.group(2).lower() not in TAGS_INLINE:
+            fecha()
+        for a in re.finditer(ATRIBUTOS_COPY, m.group(0), re.I):
+            valor = desescapa_html(a.group(2)[1:-1])
+            if valor.strip():
+                unidades.append((html.count("\n", 0, m.start()) + 1, valor, False))
+        pos = m.end()
+    if html[pos:]:
+        inicio = pos if inicio is None else inicio
+        partes.append(html[pos:])
+    fecha()
+    return unidades
 
 
 PAGINAS_LOTTO = ["index.html", "lottoexpert.html", "lottoexpert-privacy.html", "lottoexpert-terms.html"]
@@ -635,8 +701,9 @@ for rel, caminho in [(r, p(r)) for r in PAGINAS_LOTTO] + [(r, os.path.join(REPO,
                 trecho = re.sub(r"\s+", " ", linha[max(0, m.start() - 40): m.end() + 40]).strip()
                 erros.append(f"{rel}:{n}: copy fere jogo responsável (`{padrao}`): …{trecho}…")
 
-# Publicidade (COPY_PUBLICIDADE_LOTTO): fontes por linha; no HTML da Home e da landing, o texto sem
-# <script>/<style> (o JSON-LD é lido no §14), com a frase sem cruzar tag, e cada <tr> sem tags.
+# Publicidade (COPY_PUBLICIDADE_LOTTO): fontes por linha; no HTML da Home e da landing, cada bloco
+# de texto sem tags e cada atributo de copy (publicidade_html; o JSON-LD é lido no §14), e cada <tr>
+# sem tags (PUBLICIDADE_TABELA).
 for rel in FONTES_PUBLICIDADE_LOTTO:
     caminho = os.path.join(REPO, rel)
     if not os.path.exists(caminho):
@@ -649,8 +716,8 @@ for rel in PAGINAS_PUBLICIDADE_LOTTO:
     if not os.path.exists(p(rel)):
         continue  # o §7 já acusa a página ausente
     html = re.sub(r"<(script|style)\b.*?</\1>", lambda m: "\n" * m.group(0).count("\n"), ler(p(rel)), flags=re.S | re.I)
-    for n, linha in enumerate(html.splitlines(), 1):
-        for padrao, trecho in publicidade_lotto(linha, sep=r"[^.;<>]", tabela=False):
+    for n, texto, bloco in publicidade_html(html):
+        for padrao, trecho in publicidade_lotto(texto, tabela=False, inicio=INICIO_BLOCO if bloco else r"(?!)"):
             erros.append(f"{rel}:{n}: copy fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
     for m in re.finditer(r"<tr\b.*?</tr>", html, re.S | re.I):
         n = html.count("\n", 0, m.start()) + 1
@@ -1310,7 +1377,7 @@ for rel, c in sorted(cabecas.items()):
             for m in re.finditer(padrao, texto, re.I):
                 erros.append(f"{rel}: JSON-LD fere jogo responsável (`{padrao}`): …{texto[max(0, m.start() - 40): m.end() + 40]}…")
         if rel in PAGINAS_PUBLICIDADE_LOTTO:
-            for padrao, trecho in publicidade_lotto(texto):
+            for padrao, trecho in publicidade_lotto(texto, inicio=INICIO_JSON):
                 erros.append(f"{rel}: JSON-LD fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
     app_pg = next((a for a in dados_apps.values() if a.get("pagina") == i18n.pagina_de(rel)[1]), None)
     erros.extend(regras_apps.confere_adr009(rel, ler(p(rel)), app_pg if JSONLD_TIPO.get(rel) == "MobileApplication" else None,
