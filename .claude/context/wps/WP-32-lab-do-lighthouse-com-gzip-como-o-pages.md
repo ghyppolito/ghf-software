@@ -2,7 +2,7 @@
 id: WP-32
 titulo: O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega
 area: infra
-status: todo
+status: doing
 depende_de: []
 adr: []
 spec: ""
@@ -111,3 +111,53 @@ Se o workflow precisar mudar, parar e reportar.
   deixam de ser comparáveis com os novos. A tabela do passo 5 é a nova linha de base.
 - Não esconde problema real: o CSS bloqueante continua bloqueante; o que muda é o custo estimado.
   Os achados de CSS (`CSS-ORCAMENTO-BYTES-01`) seguem com o WP-10.
+
+## Registro de execução (2026-11-29)
+
+**Estado:** implementado e auditado; `status: doing`. Só falta o CI do PR para `feat/wp-08-layout-unico`: quando o job `lighthouse` do `pr.yml` passar, o WP vira `done`. `visual: false`, nada para o usuário no navegador.
+
+- **Implementação:** `bcc112d`. A emenda da D20 já está em `decisoes.md` (2026-11-24).
+- **Passo 1** (`curl -sI -H 'Accept-Encoding: gzip, br'` contra `https://ghfsoftware.com`, `master`, site antigo, 2026-11-29):
+  `/` 200 `text/html` gzip, `vary: Accept-Encoding`, CL 12257; convite
+  `/lotto-expert/sweepstake-invite/lottoexpert-invite.html` 200 gzip, CL 4406;
+  `/.well-known/assetlinks.json` `application/json` gzip, CL 330; `/assets/GHFSoftware.png`
+  `image/png` sem codificação, com `vary`, CL 79307; 404 (`robots.txt`, `sitemap.xml`,
+  `favicon.ico`) `text/html` gzip, CL 787. `Accept-Encoding: br` sozinho em `/`: sem codificação,
+  CL 66273, então o Pages não serve brotli. CSS, JS, SVG, `.webmanifest`, `.woff2` e WebP não
+  existem no `master`: **suposição** (mesmo comportamento do HTML/JSON).
+  Gzip do Pages × Python nível 6 nos mesmos bytes: `/` 12257 × 11988 (lab −2,2%); convite 4406 × 4382
+  (−0,5%); assetlinks 330 × 330. Diferenças conscientes: o lab não manda `Vary` em imagem
+  (`bytes_imagem` igual); 404 por URL inexistente sai do pai sem gzip (não medido; `/404.html`
+  pedida direto sai comprimida).
+- **Passo 5** (3 runs, mediana, mesma máquina e commit). Nova linha de base; a do WP-12 fica histórica.
+
+| Página | LCP ms sem→com | FCP ms sem→com | perf sem→com | `bytes_total` sem→com | `bytes_imagem` (igual) | `bytes_total` antigo→novo (orçamento) |
+|---|---|---|---|---|---|---|
+| `/` | 1801→1352 | 1201→752 | 99→100 | 155010→73930 | 17107 | 184844→88716 |
+| `/lottoexpert.html` | 2326→1728 | 1201→753 | 98→100 | 292776→201764 | 136365 | 325778→242117 |
+| `/topowalk.html` | 2327→1576 | 1202→751 | 98→100 | 280142→190815 | 126204 | 347899→228978 |
+| `/poleposition.html` | 2326→1576 | 1201→751 | 98→100 | 304220→219647 | 157407 | 363833→263576 |
+| `/eclipsego.html` | 1952→1426 | 1202→751 | 99→100 | 182729→106898 | 44418 | 248687→128278 |
+| `/lottoexpert-privacy.html` | 1876→1500 | 1201→900 | 99→100 | 174451→80180 | 9696 | 213521→96216 |
+| `/lottoexpert-terms.html` | 1576→1351 | 1201→751 | 100→100 | 153342→74089 | 9696 | 187592→88907 |
+| `/eclipsego-privacy.html` | 1726→1351 | 1201→751 | 100→100 | 142573→70277 | 8661 | 178482→84332 |
+| `/404.html` | 1802→1352 | 1202→752 | 99→100 | 129554→66712 | 14601 | 170175→80054 |
+
+  `bytes_imagem` medido igual sem e com gzip nas 9 páginas; `transferSize` total idêntico nas 3 runs
+  de cada página. Recalibração autorizada pelo usuário em 2026-11-29 (questionário da sessão):
+  `bytes_total` = medido com gzip + 20% (arredondado), `bytes_imagem` mantido.
+- **Mediana de `/lottoexpert.html` com gzip:** Document `transferSize` 12122 < `resourceSize` 55148;
+  Stylesheet `/_astro/Footer.uLuVIJ-0.css` 12437 < 60048.
+- **Mutação:** handler trocado por `SimpleHTTPRequestHandler`, `--runs 1`: rc=1, 18 erros (documento e
+  CSS em cada página), ex. "/lottoexpert.html: lab sem compressão — /lottoexpert.html saiu sem gzip
+  (WP-32)". Restaurado, não comitado.
+- **Rodada final com o orçamento novo:** `python3 tools/lighthouse.py --raiz dist` rc=0, "✅ orçamento
+  cumprido", performance 100 nas 9.
+- **`dist/` idêntico antes e depois** (121 arquivos, sha256); contrato byte a byte passa;
+  `check_site.py` "✅ site consistente"; `/verify` passou (lychee não instalado: **não verificado**).
+- **Auditoria:** `site-qa` sem achado alto/médio no código (bordas conferidas em harness: querystring,
+  HEAD, traversal, 301/404, Range, `Accept-Encoding` com q); `site-seo-perf`: gate fiel, margem adequada.
+- **Triagem:** `ORCAMENTO-LH-FOLGA-01` e `LANDING-HTML-PESO-01` resolvidos. Novos, roteados:
+  `ORCAMENTO-LH-IMG-01` → WP-34; `LH-GUARDA-SEM-RESOURCESIZE-01`, `LH-GUARDA-LIMIAR-CABECALHO-01`,
+  `LH-GUARDA-SCRIPT-NAO-EXERCIDA-01` → backlog (WP de manutenção do lab, via `/novo-wp`);
+  `APPS-TAG-LOTTO-01` → WP-33.

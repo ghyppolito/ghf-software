@@ -119,7 +119,7 @@ pago, deixa de prometer ROI e passa a chamar o benefício pago de "Resumo do sor
 de `../lotto-expert` em `c6ed3e9b`, `ConferenciaGratuitaCopyTest.kt:591-640`,
 `AdScreensCopyComplianceTest.kt:1-40` e `:602-630` e `PaywallBottomSheet.kt:44-165`.
 
-**Arquivos-alvo:** `src/i18n/lottoexpert.ts` e `tools/check_site.py`. Se a D36 (a1) acrescentar uma
+**Arquivos-alvo:** `src/i18n/lottoexpert.ts`, `tools/check_site.py` e `src/i18n/apps.ts` (só `tag` e `atualizadoEm` do LottoExpert, achado `APPS-TAG-LOTTO-01`: usar a tag mais recente existente no pré-voo). Se a D36 (a1) acrescentar uma
 linha à tabela, também os índices `principais` do mesmo arquivo (`:166` pt, `:352` en). Nada em `src/content/legal/`,
 `public/` ou `tools/contrato.sha256`.
 

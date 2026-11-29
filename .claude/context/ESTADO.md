@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**34 WPs** · 21 concluídos · 0 em andamento
+**34 WPs** · 21 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -25,7 +25,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | # | WP | Status | Nota |
 |---|---|---|---|
 | 1 | [WP-10 — A home e as landings de app seguem o sistema visual do handoff](wps/WP-10-redesign-com-o-handoff.md) | `blocked` | redesign da home e das landings de app com o handoff: hierarquia por app, anatomia única de landing, página legal legível. L, depois do WP-06 e WP-08 |
-| 2 | [WP-32 — O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | `todo` | lab do Lighthouse com gzip, como o Pages (emenda da D20); recalibra `bytes_total` com o transferido comprimido antes da fatia 10b do WP-10. S, risco médio (gate de CI); sai de `feat/wp-08-layout-unico` |
+| 2 | [WP-32 — O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | `doing` | lab do Lighthouse com gzip, como o Pages (emenda da D20); recalibra `bytes_total` com o transferido comprimido antes da fatia 10b do WP-10. S, risco médio (gate de CI); sai de `feat/wp-08-layout-unico` |
 | 3 | [WP-33 — A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista](wps/WP-33-copy-do-lottoexpert-na-regua-2-07-02.md) | `todo` | copy do LottoExpert na régua de publicidade do app 2.07.02 (D36 decidida: literal do app, 'Pro'): conferência deixa de ser vendida como paga, sem ROI; regra `COPY_PUBLICIDADE_LOTTO` no `check_site.py`. M, visual; sai de `feat/wp-08-layout-unico`, vai no deploy único |
 | 4 | [WP-34 — As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | `todo` | capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; espera as capturas do aparelho do usuário |
 | 5 | [WP-20 — Imagens de compartilhamento 1200×630 por página e twitter:card coerente](wps/WP-20-imagens-de-compartilhamento-1200x630.md) | `todo` | imagens de compartilhamento 1200×630 (D16 A): marca para home e legais, uma por app; sessão do usuário no Claude Design, depois `twitter:card` e `og:image:alt`. M, `visual`, antes do deploy único (D13) |
@@ -72,7 +72,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-29](wps/WP-29-imagem-de-previa-do-convite-do-bolao.md) | A prévia do convite do bolão mostra o LottoExpert 2.06.00 em 1200×630 | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `todo` |
 | [WP-30](wps/WP-30-revisao-visual-antes-do-deploy-unico.md) | O site tem direção visual própria, aprovada no navegador, antes do deploy único | design | L | medio | 🖥️ | — | ADR-001, ADR-006, ADR-007, ADR-008 | `done` |
 | [WP-31](wps/WP-31-conteudo-para-seo.md) | O site tem páginas de conteúdo que trazem busca nova para os apps | seo | M | medio | 🖥️ | — | ADR-001, ADR-005, ADR-007, ADR-009 | `todo` |
-| [WP-32](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega | infra | S | medio |  | — | — | `todo` |
+| [WP-32](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega | infra | S | medio |  | — | — | `doing` |
 | [WP-33](wps/WP-33-copy-do-lottoexpert-na-regua-2-07-02.md) | A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista | landing | M | medio | 🖥️ | — | ADR-007 | `todo` |
 | [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `todo` |
 

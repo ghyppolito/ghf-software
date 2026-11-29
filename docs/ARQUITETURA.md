@@ -135,7 +135,7 @@ redirecionamento (o Android App Links não segue redirect):
 | `tools/test_sem_polyfill.mjs` (`npm run test:css`) | o plugin `src/styles/sem-polyfill.mjs` (ADR-008 §7) tira os polyfills sem perder seletor nem `@property`, sobre `tools/fixtures/sem-polyfill/` (CSS cru do Tailwind e saída esperada) e casos em linha |
 | `tools/contrato.sha256` | convite, `public/.well-known/assetlinks.json`, `og:image` do convite e `CNAME` iguais ao publicado |
 | `tools/sync_legal.py` | o espelho legal está igual, atrás ou divergente do app (`--todos --check`) |
-| `tools/lighthouse.py` | orçamento de bytes e Lighthouse mobile contra `tools/orcamento-lighthouse.json` |
+| `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
 | `tools/gen_estado.py`, `tools/check_plano.py` | backlog (`.claude/context/ESTADO.md` gerado dos WPs) e consistência do plano |
 | html-validate (`.htmlvalidate.json`), lychee | HTML válido e links internos de `dist/` |
 
@@ -145,7 +145,7 @@ redirecionamento (o Android App Links não segue redirect):
   - `plano`: `gen_estado.py --check` e `tools/check_plano.py`;
   - `site`: `npm ci`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
     i18n e da lista de apps, contrato byte a byte, html-validate e lychee sobre `dist/`;
-  - `lighthouse`: build e `tools/lighthouse.py --raiz dist`.
+  - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages).
 - `.github/workflows/deploy.yml`, em push para `master` (e à mão): build, `tools/check_site.py`,
   conferência do `public/.well-known/assetlinks.json` e do contrato byte a byte, e publicação de `dist/` no
   GitHub Pages em modo "GitHub Actions" (variável `PAGES_VIA_ACTIONS`).
