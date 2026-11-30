@@ -2,7 +2,7 @@
 id: WP-35
 titulo: Logo da GHF inteiro, sem "since 1996" e legível no escuro
 area: design
-status: doing
+status: done
 depende_de: [WP-20]
 adr: [ADR-002, ADR-006, ADR-009]
 spec: docs/AVALIACAO.md
@@ -190,7 +190,7 @@ Fatia 1 no navegador (nav e rodapé, home pt e `/en/` a 360, 768 e 1280 px, land
 
 ## Estado (2026-11-30)
 
-Status `doing`. Fatias 1 e 2 **implementadas e aprovadas no navegador** em commits locais, sem push nem PR: `9687a0a` (logo inteiro, quadrado novo e
+Status `done` em 2026-11-30. **Mesclado** no PR #70 em `83efc7d` (commits `9687a0a`, `bfa91f0`, `1bf7bc7`) na integração. Fatias 1 e 2 **implementadas e aprovadas no navegador**: `9687a0a` (logo inteiro, quadrado novo e
 `image` do EclipseGo) e `bfa91f0` (correções da auditoria: `icone` ausente volta a acusar, caixa do símbolo conferida). Arte
 aprovada em 2026-11-30 (seção acima).
 
@@ -209,8 +209,14 @@ aprovada em 2026-11-30 (seção acima).
   com zoom de 300 %, uma landing, uma legal e o ícone da aba em `/`, `/en/` e `/404.html` nos temas claro e escuro, com o símbolo a
   49,3 px e sem filtro. Resposta literal: "Está ok".
 
-**Falta para `done`:** `lychee` (só o CI) e o CI do PR verdes. Depois do deploy, o teste de resultados avançados do Google
-(`Organization`, `MobileApplication`), não verificado.
+**CI:** o `pr.yml` só roda em PR e push para `develop`/`master`; o PR #70 mirou a integração e não o disparou. A prova veio do #37 em
+`83efc7d`: run 46477072474, `success` nos três jobs (plano, site com `lychee`, lighthouse). Cobre o `lychee` e o Lighthouse depois das
+correções.
+
+**Pós-deploy único, não verificado:** teste de resultados avançados do Google (`Organization`, `MobileApplication`). Não há `-v2`, então
+a prévia do WhatsApp não se aplica. Checklist no handoff §3.
+
+Publicação: no deploy único (D13); ainda não publicado.
 
 **Só no navegador** (usuário):
 
