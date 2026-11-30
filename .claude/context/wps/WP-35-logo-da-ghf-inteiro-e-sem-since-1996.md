@@ -188,6 +188,30 @@ auditoria `site-qa`, `site-seo-perf` e `site-ux`.
 
 Fatia 1 no navegador (nav e rodapé, home pt e `/en/` a 360, 768 e 1280 px, landing e legal): "Está ok".
 
+## Estado (2026-11-30)
+
+Status `doing`. Fatias 1 e 2 **implementadas e aprovadas no navegador** em commits locais, sem push nem PR: `9687a0a` (logo inteiro, quadrado novo e
+`image` do EclipseGo) e `bfa91f0` (correções da auditoria: `icone` ausente volta a acusar, caixa do símbolo conferida). Arte
+aprovada em 2026-11-30 (seção acima).
+
+- **Verificação** (agente principal, no estado final): `gen_estado.py`, `check_plano.py`, `npm ci`, build, `check_site.py` (28 páginas,
+  808 links), contrato byte a byte, html-validate, 52 unittests e reprodução da arte byte a byte por `tools/logo/gerar.mjs`.
+- **Lighthouse** "orçamento cumprido" rodado pelo site-dev e de novo pelo site-qa no código de `9687a0a`; **não repetido** depois das
+  correções, que só tocaram `tools/`. `npm run test:css` pelo site-dev em `9687a0a`. `lychee` não rodou (só no CI).
+- **Mutações** da fatia 2 relatadas pelo site-dev e em parte repetidas pelo site-qa.
+- **Auditorias:** `site-seo-perf` sem alta nem média. `site-ux` sem bloqueante nem alto (não abriu as capturas a 768 nem as de 1280 em
+  escala 1). `site-qa`: 1 média (`icone` ausente calado, corrigida) e 8 baixas (corrigidos os itens de teste, docstring, caixa do
+  símbolo e comentário).
+- **Achados:** os cinco roteados que o código cobre estão `resolvido` em `achados-novos.md`. `LOGO-ANO-E-FUNDO-ESCURO-01` está `nota`
+  (ano e contraste resolvidos; o SVG da D37 (a2) fica sem dono). Das sete linhas novas, duas foram para o WP-36
+  (`ECLIPSE-ORIGINAL-EM-ASTRO-01`, `GHFSOFTWARE-VOLTA-AO-SRC-01`) e cinco são `nota`.
+- **Navegador, fatia 2 (usuário, 2026-11-30, questionário):** a pergunta cobriu nav e rodapé em `/` e `/en/` a 360, 768 e 1280 px
+  com zoom de 300 %, uma landing, uma legal e o ícone da aba em `/`, `/en/` e `/404.html` nos temas claro e escuro, com o símbolo a
+  49,3 px e sem filtro. Resposta literal: "Está ok".
+
+**Falta para `done`:** `lychee` (só o CI) e o CI do PR verdes. Depois do deploy, o teste de resultados avançados do Google
+(`Organization`, `MobileApplication`), não verificado.
+
 **Só no navegador** (usuário):
 
 1. Home `/` e `/en/`, a 360, 768 e 1280 px: os pontos do símbolo inteiros no nav e no rodapé (zoom

@@ -31,7 +31,7 @@ Copiado byte a byte para `dist/`. Lista fechada; nenhuma página mora aqui (`too
 
 | Caminho | O que é |
 |---|---|
-| `public/assets/` | só arquivo de URL fixa: favicons, imagens do convite e o logo do JSON-LD (PNG, sem otimização) e, em `og/`, as `og:image` 1200×630 das páginas geradas (`<nome>-v1.jpg`; arte nova é `-v2`, nunca sobrescrita) |
+| `public/assets/` | só arquivo de URL fixa: favicons, imagens do convite e o logo do JSON-LD, `ghf-logo-v1.png` (PNG, sem otimização; arte nova é `-v2`) e, em `og/`, as `og:image` 1200×630 das páginas geradas (`<nome>-v1.jpg`; arte nova é `-v2`, nunca sobrescrita) |
 | `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html` | página do convite de bolão (pako + Base64, lê o `?d=` do link) |
 | `public/.well-known/assetlinks.json` | App Links do LottoExpert |
 | `public/CNAME` | domínio do GitHub Pages |
@@ -41,6 +41,7 @@ Imagem **exibida** na página não fica em `public/`: sai de `src/assets/img/` p
 `src/icons/fa/` pelo `src/components/Icon.astro`, sem Font Awesome por CDN. A fonte é
 `src/assets/fonts/inter-latin-wght.woff2` (OFL em `src/assets/fonts/OFL.txt`).
 
+O símbolo do nav e o `ghf-logo-v1.png` saem de `tools/logo/gerar.mjs` (`sharp`, fora do build e do CI; saída nunca em `public/`).
 As `og:image` saem de `tools/og/gerar.mjs` (modelo em `tools/og/modelo.html`, Chrome do sistema e `sharp`),
 fora do build e do CI: o JPEG commitado é o artefato, e `tools/check_site.py` §14 o confere.
 

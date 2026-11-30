@@ -126,6 +126,7 @@ python3 tools/sync_legal.py <app> [--ref REF]                 # copia o pt de um
 npx html-validate 'dist/**/*.html'                            # HTML (versão do lockfile; regras em .htmlvalidate.json)
 lychee --offline --no-progress --root-dir "$PWD/dist" 'dist/**/*.html'  # links internos (binário 0.24.2 do release lycheeverse/lychee)
 node tools/og/gerar.mjs [--saida <dir>]                       # recompõe as og:image 1200×630 (Chrome do sistema + sharp); saída fora de public/, só se copia depois da aprovação; não roda no CI
+node tools/logo/gerar.mjs [--saida <dir>]                     # recompõe ghf-simbolo.png e ghf-logo-v1.png (arte nova = -v2); saída fora de public/; não roda no CI
 python3 tools/lighthouse.py                                   # orçamento de bytes e Lighthouse mobile (3 runs, 9 páginas); serve dist/, precisa de Chrome
 ```
 

@@ -7,11 +7,11 @@
 
 ## 1. Onde parei
 
-Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**.
+Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**. Em 2026-11-30, WP-35 (logo da GHF) implementado em dois commits na `feat/wp-35-logo-da-ghf` (`9687a0a`, `bfa91f0`) e aprovado pelo usuário no navegador ("Está ok"); o PR está sendo aberto; status `doing`. WP-36 (`dist/_astro` sem consumidor) na fila, logo após o WP-35.
 
 ## 2. Quebrado ou pela metade agora
 
-- **WP-35** (logo da GHF) `todo`, na `SEQUENCIA` logo após o WP-20; D37 decidida (a2, b1, c1, d1). Com o WP-20 `done` está livre para `/wp WP-35`.
+- **WP-35** (logo da GHF) `doing`: implementado e aprovado no navegador; faltam `lychee` (só no CI) e o CI do PR. Lighthouse não foi repetido depois das correções (só tocaram `tools/`). Pós-deploy: teste de resultados avançados do Google. Achados novos: dois no WP-36, cinco `nota`.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
 - **WP-10 `blocked`:** fatia 9 sem duas capturas.
   - scanner: existe no adkit (`../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png`, 2.07.02, tema claro, 1080×2400); falta decidir o enquadramento.
@@ -33,7 +33,7 @@ Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, 
 
 ## 4. Próxima ação
 
-**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Próximo da `SEQUENCIA`: WP-35 (`/wp WP-35`).
+**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Depois do CI do PR do WP-35: `done` e `/wp WP-36`.
 
 **Do usuário, em ordem de impacto no prazo:**
 1. dizer quem faz a arte da prévia do convite (WP-29);
@@ -75,4 +75,4 @@ Documentação e merges (formato: hash, pais, assunto; o #44 é o merge de volta
 
 ## 7. Escrituração
 
-Triagem de `achados-novos.md`: nenhum achado em `triagem` (conferido). O `WP-20` registra o merge, o CI e o fechamento.
+Triagem de `achados-novos.md`: nenhum achado em `triagem`; os sete do WP-35 têm destino (dois WP-36, cinco `nota`). O `WP-20` registra o merge, o CI e o fechamento.
