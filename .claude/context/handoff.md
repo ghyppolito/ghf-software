@@ -7,12 +7,11 @@
 
 ## 1. Onde parei
 
-Fechei WP-32 (#62), WP-33 (#63, fechamento #64) e WP-34 (#65, fechamento #66) e mesclei o WP-20 (#67, `6af1a45`, CI do #37 verde: run 46341316906); o WP-20 segue `doing` por dois "ok" do usuário.
+Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**.
 
 ## 2. Quebrado ou pela metade agora
 
-- **WP-20 `doing`:** faltam (a) o alt do EclipseGo, redigido pelo agente ("Ícone e nome do EclipseGo" / "EclipseGo icon and name"); (b) as ruas reais no mapa da captura do TopoWalk ("Rua Antônio de Queiroga", "…Ayrton Senna"), já mesclada na imagem. Ambos perguntados, sem resposta. Se (b) for "não", gera-se `topowalk-v2` (o `-v1` ainda não foi ao ar). Rascunhos e imagens aprovadas só no scratchpad (temporário); as publicadas estão em `public/assets/og/`.
-- **WP-35** (logo da GHF) `todo`, fora da `SEQUENCIA`; a D37 em aberto trava o `/wp`. Posição a perguntar (sugestão do agente: logo depois do WP-20).
+- **WP-35** (logo da GHF) `todo`, na `SEQUENCIA` logo após o WP-20; D37 decidida (a2, b1, c1, d1). Com o WP-20 `done` está livre para `/wp WP-35`.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
 - **WP-10 `blocked`:** fatia 9 sem duas capturas.
   - scanner: existe no adkit (`../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png`, 2.07.02, tema claro, 1080×2400); falta decidir o enquadramento.
@@ -25,7 +24,7 @@ Fechei WP-32 (#62), WP-33 (#63, fechamento #64) e WP-34 (#65, fechamento #66) e 
 
 `python3 -m http.server 8080 -d dist`. Reportado pelo usuário e **fechado**: WP-33 ("naveguei o site todo, tudo ok") e WP-34 ("validei a tela do lotto expert e esta ok").
 
-- **WP-20:** o usuário viu os rascunhos numa página local, **não as páginas**. Prévias no WhatsApp/X/LinkedIn (home, uma landing pt, uma en, uma legal; convite inalterado) só depois do deploy único.
+- **WP-20:** o usuário viu os rascunhos numa página local, **não as páginas** (as imagens publicadas foram aprovadas a 360 px em 2026-11-30). Prévias no WhatsApp/X/LinkedIn (home, uma landing pt, uma en, uma legal; convite inalterado) só depois do deploy único.
 - **WP-30:** foco por Tab nas 4 cores de acento; Ctrl+P de uma legal; hover do sumário das legais; `prefers-reduced-motion`; Safari e Firefox sem `animation-timeline`.
 - **Páginas novas (WP-26 a 28):** `/topowalk-terms.html`, `/eclipsego-terms.html`, `/poleposition-terms.html` (pt e `/en/`); `/topowalk-privacy.html` (16 seções); `/en/poleposition-privacy.html` seção 2; landings `/topowalk.html` e `/poleposition.html` a 360, 768 e 1280.
 - **Fatia 9 (LottoExpert):** sem aprovação própria (a navegação do WP-33 e a tela do WP-34 não a substituem); a 360/768/1280: recorte do hero, CTA da Play acima da dobra a 1280×720, tabela a 360 rolando com foco, selo 18, FAQ, contraste do violeta.
@@ -34,10 +33,10 @@ Fechei WP-32 (#62), WP-33 (#63, fechamento #64) e WP-34 (#65, fechamento #66) e 
 
 ## 4. Próxima ação
 
-**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Ao ter os dois "ok" do WP-20, fechá-lo (ou `topowalk-v2`).
+**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Próximo da `SEQUENCIA`: WP-35 (`/wp WP-35`).
 
 **Do usuário, em ordem de impacto no prazo:**
-1. responder os dois "ok" do WP-20, a D37 e a posição do WP-35, e quem faz a arte da prévia do convite (WP-29);
+1. dizer quem faz a arte da prévia do convite (WP-29);
 2. confirmar que a versão do LottoExpert que libera o deploy único está na produção da Play (a D13 fala da 2.06.00; o app está na 2.07.02, e isso não foi verificado na Play) e decidir o enquadramento do scanner;
 3. correções nos apps (achados `nota`): TopoWalk (furos de camada no mapa, nome da exclusão, PDF com título colado, `help_a1`/`help_a15`, termos sem data nova); Pole (Maps legacy http, rótulos mistos, pista aberta, título da análise, política sem data nova, "Hyppolito" sem acento nos termos: rodar `/legal poleposition` de novo);
 4. checklists da seção 3;
@@ -72,8 +71,8 @@ be34eca 721eb84 400d254 | Merge pull request #41 from ghyppolito/docs/achados-co
 44e95af 1e9d7e5 | WP-07: done — publicado em 2026-10-14 por GitHub Actions
 ```
 
-Documentação e merges (formato: hash, pais, assunto; o #44 é o merge de volta do hotfix legal do Pole Position); `git log origin/master..origin/develop -- src/content/legal` vazio. O grosso espera na integração `feat/wp-08-layout-unico` (294 commits sobre `origin/develop`), com texto legal: WP-26 (TopoWalk), WP-27 (EclipseGo), WP-28 (Pole Position) e o bootstrap das outras legais. **Urgência:** os termos de uso ficam fora do ar até o deploy único (prazo do usuário: antes do fim de 2026). PR #37 não se mescla. Deploy só pelo usuário via `/release` (`lighthouse` obrigatório em `master`, D22; rollback por tag). Espera: a versão do LottoExpert na Play (não verificada), a fatia 9 e a 10b do WP-10, o WP-20 fechado (ou decisão do usuário de subir sem ele).
+Documentação e merges (formato: hash, pais, assunto; o #44 é o merge de volta do hotfix legal do Pole Position); `git log origin/master..origin/develop -- src/content/legal` vazio. O grosso espera na integração `feat/wp-08-layout-unico` (294 commits sobre `origin/develop`), com texto legal: WP-26 (TopoWalk), WP-27 (EclipseGo), WP-28 (Pole Position) e o bootstrap das outras legais. **Urgência:** os termos de uso ficam fora do ar até o deploy único (prazo do usuário: antes do fim de 2026). PR #37 não se mescla. Deploy só pelo usuário via `/release` (`lighthouse` obrigatório em `master`, D22; rollback por tag). Espera: a versão do LottoExpert na Play (não verificada), a fatia 9 e a 10b do WP-10, o WP-20 (fechado, `done`).
 
 ## 7. Escrituração
 
-Triagem de `achados-novos.md`: nenhum achado em `triagem` (conferido). O `WP-20` registra o merge e o CI na seção "Estado".
+Triagem de `achados-novos.md`: nenhum achado em `triagem` (conferido). O `WP-20` registra o merge, o CI e o fechamento.
