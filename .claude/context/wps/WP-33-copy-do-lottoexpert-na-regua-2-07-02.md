@@ -2,7 +2,7 @@
 id: WP-33
 titulo: A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista
 area: landing
-status: doing
+status: done
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -184,7 +184,7 @@ publicidade.
 
 ---
 
-## Estado (2026-11-29): implementado e auditado, falta o relato do navegador
+## Estado (2026-11-29): done
 
 Commits: `57ae4dd` (início), `d92332b` (implementação), `feaaacf` (correções da auditoria). Status
 `doing` porque `visual: true` e o usuário ainda não reportou o que viu. Vai ao ar no deploy único (D36 (d)).
@@ -234,5 +234,10 @@ base; `/lottoexpert.html` +355 B cru / +184 B gzip (12033); en +73 B gzip; orça
    Jogos (Automática/Automática), Resumo do Sorteio por Notificação (Não incluído/Incluído), Meu Desempenho
    (Gastos, Prêmios e Evolução), Bolões Simultâneos, Backup; rolagem lateral com foco visível; "Ver tabela
    completa" com 12 linhas.
-3. Home `/` e `/en/`: card do LottoExpert com v2.07.00 e 26/11/2026 (en: Nov 26, 2026).
+3. Home `/` e `/en/`: card do LottoExpert com "Atualizado: 26 de nov. de 2026" (en: Nov 26, 2026). A Home
+   não mostra a versão; `tag` em `apps.ts` só ancora a data.
 4. en sem nenhum trecho em pt.
+
+**Fechamento (2026-11-29):** PR #63 mesclado (`c917459`); CI do #37 verde (run 46320473400: `plano`,
+`site` com `lychee`, `lighthouse`). O usuário navegou o site todo servido de `dist/` no `c917459` e reportou o
+checklist acima ok. WP fechado (`done`).

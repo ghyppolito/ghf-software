@@ -7,9 +7,9 @@
 
 ## 1. Onde parei
 
-- **WP-33 implementado e auditado** na branch `feat/wp-33-copy-lottoexpert-2-07-02` (`57ae4dd`, `d92332b`, `feaaacf`; status `doing`: `visual: true`, falta o checklist do usuário no navegador, no WP). Falta push e PR para `feat/wp-08-layout-unico`; vai ao ar no deploy único, sem `/release` próprio.
+- **WP-33 `done`** (2026-11-29): PR #63 mesclado em `feat/wp-08-layout-unico` (`c917459`), CI do #37 verde (run 46320473400), checklist do navegador ok pelo usuário. Vai ao ar no deploy único, sem `/release` próprio.
 - Triagem: `APPS-TAG-LOTTO-01` resolvido; cinco notas (`LOTTO-VOCAB-APOSTA-VENDA-01`, `LOTTO-TAG-2-07-02-AUSENTE-01`, três `COPY-PUBLICIDADE-*`). `lychee` não rodou localmente.
-- WP-32 segue na própria branch; WP-10 `blocked`; WP-30, 26, 27, 28 `done`.
+- WP-32 `done`; WP-10 `blocked`; WP-30, 26, 27, 28 `done`.
 - **Próximo:** WP-34 espera as capturas do LottoExpert em tema claro (D35, do usuário).
 
 ## 2. Quebrado ou pela metade agora
