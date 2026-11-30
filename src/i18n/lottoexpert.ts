@@ -78,7 +78,7 @@ export const lottoexpert = {
         descricao:
           'Organize grupos de apostas, importe jogos via link direto, compartilhe o PDF profissional com os participantes e configure renovação automática para o próximo concurso (Pro). O plano gratuito tem 1 bolão ativo, com até 10 participantes.',
         imagem: 'bolao',
-        alt: 'Tela de um bolão lacrado no LottoExpert: valor da cota, total arrecadado, botão de compartilhar, opção de bolão recorrente e a lista de participantes com a situação do pagamento.',
+        alt: 'Tela de um bolão lacrado no LottoExpert: valor da cota, cotas arrecadadas, botão de compartilhar, opção de bolão recorrente e a lista de participantes com a situação do pagamento.',
       },
       {
         titulo: 'Scanner de bilhetes',
@@ -265,7 +265,7 @@ export const lottoexpert = {
         descricao:
           'Organize betting groups, import tickets from a direct link, share the professional PDF with participants and set up automatic renewal for the next draw (Pro). The free plan includes 1 active sweepstake with up to 10 participants.',
         imagem: 'bolao',
-        alt: 'LottoExpert screen of a sealed sweepstake: share value, amount collected, share button, recurring sweepstake option and the participant list with payment status (app interface in Portuguese).',
+        alt: 'LottoExpert screen of a sealed sweepstake: share value, shares collected, share button, recurring sweepstake option and the participant list with payment status (app interface in Portuguese).',
       },
       {
         titulo: 'Ticket scanner',
