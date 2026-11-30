@@ -24,13 +24,12 @@
 // Destaques (decisão do usuário, 2026-11-22, auditoria da fatia 3): as notas que as páginas antigas
 // punham em caixa voltam em caixa de papel, só por CSS, sem tocar no texto; ver global.css.
 import type { MarkdownHeading } from 'astro';
-import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import path from 'node:path';
 import Base from './Base.astro';
 import { legal, dataLegal, rotuloData } from '../i18n/legal';
 import { atributosLink, type Idioma } from '../i18n/idiomas';
 import { apps, type ChaveApp } from '../i18n/apps';
+import { iconesApps } from '../assets/icones-apps';
 import Icon from '../components/Icon.astro';
 
 interface Props {
@@ -45,8 +44,8 @@ interface Props {
   lastUpdated: string;
   /** app da página: `data-app` no <html> (Base.astro), nome e ícone do hero */
   app: ChaveApp;
-  /** ícone do app: caminho do PNG em public/assets/ (o da aba, Base.astro); o exibido no hero é a
-   *  cópia de mesmo nome em src/assets/img/, pelo astro:assets (ADR-006) */
+  /** favicon da aba: caminho do PNG em public/assets/ (Base.astro); o ícone do hero é o de
+   *  icones-apps.ts, pelo `app` */
   favicon: string;
   /** `headings` do `render()` do `.md`: o sumário */
   headings: MarkdownHeading[];
@@ -59,10 +58,6 @@ const x = legal[lang];
 // Documento do corpo (`lottoexpert-terms`…): `data-doc` no `.legal-corpo`, para as caixas de destaque
 // de global.css (bloco "Texto legal") valerem só no documento delas. Vem do caminho, sem prop nova.
 const doc = caminho.replace(/\.html$/, '');
-
-const imagens = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.png', { eager: true });
-const icone = imagens[`../assets/img/${path.posix.basename(favicon)}`];
-if (!icone) throw new Error(`favicon ${favicon}: sem cópia em src/assets/img/ (ADR-006)`);
 
 // "3. Dados coletados" → número "3" e título "Dados coletados" (LG:161); `##` sem número (o "Resumo
 // de Segurança dos Dados (Google Play)" do Pole Position) fica só com o texto.
@@ -79,9 +74,6 @@ const classeItemLateral =
   'flex gap-2 min-h-11 px-2.5 py-2.5 rounded-md border-l-2 border-transparent text-small text-paper-text-2 no-underline hover:border-app-acc-light hover:bg-paper-chip hover:text-paper-ink anel-foco-acc-interno';
 const classeItemRecolhivel =
   'flex gap-2 min-h-11 px-2 py-2.5 text-[15px] leading-[22px] text-paper-ink no-underline border-t border-paper-chip hover:bg-paper-chip anel-foco-acc-interno';
-
-// Ícone do topo a 48 px: 2x só se o PNG tiver os 96 px (o do EclipseGo tem 48; sem ampliar).
-const densidades = icone.default.width >= 96 ? [1, 2] : [1];
 ---
 <Base
   title={title}
@@ -106,10 +98,10 @@ const densidades = icone.default.width >= 96 ? [1, 2] : [1];
       <div class="mx-auto box-border max-w-[1216px] px-4 t:px-8 py-10 t:py-14 lg:py-16 flex flex-col gap-5 print:px-0 print:py-0 print:pb-6">
         <span class="flex items-center gap-3">
           <Image
-            src={icone.default}
+            src={iconesApps[app]}
             width={48}
             height={48}
-            densities={densidades}
+            densities={[1, 2]}
             alt=""
             loading="eager"
             class="size-12 flex-none rounded-xl object-cover shadow-brilho print:shadow-none"
