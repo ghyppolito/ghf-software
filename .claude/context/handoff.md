@@ -7,11 +7,13 @@
 
 ## 1. Onde parei
 
-Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**. Em 2026-11-30, WP-35 (logo da GHF) `done`: PR #70 mesclado em `83efc7d` (`9687a0a`, `bfa91f0`, `1bf7bc7`), arte e navegador aprovados pelo usuário; CI do #37 nesse commit verde nos três jobs (run 46477072474). WP-36 (`dist/_astro` sem consumidor) `doing`: implementado em `31c539f` e `01d1cd0`, auditorias feitas, PR para a integração aberto pelo agente (merge do usuário); falta lychee e Lighthouse no CI do #37 depois do merge. Nada visual.
+WP-20, WP-32 a WP-36 `done` e na integração, nada publicado (D13). WP-36: PR #72 em `80ce65d`, CI do #37 verde nos três jobs (run 46481732497). WP-35 (#70, `83efc7d`) e o WP-20 (imagens aprovadas a 360 px) fecharam em 2026-11-30; D37 decidida (#68).
+O usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está. O WP-20 mesclado (#67) está em `6af1a45`.
+Primeiro da sequência: WP-10 (`blocked`, fatia 9 sem duas capturas; ver seção 2).
 
 ## 2. Quebrado ou pela metade agora
 
-- **WP-36** `doing`: espera o PR e o CI do #37. Dois achados `nota` em `achados-novos.md` (symlink quebrado, basename, `.css` não UTF-8 em `_astro/`).
+- **WP-36** `done`. Os dois achados novos são `nota`.
 - **WP-35** `done`. Achados novos: dois no WP-36 (resolvidos), cinco `nota`. O SVG do handoff (D37 a2) é `nota`, sem dono.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
 - **WP-10 `blocked`:** fatia 9 sem duas capturas.
@@ -35,7 +37,7 @@ Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, 
 
 ## 4. Próxima ação
 
-**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. WP-36: abrir o PR, esperar o CI do #37 (lychee, Lighthouse) e fechar.
+**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. A sequência começa no WP-10, `blocked`; não há WP livre à frente dele.
 
 **Do usuário, em ordem de impacto no prazo:**
 1. dizer quem faz a arte da prévia do convite (WP-29);

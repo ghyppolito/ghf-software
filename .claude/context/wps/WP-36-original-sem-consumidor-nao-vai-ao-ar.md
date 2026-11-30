@@ -2,7 +2,7 @@
 id: WP-36
 titulo: Arquivo de dist/_astro sem consumidor não vai ao ar
 area: infra
-status: doing
+status: done
 depende_de: [WP-35]
 adr: [ADR-002, ADR-006]
 spec: ""
@@ -99,10 +99,9 @@ em tempo de execução por JavaScript seria acusado; hoje `dist/_astro/` não te
 
 ## Estado (2026-11-30)
 
-Status `doing`. Implementado em `31c539f` (parte a: `soIcone` lê de `public/assets/`, `src/assets/img/eclipse-go.png`
-removido; parte b: regra §22 do `check_site.py`) e `01d1cd0` (correção da auditoria). O agente abre o PR para a integração
-`feat/wp-08-layout-unico`; o merge é do usuário. Falta o lychee e o Lighthouse no CI, que roda pelo PR #37 depois do
-merge (o `pr.yml` não roda em PR para a integração). Nada visual.
+Status `done` em 2026-11-30. **Mesclado** no PR #72 em `80ce65d` (`31c539f`, `01d1cd0`, `81657a9`) na integração; CI do #37 nesse commit verde nos três jobs (`plano`, `site` com lychee, `lighthouse`; run 46481732497). Integrado, não publicado (D13). Implementado em `31c539f` (parte a: `soIcone` lê de `public/assets/`, `src/assets/img/eclipse-go.png`
+removido; parte b: regra §22 do `check_site.py`) e `01d1cd0` (correção da auditoria). O `pr.yml` não roda em PR
+para a integração; a prova do lychee e do Lighthouse veio do #37. Nada visual.
 
 - **Provas do `site-dev`** (sobre `31c539f`): `diff -rq` com uma linha; as cinco `-v1.jpg` iguais; cinco mutações com
   saída 1; `test:css` 21; Lighthouse "orçamento cumprido" (antes da correção, que só tocou o `check_site.py`).
