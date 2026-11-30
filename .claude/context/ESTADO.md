@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**34 WPs** · 23 concluídos · 0 em andamento
+**34 WPs** · 23 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -25,7 +25,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | # | WP | Status | Nota |
 |---|---|---|---|
 | 1 | [WP-10 — A home e as landings de app seguem o sistema visual do handoff](wps/WP-10-redesign-com-o-handoff.md) | `blocked` | redesign da home e das landings de app com o handoff: hierarquia por app, anatomia única de landing, página legal legível. L, depois do WP-06 e WP-08 |
-| 2 | [WP-34 — As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | `todo` | capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; espera as capturas do aparelho do usuário |
+| 2 | [WP-34 — As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | `doing` | capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; espera as capturas do aparelho do usuário |
 | 3 | [WP-20 — Imagens de compartilhamento 1200×630 por página e twitter:card coerente](wps/WP-20-imagens-de-compartilhamento-1200x630.md) | `todo` | imagens de compartilhamento 1200×630 (D16 A): marca para home e legais, uma por app; sessão do usuário no Claude Design, depois `twitter:card` e `og:image:alt`. M, `visual`, antes do deploy único (D13) |
 | 4 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
 | 5 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
@@ -72,7 +72,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-31](wps/WP-31-conteudo-para-seo.md) | O site tem páginas de conteúdo que trazem busca nova para os apps | seo | M | medio | 🖥️ | — | ADR-001, ADR-005, ADR-007, ADR-009 | `todo` |
 | [WP-32](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega | infra | S | medio |  | — | — | `done` |
 | [WP-33](wps/WP-33-copy-do-lottoexpert-na-regua-2-07-02.md) | A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista | landing | M | medio | 🖥️ | — | ADR-007 | `done` |
-| [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `todo` |
+| [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `doing` |
 
 ## Bloqueios ativos
 

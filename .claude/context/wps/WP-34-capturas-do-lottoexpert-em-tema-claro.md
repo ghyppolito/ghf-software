@@ -2,7 +2,7 @@
 id: WP-34
 titulo: As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-006, ADR-007]
 spec: ""
@@ -15,8 +15,11 @@ branch: feat/wp-34-capturas-lottoexpert-tema-claro
 
 # WP-34 — As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro
 
-**Depende de:** as capturas do usuário. É dependência externa e não é WP: o pré-voo confere que os
-arquivos chegaram e passam no checklist de entrega abaixo. Antes disso, o WP não começa.
+**Depende de:** ~~as capturas do usuário~~ (texto original: "as capturas do usuário. É dependência externa e não é WP:
+o pré-voo confere que os arquivos chegaram e passam no checklist de entrega abaixo. Antes disso, o WP não começa.").
+**Atendida em 2026-11-29** por decisão do usuário nesta sessão ("pode usar o emulador"): as capturas vêm do emulador,
+não do aparelho do usuário (ver "Origem das capturas" abaixo). Precedente: a D32 (3) já aceitou captura real feita
+pelo agente no emulador, com bolão de exemplo.
 **Achados roteados:** nenhum. Os desta escrita foram para `WP-10` (`LOTTO-CAPTURAS-PENDENTES-TEMA-CLARO-01`),
 `WP-20` (`LOTTO-OG-TEMA-CLARO-01`) e `WP-29` (`LOTTO-CONVITE-CAPTURA-TEMA-CLARO-01`).
 
@@ -37,9 +40,9 @@ de cada uma descreve a tela nova.
   template em `:27`. O `astro:assets` redimensiona e converte (ADR-006, `check_site.py` §13).
 - **As landings em en usam as mesmas imagens.** `LottoExpert.astro` é comum a `/lottoexpert.html` e a
   `/en/lottoexpert.html` (`:1-2`). Trocar os arquivos troca as duas, e o `alt` en continua dizendo
-  "(app interface in Portuguese)" (`src/i18n/lottoexpert.ts:237`).
-- **Os `alt` descrevem a tela.** Ficam em `src/i18n/lottoexpert.ts:51`, `:60` e `:67` (pt) e em
-  `:237`, `:246` e `:253` (en). A Home da 2.07.01 mudou texto (WP-220, `50cea9e2`, `HomeScreen.kt`), e
+  "(app interface in Portuguese)" (`src/i18n/lottoexpert.ts:252`).
+- **Os `alt` descrevem a tela.** Ficam em `src/i18n/lottoexpert.ts:65`, `:74` e `:81` (pt) e em
+  `:252`, `:261` e `:268` (en) (linhas conferidas em 2026-11-29, depois do WP-33). A Home da 2.07.01 mudou texto (WP-220, `50cea9e2`, `HomeScreen.kt`), e
   o `alt` só muda se a tela nova divergir dele. A frase nova segue a D25 e não fala em ganho.
 - **Fora deste WP, com destino:**
   - o `og:image` da landing, `public/assets/lottoexpert_app_mockup.png` (luminância 46), está congelado
@@ -49,7 +52,8 @@ de cada uma descreve a tela nova.
   As três seguem a D35.
   A régua de tema vale só para o LottoExpert, e as landings dos outros apps não mudam.
 
-**O que o usuário entrega** (do aparelho dele, como o scanner do WP-10):
+**O que o usuário entrega** (texto original: "do aparelho dele, como o scanner do WP-10"; **substituído em 2026-11-29**
+pela origem emulador, abaixo; o checklist continua sendo a régua de aceite das capturas):
 1. **Telas, uma por arquivo, nos mesmos enquadramentos de hoje:**
    - Início (as loterias com a data do próximo sorteio e a estimativa de prêmio);
    - fechamento da Lotofácil (a explicação da garantia de pontos e a lista de matrizes);
@@ -62,6 +66,41 @@ de cada uma descreve a tela nova.
 4. **Sem dado pessoal visível:** nome, e-mail, telefone e localização (D26). No bolão, participantes
    com nome fictício, como o bolão de exemplo "Turma do Trabalho" (D32). Captura com dado pessoal volta
    ao usuário.
+
+**Origem das capturas (2026-11-29, decisão do usuário: "pode usar o emulador"):** emulador `lotto-api34`
+(`../lotto-expert/scripts/emulador.sh`, serial `emulator-5580`), app 2.07.02 (versionCode 68; Configurações → Sobre
+mostra 2.07.02; build debug, billing mock). O emulador não tem dado de ninguém (D26). Enquadramento idêntico às
+capturas atuais: `wm size 1080x1920`, densidade 420, barra de status em demo mode (10:00, wifi cheio, bateria 100,
+sem notificações); a barra fica, como nas capturas atuais, e o passo 2 não recorta nada.
+- hero: Home em plano gratuito (toggle de debug Premium desligado), tema claro, selos PRO.
+- fechamento: Lotofácil → Gerador de Fechamentos → aba Fechamento. O título da tela agora é "Montar jogos" (antes
+  "Algoritmo Especialista").
+- bolão: o "Turma do Trabalho" original (concurso #3092) está sorteado e não lacrado (7/10) e **não foi alterado**:
+  fica para a prestação de contas da fatia 9 do WP-10. Foi copiado (Premium de debug ligado para copiar) para o
+  #3093, as 4 cotas marcadas pagas e o bolão lacrado: "Bolão Lacrado · Aguardando sorteio", 10/10, Compartilhar
+  Bolão, recorrente, participantes fictícios Eu (Organizador), Ana, Bruno, Carla (D32). O emulador ficou com
+  Premium ligado, como estava antes.
+
+**Medição (PIL `ImageStat` em `L`; bytes), 2026-11-29:**
+
+| Arquivo | Atual (luminância / bytes) | Novo (luminância / bytes) |
+|---|---|---|
+| `hero.png` | 50.9 / 222132 | 219.8 / 227542 |
+| `fechamento.png` | 52.8 / 187477 | 198.2 / 192159 |
+| `bolao.png` | 58.1 / 205830 | 204.9 / 183155 |
+
+Os três novos: PNG 1080×1920 RGBA. Critério de luminância (≥ 150) cumprido.
+
+**Validação do `site-arquiteto` (2026-11-29): APROVADO.** Não toca URL contratual, `public/`, `contrato.sha256`
+nem deploy; imagem sai de `src/assets/img/` pelo `astro:assets` (ADR-006); `LottoExpert.astro` é comum a pt e en,
+então a troca vale para as duas línguas no mesmo commit (ADR-007). Os seis `alt` continuam corretos para as telas
+novas e não mudam: o do fechamento descreve o conteúdo (garantia e matrizes), não o título da tela, então "Montar
+jogos" não o invalida. O cabeçalho de `src/i18n/lottoexpert.ts:3-5` cita v2.06.00 como origem do ASO e do
+`FreemiumConfig`, não das capturas, e fica. Muda só o comentário de `src/components/LottoExpert.astro:5-8`
+(2.06.00 → 2.07.02, tema claro, D35, origem emulador). Condições: (1) nenhum elemento exclusivo do build debug
+(toggle de Premium, menu ou faixa de debug) visível nas três capturas, conferido antes do commit; build debug com
+billing mock é aceitável só porque a tela é a mesma do release; (2) `git diff --stat` só com os 3 PNG e o
+comentário, mais a escrituração do WP.
 
 **Ler antes:** a D26, a D33 (b) e a D35 em `decisoes.md`; `src/components/LottoExpert.astro`; os
 `alt` citados; e `design/REVISAO-VISUAL.md` §7 (moldura de aparelho e fundo da landing).
