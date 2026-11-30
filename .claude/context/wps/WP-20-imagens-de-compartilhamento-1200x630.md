@@ -103,7 +103,7 @@ do escopo. O WP-11 só declarou o tamanho real das imagens atuais, e nenhuma é 
 2. `tools/og/gerar.mjs --saida <dir>`: preenche o modelo, chama `google-chrome --headless=new --hide-scrollbars
    --force-device-scale-factor=1 --virtual-time-budget=5000 --window-size=1200,800 --screenshot=…` (a janela
    é maior que a arte porque o headless novo desconta a moldura da janela) e, com `sharp`, recorta 1200×630 e
-   grava JPEG ≤ 307200 bytes, com a maior qualidade que couber. Falha se uma imagem for ampliada, se faltar
+   grava JPEG ≤ 307200 bytes, com q88, a qualidade das aprovadas (a maior que cabia dava 249–303 KB, no limite do WhatsApp), descendo só se não couber. Falha se uma imagem for ampliada, se faltar
    arquivo ou token, ou se o Chrome não existir.
 3. **PARA.** Gerar fora de `public/` e mostrar as 5 ao usuário, com os dois `alt` da marca. Aprovação
    registrada aqui, imagem por imagem, antes de copiar e commitar em `public/assets/og/`.
@@ -142,3 +142,14 @@ notificação na barra de status; aceitar ou fornecer outra.
 grande. 4. X ou LinkedIn: sem corte. 5. Convite: prévia igual à de antes (mockup congelado até o WP-29).
 
 **Risco:** baixo. Nenhuma URL contratual muda. O que não volta: o cache de prévia da URL nova; a correção é `-v2`.
+
+## Aprovação das imagens (usuário, 2026-11-29: "aprovo todas, pode seguir com as recomendadas")
+
+Vistas numa página local com os rascunhos 1200×630.
+- **GHF:** símbolo, "GHF Software" e "Kotlin · Flutter · Google Cloud · Firebase".
+- **TopoWalk** (`topowalk/hero.png`) e **Pole Position** (`poleposition/painel.png`): como nos rascunhos.
+- **LottoExpert:** opção B, captura do bolão (`lottoexpert/bolao.png`), no lugar da Home (estimativas de prêmio e datas que envelhecem).
+- **EclipseGo:** opção B, só ícone e nome, sem captura (a única real mostra o eclipse de 12/08/2026, já passado).
+- **`alt` da marca:** "Logotipo da GHF Software" / "GHF Software logo".
+- Destinos dos achados que saem: os propostos pelo arquiteto (WP novo do logo pelo `/novo-wp`; 10b do WP-10; `nota`).
+- **Em aberto:** a arte da prévia do convite (WP-29, D32 (3)); a resposta não a cobriu.

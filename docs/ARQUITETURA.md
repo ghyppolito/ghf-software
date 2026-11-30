@@ -31,7 +31,7 @@ Copiado byte a byte para `dist/`. Lista fechada; nenhuma página mora aqui (`too
 
 | Caminho | O que é |
 |---|---|
-| `public/assets/` | só arquivo de URL fixa: `og:image`, favicons e imagens do convite (PNG, sem otimização) |
+| `public/assets/` | só arquivo de URL fixa: favicons, imagens do convite e o logo do JSON-LD (PNG, sem otimização) e, em `og/`, as `og:image` 1200×630 das páginas geradas (`<nome>-v1.jpg`; arte nova é `-v2`, nunca sobrescrita) |
 | `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html` | página do convite de bolão (pako + Base64, lê o `?d=` do link) |
 | `public/.well-known/assetlinks.json` | App Links do LottoExpert |
 | `public/CNAME` | domínio do GitHub Pages |
@@ -40,6 +40,9 @@ Imagem **exibida** na página não fica em `public/`: sai de `src/assets/img/` p
 (WebP, `width`/`height`, `loading="lazy"` fora do hero — ADR-006). Ícones são SVG inline de
 `src/icons/fa/` pelo `src/components/Icon.astro`, sem Font Awesome por CDN. A fonte é
 `src/assets/fonts/inter-latin-wght.woff2` (OFL em `src/assets/fonts/OFL.txt`).
+
+As `og:image` saem de `tools/og/gerar.mjs` (modelo em `tools/og/modelo.html`, Chrome do sistema e `sharp`),
+fora do build e do CI: o JPEG commitado é o artefato, e `tools/check_site.py` §14 o confere.
 
 O convite, o `public/.well-known/assetlinks.json`, a `og:image` do convite e o `CNAME` têm hash fixo em
 `tools/contrato.sha256` (D13): mudam só de propósito.
@@ -60,7 +63,7 @@ prop `lang`.
 
 | Caminho | Papel |
 |---|---|
-| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `width`/`height` lidos do arquivo, Inter local, slot de JSON-LD, tema da página; faixa `SugestaoIdioma` no fim do `<body>` |
+| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `type`/`width`/`height` lidos dos bytes da imagem e `og:image:alt` = `twitter:image:alt` (sem a prop `og`, a imagem da marca), Inter local, slot de JSON-LD, tema da página; faixa `SugestaoIdioma` no fim do `<body>` |
 | `src/layouts/LegalLayout.astro` | hero e card das páginas legais |
 | `src/components/Nav.astro`, `src/components/Footer.astro` | nav e footer, iguais em todas as páginas — mudam só aqui |
 | `src/components/SeletorIdioma.astro` | só as línguas da página: link com 2, lista com 3+ |

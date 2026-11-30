@@ -2,8 +2,8 @@
 // Landing do LottoExpert (/lottoexpert.html e /<código>/lottoexpert.html), a página inteira com a prop `lang`. Corpo em components/LottoExpert.astro, textos em
 // i18n/lottoexpert.ts. Links da página para a home vão à home do mesmo idioma. O acento da casca vem
 // de `app` (`data-app`, WP-10 fatia 2). Nav da landing (WP-10, fatia 9, como a do EclipseGo na 5):
-// as âncoras das seções que existem e a política do app (`itensNav`). O `og:image` segue o mockup de
-// URL fixa em public/assets/ (contrato byte a byte, D13).
+// as âncoras das seções que existem e a política do app (`itensNav`). O `og:image` é a arte 1200×630
+// com a captura do bolão (WP-20), e o `alt` dele é o da mesma captura na página.
 import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
 import Footer from '../Footer.astro';
@@ -21,12 +21,15 @@ interface Props {
 const { lang } = Astro.props;
 const x = lottoexpert[lang];
 const home = rota(lang, 'index.html');
+const altBolao = x.funcionalidades.find((f) => 'imagem' in f && f.imagem === 'bolao')?.alt;
+if (!altBolao) throw new Error(`lottoexpert.ts (${lang}): funcionalidade com a imagem \`bolao\` sem alt`);
 ---
 <Base
   title={x.meta.title}
   description={x.meta.description}
   og={{
-    imagem: '/assets/lottoexpert_app_mockup.png',
+    imagem: '/assets/og/lottoexpert-v1.jpg',
+    alt: altBolao,
   }}
   lang={lang}
   caminho="lottoexpert.html"

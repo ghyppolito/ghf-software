@@ -13,6 +13,8 @@
 // a "Produtos"/"Products", o título da seção de apps da Home; a âncora continua `#portfolio`.
 // WP-30 (fatia 2, copy aprovada pelo usuário em 2026-11-24): `footer_desc` = `hero_desc` de home.ts,
 // verbatim. `EMAIL_SUPORTE`: o e-mail de contato, um lugar só (footer e CTA final da Home).
+// WP-20 (aprovados pelo usuário em 2026-11-29): `og_alt_marca` e `og_alt_eclipsego` são o `og:image:alt`
+// das artes sem captura (as outras landings usam o `alt` da captura que já publicam).
 // `Idioma` vem do mapa (idiomas.ts); fica reexportado aqui para os dicionários de src/i18n/.
 import type { Idioma } from './idiomas';
 
@@ -44,6 +46,8 @@ export const ui = {
     faixa_idioma: 'Esta página também está disponível em português.',
     faixa_ir: 'Ver em português',
     fechar: 'Fechar',
+    og_alt_marca: 'Logotipo da GHF Software',
+    og_alt_eclipsego: 'Ícone e nome do EclipseGo',
   },
   en: {
     nav_about: 'About Us',
@@ -67,6 +71,8 @@ export const ui = {
     faixa_idioma: 'This page is also available in English.',
     faixa_ir: 'Switch to English',
     fechar: 'Close',
+    og_alt_marca: 'GHF Software logo',
+    og_alt_eclipsego: 'EclipseGo icon and name',
   },
 } as const;
 
