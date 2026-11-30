@@ -149,7 +149,9 @@ Checa:
      qualquer subpasta, aparece num `.html`, `.css`, `.js`, `.xml` ou `.txt` de `dist/` fora de
      `_astro/`, ou num `.css` ou `.js` de `_astro/` já alcançado assim. Nome inteiro (com o hash),
      sem a pasta: não confere se a citação resolve, nem se o navegador a busca (comentário vale como
-     citação). Nome montado em tempo de execução por JavaScript é acusado. Não olha public/
+     citação). Nome montado em tempo de execução por JavaScript é acusado, e também nome com
+     `(`, `)` ou `'`, que o bundler mantém e a regra parte. `.json`, `.svg` e `.webmanifest` não são
+     lidos. Não olha public/
 
 As regras de i18n (i)–(viii), (x)–(xii), a linha de data e o link `data-troca-idioma` são funções
 puras de tools/regras_i18n.py, provadas por tools/test_regras_i18n.py (casos de
@@ -1868,7 +1870,9 @@ RE_NOME_CITADO = re.compile(r"""[^/\\\s"'`()<>\[\]{}=,;:?#&|]+""")
 
 
 def nomes_citados(caminho):
-    return {unquote(n) for n in RE_NOME_CITADO.findall(ler(caminho))}
+    # `errors="replace"`: texto fora de UTF-8 não derruba o relatório inteiro (o nome com hash é ASCII)
+    with open(caminho, encoding="utf-8", errors="replace") as f:
+        return {unquote(n) for n in RE_NOME_CITADO.findall(f.read())}
 
 
 sem_consumidor, a_ler = {}, []  # caminho relativo → caminho em disco; textos por ler
