@@ -2,7 +2,7 @@
 id: WP-20
 titulo: Imagens de compartilhamento 1200×630 por página e twitter:card coerente
 area: design
-status: doing
+status: done
 depende_de: [WP-11]
 adr: [ADR-001, ADR-002, ADR-005, ADR-006]
 spec: docs/AVALIACAO.md
@@ -156,7 +156,7 @@ Vistas numa página local com os rascunhos 1200×630.
 
 ## Estado (2026-11-29)
 
-Status fica `doing`: faltam dois "ok" do usuário (abaixo). **Mesclado** no PR #67 em `6af1a45` (2026-11-29, quatro commits:
+Status `done` em 2026-11-30 (seção "Respostas de 2026-11-30"). **Mesclado** no PR #67 em `6af1a45` (2026-11-29, quatro commits:
 1b5758d, 1b98746, 357f10e, 271c551); CI do #37 verde nesse commit (run 46341316906: plano, site com lychee, lighthouse). Onde a seção "Aprovação das imagens" diverge do veredito, ela prevalece
 (texto só nome + `ghfsoftware.com` na GHF e sem "since 1996"; `lottoexpert/bolao.png` no LottoExpert; EclipseGo só ícone e
 nome), e os itens do veredito estão anotados.
@@ -169,12 +169,25 @@ nome), e os itens do veredito estão anotados.
   cumprido" no 357f10e, **não repetido** no 271c551. `lychee` não rodou (não instalado; o CI cobre).
 - **Auditoria** (site-qa, site-seo-perf, site-ux): sem achado alto; correções no 271c551 (regra liga a imagem à página, JPEG
   íntegro, alt obrigatório). O relatório do seo-perf errou ao dizer que a home pt não tem `og:locale:alternate`: ela tem `en_US`; só a 404 não tem.
-- **Pendente do usuário (perguntado em 2026-11-29, sem resposta; (2) já está na imagem mesclada, e um "não" gera `topowalk-v2`, pois o `-v1` ainda não foi ao ar):** (1) confirmar o `alt` do EclipseGo, redigido pelo agente ("Ícone e nome do EclipseGo" /
-  "EclipseGo icon and name"); (2) o mapa do TopoWalk mostra ruas reais ("Rua Antônio de Queiroga", "…Ayrton Senna"): pode ficar?
+- **Pendente do usuário:** nenhum dos dois "ok" restou; respostas em 2026-11-30 na seção seguinte.
 - **Pós-deploy único (D13), não verificado:** link da home, de uma landing pt, uma en e uma legal no WhatsApp (prévia grande); X ou
   LinkedIn sem corte; convite com a prévia inalterada. Só vira verificado com o relato do usuário.
 - **Achados:** os que o veredito lista como "fecham" estão `resolvido` em `achados-novos.md` (a parte do convite de
-  `OG-MOCKUP-JPEG-PESADO-01` segue no WP-29). As linhas do logo foram para o WP-35 (criado; D37 em aberto).
+  `OG-MOCKUP-JPEG-PESADO-01` segue no WP-29). As linhas do logo foram para o WP-35 (criado; D37 decidida em 2026-11-30: a2, b1, c1, d1).
   `LITERAIS-SEM-TOKEN-HOME-01` e `PRIV-NOME-ACESSIVEL-ORDEM-01` vão ao WP-10 (10b); `HOME-VER-TODAS-SEM-DESENHO-01`,
   `LEGAL-CALLOUT-SEM-HANDOFF-01` e `PUBLIC-OG-ANTIGAS-ORFAS-01` são `nota`. Destinos aceitos pelo usuário ("pode seguir com as recomendadas").
 - **Impacto no WP-29:** a D32 (3) fica sem dono da arte do convite e `PaginaLottoExpert.astro:25` mudou; registrado como achado roteado ao WP-29.
+
+## Respostas de 2026-11-30 (usuário, por questionário; sem motivos dados)
+
+- **`alt` do EclipseGo aprovado:** "Ícone e nome do EclipseGo" / "EclipseGo icon and name" (`src/i18n/ui.ts:51,76`). Nada muda no código.
+- **Mapa do TopoWalk: "Pode ficar"** (Rua Antônio de Queiroga, "…rio Ayrton Senna", rótulo cortado "resenha de livro…"). `topowalk-v1.jpg` continua; não há `topowalk-v2`.
+- O item 2 de "Antes de publicar" (captura do EclipseGo) ficou sem objeto com a opção B (só ícone e nome).
+- CI do push `2e42c98` (PR #68, D37 decidida): run 46438103563, `success`.
+
+**Vista a 360 px (2026-11-30):** o agente abriu para o usuário a pasta `public/assets/og` e uma página local com as 5 imagens publicadas
+a 360 px e a 1200 px. Pergunta: "As 5 imagens estão ok a 360 px?". Resposta literal: "ok aprovado". Fecha o item 1 de
+"Antes de publicar" e o WP: `done`.
+
+Os itens 3 a 5 (WhatsApp, X/LinkedIn, convite) são pós-deploy único e seguem **não verificados**; estão no checklist do
+deploy único em `handoff.md` §3, como no WP-11 e no WP-21, e não seguram o `done`. Integrado, não publicado (D13).
