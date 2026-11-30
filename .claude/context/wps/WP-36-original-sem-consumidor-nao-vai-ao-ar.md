@@ -2,7 +2,7 @@
 id: WP-36
 titulo: Arquivo de dist/_astro sem consumidor não vai ao ar
 area: infra
-status: todo
+status: doing
 depende_de: [WP-35]
 adr: [ADR-002, ADR-006]
 spec: ""

@@ -53,8 +53,8 @@ async function comCaptura(nome, icone, captura, largura = 280) {
     + `<div class="d"><div class="f"><img width="${largura}" src="${await imagem(captura, largura)}"></div></div>`;
 }
 
-async function soIcone(nome, icone) {
-  return `<div class="m linha"><img src="${await imagem(icone, 120)}"><h1>${nome}</h1></div>`;
+async function soIcone(nome, icone, pasta) {
+  return `<div class="m linha"><img src="${await imagem(icone, 120, 0, pasta)}"><h1>${nome}</h1></div>`;
 }
 
 async function marca() {
@@ -83,7 +83,7 @@ const ARTES = {
   eclipsego: {
     acento: '--color-app-eclipse',
     centro: '50%',
-    corpo: () => soIcone('EclipseGo', 'eclipse-go.png'),
+    corpo: () => soIcone('EclipseGo', 'eclipse-go.png', path.join(REPO, 'public', 'assets')),
   },
 };
 
