@@ -145,6 +145,13 @@ Checa:
      a data do commit dela (`git log -1 --format=%cs`) é `atualizadoEm` (erro; tag ausente no clone
      é erro com a instrução `git -C <repo> fetch --tags`); tag `v*` mais nova no
      repositório é aviso. Sem o repositório (o CI): um aviso por repositório, sem erro
+ 22. nenhum arquivo sem consumidor em `_astro/` (WP-36, ADR-006): o nome de cada arquivo de lá, em
+     qualquer subpasta, aparece num `.html`, `.css`, `.js`, `.xml` ou `.txt` de `dist/` fora de
+     `_astro/`, ou num `.css` ou `.js` de `_astro/` já alcançado assim. Nome inteiro (com o hash),
+     sem a pasta: não confere se a citação resolve, nem se o navegador a busca (comentário vale como
+     citação). Nome montado em tempo de execução por JavaScript é acusado, e também nome com
+     `(`, `)` ou `'`, que o bundler mantém e a regra parte. `.json`, `.svg` e `.webmanifest` não são
+     lidos. Não olha public/
 
 As regras de i18n (i)–(viii), (x)–(xii), a linha de data e o link `data-troca-idioma` são funções
 puras de tools/regras_i18n.py, provadas por tools/test_regras_i18n.py (casos de
@@ -161,6 +168,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from html import unescape as desescapa_html
 from html.parser import HTMLParser
+from urllib.parse import unquote
 
 sys.dont_write_bytecode = True  # importar sync_legal não deixa tools/__pycache__ no repositório
 from sync_legal import ORIGENS, RE_SHA, CHAVES, apps_dir_padrao, repo_presente, resolve, mostra, em_remoto, separa, git  # noqa: E402
@@ -1851,6 +1859,40 @@ for chave in ordem_apps:
     e_tag, a_tag = regras_apps.confere_tag(a["nome"], a["tag"], a["atualizadoEm"], lambda *args, d=repo_dir: git(d, *args), repo_dir)
     erros.extend(e_tag)
     avisos.extend(a_tag)
+
+# ------------------------------------------------------------ 22: _astro/ sem arquivo sem consumidor
+# WP-36, ADR-006. O `import.meta.glob` do Base.astro e do LegalLayout.astro importa todo PNG da raiz de
+# src/assets/img/ (favicons); o original que nenhuma página transforma vai inteiro para _astro/
+# (GHFSOFTWARE-VOLTA-AO-SRC-01). Alcance, não citação solta: arquivo que só outro sem consumidor cita,
+# ou que só cita a si mesmo, não conta. O texto é partido nos caracteres que separam nome de arquivo
+# numa URL, num atributo, num srcset ou num `url()`: `a.X.png` não vale por `aa.X.png`.
+RE_NOME_CITADO = re.compile(r"""[^/\\\s"'`()<>\[\]{}=,;:?#&|]+""")
+
+
+def nomes_citados(caminho):
+    # `errors="replace"`: texto fora de UTF-8 não derruba o relatório inteiro (o nome com hash é ASCII)
+    with open(caminho, encoding="utf-8", errors="replace") as f:
+        return {unquote(n) for n in RE_NOME_CITADO.findall(f.read())}
+
+
+sem_consumidor, a_ler = {}, []  # caminho relativo → caminho em disco; textos por ler
+for pasta, _, arqs in os.walk(raiz):
+    for nome in arqs:
+        c = os.path.join(pasta, nome)
+        rel = os.path.relpath(c, raiz).replace(os.sep, "/")
+        if rel.startswith("_astro/"):
+            sem_consumidor[rel] = c
+        elif nome.endswith((".html", ".css", ".js", ".xml", ".txt")):
+            a_ler.append(c)
+while a_ler:
+    citados = nomes_citados(a_ler.pop())
+    for rel in [r for r in sem_consumidor if posixpath.basename(r) in citados]:
+        c = sem_consumidor.pop(rel)
+        if rel.endswith((".css", ".js")):
+            a_ler.append(c)
+for rel, c in sorted(sem_consumidor.items()):
+    erros.append(f"{rel}: {os.path.getsize(c)} bytes sem consumidor — nem as páginas nem o CSS/JS que elas citam o"
+                 " citam (causa provável: original em src/assets/img/ que nenhuma página transforma; WP-36, ADR-006)")
 
 # ------------------------------------------------------------ resultado
 print(f"páginas: {len(paginas)} | links locais verificados: {n_links}")

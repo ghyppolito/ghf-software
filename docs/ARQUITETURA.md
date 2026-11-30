@@ -133,7 +133,7 @@ redirecionamento (o Android App Links não segue redirect):
 
 | Ferramenta | O que prova |
 |---|---|
-| `tools/check_site.py` | sobre `dist/` (sem `dist/`, pede o build): URLs contratuais, links e assets, metadados, datas legais contra `src/content/legal/` e o commit do app, copy do LottoExpert (jogo responsável), `public/.well-known/assetlinks.json`, `hreflang`, língua dos links, `public/` fechado, SEO técnico, desempenho (sem fonte do Google, imagem pelo build), nenhum redirecionamento |
+| `tools/check_site.py` | sobre `dist/` (sem `dist/`, pede o build): URLs contratuais, links e assets, metadados, datas legais contra `src/content/legal/` e o commit do app, copy do LottoExpert (jogo responsável), `public/.well-known/assetlinks.json`, `hreflang`, língua dos links, `public/` fechado, SEO técnico, desempenho (sem fonte do Google, imagem pelo build), nenhum redirecionamento, arquivo de `dist/_astro/` sem consumidor (§22, ADR-006) |
 | `tools/regras_i18n.py` + `tools/test_regras_i18n.py` | regras de i18n como funções puras, que o `tools/check_site.py` chama; testadas sobre `tools/fixtures/i18n/` |
 | `tools/regras_apps.py` + `tools/test_regras_apps.py` | leitura de `src/i18n/apps.ts` e as regras dos itens 20 (partição D12 da Home com a data de hoje, D31) e 21 (`atualizadoEm` contra a tag do repositório do app) do `check_site.py`, como funções puras; testadas sobre `tools/fixtures/apps/` |
 | `tools/test_sem_polyfill.mjs` (`npm run test:css`) | o plugin `src/styles/sem-polyfill.mjs` (ADR-008 §7) tira os polyfills sem perder seletor nem `@property`, sobre `tools/fixtures/sem-polyfill/` (CSS cru do Tailwind e saída esperada) e casos em linha |
