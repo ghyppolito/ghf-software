@@ -27,7 +27,7 @@
 
 /* ------------------------------------------------------------------ CSS próprio
  * Copiado do <style> de index.html (WP-08, fatia 1) e das landings (fatias 2–5). Classe simples em
- * `@layer components`: `text-*` posto no ícone e as utilidades de animação vencem.
+ * `@layer components`: `text-*` posto no ícone vence.
  */
 @layer components {
   /* Ícone em SVG inline (components/Icon.astro, WP-12): o mesmo tamanho, a mesma linha de base e a
@@ -47,80 +47,6 @@
     overflow: visible;
     vertical-align: calc(-0.125em - var(--meia-entrelinha));
   }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-fade-in-down {
-    animation: fadeInDown 0.8s ease-out forwards;
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-
-  .animate-spin-slow {
-    animation: spin-slow 20s linear infinite;
-  }
-}
-
-/* Flutuação sutil */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-/* Entrada */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Sem camada (seletor específico, vence o utilitário). */
-
-/* Revelar ao rolar — estado final */
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Nav: transição ao rolar */
-#navbar {
-  transition: all 0.3s ease;
 }
 
 /* ------------------------------------------------------------------ Revelar com a rolagem (WP-30)
@@ -170,11 +96,9 @@
 }
 
 /* ------------------------------------------------------------------ Movimento reduzido
- * Com "reduzir movimento" no sistema, toda animação e transição termina na hora (WP-22): flutuar,
- * girar, pulsar, quicar e o brilho da coroa param, e as entradas (`fade-in-*`) pulam para o estado
- * final. Não é `animation: none`: as entradas partem de `opacity: 0` (no atributo style) e o elemento
- * sumiria. O atraso vai a zero pelo mesmo motivo (o hero esperaria até 0,4 s invisível). As
- * animações em loop terminam no quadro inicial (float e spin-slow voltam a 0), sem deslocar o blob. */
+ * Com "reduzir movimento" no sistema, toda animação e transição termina na hora (WP-22) e para no
+ * estado final, com atraso zero. Não é `animation: none`: uma entrada que parta de `opacity: 0` no
+ * próprio elemento sumiria. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
