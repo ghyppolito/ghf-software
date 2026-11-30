@@ -44,7 +44,7 @@ SEQUENCIA = [
         ("WP-26", "termos de uso do TopoWalk (exigência da UE para comerciante, prazo 2027; D28 B: vai no deploy único). Pré-condição: `TERMS_OF_SERVICE.md` na `master` do app, escrito pelo humano. Legal, risco alto, URL nova"),
         ("WP-28", "termos de uso do Pole Position (UE, D28 B). Pré-condição: texto na `master` do app; corrige a origem `../pole-position-app` (PP-ORIGEM-CAMINHO-01). Legal, risco alto, URL nova"),
         ("WP-11", "SEO técnico: sitemap, robots, canonical, hreflang pt/en, JSON-LD (Organization, MobileApplication), OG por página. M, depois do WP-08"),
-        ("WP-34", "capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; espera as capturas do aparelho do usuário"),
+        ("WP-34", "capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; capturas do emulador feitas e auditadas, falta o checklist do navegador do usuário"),
         ("WP-20", "imagens de compartilhamento 1200×630 (D16 A): marca para home e legais, uma por app; sessão do usuário no Claude Design, depois `twitter:card` e `og:image:alt`. M, `visual`, antes do deploy único (D13)"),
         ("WP-21", "title e description de compartilhamento vêm da ficha da Play, em pt e en (copy de produto, passa pelo usuário). M, antes do deploy único (D13)"),
         ("WP-31", "conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio"),

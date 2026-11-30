@@ -7,16 +7,16 @@
 
 ## 1. Onde parei
 
-- **WP-33 `done`** (2026-11-29): PR #63 mesclado em `feat/wp-08-layout-unico` (`c917459`), CI do #37 verde (run 46320473400), checklist do navegador ok pelo usuário. Vai ao ar no deploy único, sem `/release` próprio.
-- Triagem: `APPS-TAG-LOTTO-01` resolvido; cinco notas (`LOTTO-VOCAB-APOSTA-VENDA-01`, `LOTTO-TAG-2-07-02-AUSENTE-01`, três `COPY-PUBLICIDADE-*`). `lychee` não rodou localmente.
-- WP-32 `done`; WP-10 `blocked`; WP-30, 26, 27, 28 `done`.
-- **Próximo:** WP-34 espera as capturas do LottoExpert em tema claro (D35, do usuário).
+- **WP-34 implementado e auditado em commits locais** (`e539a86` e HEAD), status `doing` (`visual: true`). Faltam: checklist do navegador do usuário (no WP), push e PR para `feat/wp-08-layout-unico` (só com autorização).
+- Emulador `lotto-api34`: Premium de debug ligado (estado em que estava), `wm size` resetado, demo mode desligado; `sysui_demo_allowed` ficou 1.
+- WP-33, 32, 30, 26, 27, 28 `done`; WP-10 `blocked`. `lychee` não rodou localmente.
+- **Próximo:** relato do usuário sobre o WP-34, depois a sequência do `ESTADO.md`.
 
 ## 2. Quebrado ou pela metade agora
 
 Fatia 9 do WP-10 sem duas capturas:
 - **scanner:** o usuário, no celular, com bilhete real; o agente recorta só a barra de status.
-- **prestação de contas:** o agente, no emulador do LottoExpert (`scripts/emulador.sh` em `../lotto-expert`, AVD `lotto-api34`, porta 5580). O bolão de exemplo "Turma do Trabalho" foi lacrado no concurso 3090 da Mega-Sena, já sorteado: abrir o app, deixar sincronizar o resultado e capturar o card.
+- **prestação de contas:** o agente, no emulador do LottoExpert (`scripts/emulador.sh` em `../lotto-expert`, AVD `lotto-api34`, porta 5580). No emulador o "Turma do Trabalho" que existe é o #3092, sorteado e **não lacrado** (7/10, "Convite Bloqueado"); o #3090 lacrado não aparece na lista. Não se verificou se a prestação de contas aparece sem lacre. A cópia #3093, lacrada em 2026-11-29 para o WP-34, sorteia em 01/12 e pode servir (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`).
 
 Faltam também a 10b e o `apps.ts` com a 2.06.00 (o §21 avisa "tag v2.06.00 depois de v2.05.03"), quando a versão sair na Play. Ajuste futuro, sem WP: traçado do Pole com o contorno de Interlagos (`POLE-TRACADO-INTERLAGOS-01`; emulador `pole-play34`, imagem Google Play, porta 5584, criado e desligado).
 

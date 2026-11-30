@@ -76,7 +76,7 @@ sem notificações); a barra fica, como nas capturas atuais, e o passo 2 não re
 - fechamento: Lotofácil → Gerador de Fechamentos → aba Fechamento. O título da tela agora é "Montar jogos" (antes
   "Algoritmo Especialista").
 - bolão: o "Turma do Trabalho" original (concurso #3092) está sorteado e não lacrado (7/10) e **não foi alterado**:
-  fica para a prestação de contas da fatia 9 do WP-10. Foi copiado (Premium de debug ligado para copiar) para o
+  fica reservado à prestação de contas da fatia 9 do WP-10, **mas isso não foi verificado**: não se sabe se a prestação de contas aparece num bolão sorteado sem lacre (ver `LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`; a cópia #3093 sorteia em 01/12 e pode servir). Foi copiado (Premium de debug ligado para copiar) para o
   #3093, as 4 cotas marcadas pagas e o bolão lacrado: "Bolão Lacrado · Aguardando sorteio", 10/10, Compartilhar
   Bolão, recorrente, participantes fictícios Eu (Organizador), Ana, Bruno, Carla (D32). O emulador ficou com
   Premium ligado, como estava antes.
@@ -146,3 +146,25 @@ O usuário reporta. Sem o relato, o WP não fecha.
   só o navegador e o `site-ux` provam; por isso não é S + baixo, que pularia o desenho.
 - PNG claro com mais detalhe pode estourar o orçamento de bytes.
 - Captura com dado pessoal ou de versão errada volta ao usuário e atrasa o WP.
+
+## Estado (2026-11-29)
+
+Commits `e539a86` (capturas) e o seguinte, HEAD (alt do bolão e orçamento). Status segue `doing`: `visual: true` e o usuário ainda não olhou o navegador. A implementação (cópia dos PNG, comentário, `alt`, JSON do orçamento) foi do agente principal, sem `site-dev`.
+
+- **Auditoria:** `site-qa`, `site-seo-perf` e `site-ux` sem achado alto. As três imagens conferidas sem elemento de debug e sem dado pessoal (condição 1 do arquiteto). Diff conforme a condição 2, mais dois arquivos por decisão do usuário (abaixo).
+- **Luminância** (critério ≥ 150): `python3 -c "from PIL import Image, ImageStat; print(round(ImageStat.Stat(Image.open(P).convert('L')).mean[0],1))"` por arquivo. Saída: hero 219.8, fechamento 198.2, bolao 204.9 (antes 50.9, 52.8, 58.1).
+- **/verify no HEAD:** `gen_estado`, `check_plano`, build, `check_site` (28 páginas, 808 links), contrato e `html-validate` passaram. O unittest (`test_regras_i18n`/`apps`) passou em `e539a86` e não foi repetido no HEAD. `lychee` não verificado (não instalado; o CI cobre).
+- **Lighthouse no HEAD:** "orçamento cumprido". `/lottoexpert.html`: performance 100, LCP 1,65 s, 194 KB, imagens 130 KB (antes 197 e 133 KB). `/en/lottoexpert.html` não é medida pelo lab (usa as mesmas variantes webp; `LH-EN-LOTTOEXPERT-NAO-MEDIDA-01`).
+- **Decisões do usuário (2026-11-29):**
+  - (a) origem emulador;
+  - (b) `alt` do bolão passa a "cotas arrecadadas"/"shares collected" (`src/i18n/lottoexpert.ts:81,268`), porque a tela mostra "Arrecadado 10 / 10" = cotas pagas. Isto **supera** o "os seis `alt` não mudam" do arquiteto;
+  - (c) `bytes_imagem` da coluna inteira = medido+20% em `tools/orcamento-lighthouse.json`: `/` 20528, `/lottoexpert` 159366, `/topowalk` 151445, `/poleposition` 188888, `/eclipsego` 53302, legais do LottoExpert 11635, `/eclipsego-privacy` 10393, `/404` 17521; `bytes_total` inalterado. Fecha `ORCAMENTO-LH-IMG-01`.
+- **Achados novos:** `LOTTO-BOLAO-SORTEADO-SEM-LACRE-01` (WP-10), `APARELHO-MOLDURA-TELA-CLARA-01` (nota), `LH-EN-LOTTOEXPERT-NAO-MEDIDA-01` (aceito).
+
+**Checklist do usuário** (`python3 -m http.server 8080 -d dist`): `/lottoexpert.html` e `/en/lottoexpert.html` a 360, 768 e 1280 px:
+- três capturas claras inteiras na moldura, sem corte nem estouro;
+- em 1280, a tela clara do hero não ofusca o botão do Google Play;
+- moldura e halo sem borda suja;
+- texto das telas legível nos destaques;
+- nenhum dado pessoal;
+- `alt` do bolão em "cotas".
