@@ -3,7 +3,8 @@
 // i18n/topowalk.ts. Links da página para a home vão à home do mesmo idioma. O acento da casca vem
 // de `app` (`data-app`, WP-10 fatia 2). Nav da landing (WP-10, fatia 7, como a do EclipseGo na 5):
 // as âncoras das seções que existem e a política do app (`itensNav`); corpo com o padrão do Base,
-// sem as classes `brand-*` do legado. O `og:image` segue o de URL fixa em public/assets/.
+// sem as classes `brand-*` do legado. O `og:image` é a arte 1200×630 com a
+// captura do hero (WP-20), e o `alt` dele é o do hero.
 import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
 import Footer from '../Footer.astro';
@@ -26,7 +27,8 @@ const home = rota(lang, 'index.html');
   title={x.meta.title}
   description={x.meta.description}
   og={{
-    imagem: '/assets/topowalk_screenshot.png',
+    imagem: '/assets/og/topowalk-v1.jpg',
+    alt: x.hero.alt,
   }}
   lang={lang}
   caminho="topowalk.html"

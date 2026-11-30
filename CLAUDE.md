@@ -125,6 +125,7 @@ python3 tools/sync_legal.py --todos --check                    # o site está at
 python3 tools/sync_legal.py <app> [--ref REF]                 # copia o pt de um commit do app (ADR-004; nunca o en); só pelo /legal
 npx html-validate 'dist/**/*.html'                            # HTML (versão do lockfile; regras em .htmlvalidate.json)
 lychee --offline --no-progress --root-dir "$PWD/dist" 'dist/**/*.html'  # links internos (binário 0.24.2 do release lycheeverse/lychee)
+node tools/og/gerar.mjs [--saida <dir>]                       # recompõe as og:image 1200×630 (Chrome do sistema + sharp); saída fora de public/, só se copia depois da aprovação; não roda no CI
 python3 tools/lighthouse.py                                   # orçamento de bytes e Lighthouse mobile (3 runs, 9 páginas); serve dist/, precisa de Chrome
 ```
 

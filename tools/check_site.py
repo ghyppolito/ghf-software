@@ -71,7 +71,14 @@ Checa:
      regras e sem canonical, hreflang, JSON-LD nem meta robots). Fora de CONGELADAS: um só canonical, igual ao og:url e à URL da própria página
      (`/x.html`, `/`, `/en/`); hreflang como no §8; `noindex` (ou `none`) só e sempre nas NOINDEX; og:* e twitter:* completos; og:image
      é arquivo do site (nunca externo) e twitter:image é igual a ele; og:image:width e
-     height juntos e iguais ao tamanho real do arquivo (cabeçalho PNG/JPEG lido aqui).
+     height presentes, iguais ao tamanho real do arquivo (cabeçalho PNG/JPEG lido aqui) e
+     exatamente 1200×630 (WP-20); arquivo com no máximo OG_BYTES_MAX; og:image:type igual ao
+     formato dos bytes, e a extensão coerente com ele; og:image:alt uma vez, não vazio e igual ao
+     twitter:image:alt, e o da tradução diferente do pt; twitter:card = summary_large_image.
+     og:image é o da página: `/assets/og/<app>-v<n>.jpg` na landing do app (OG_LANDINGS), em toda
+     língua, e `/assets/og/ghf-v<n>.jpg` nas demais; caminho normalizado, sem og:image:url nem
+     og:image:secure_url. JPEG inteiro (termina em EOI) e sem APP1 (Exif/XMP). Na landing com captura
+     na arte (fora de OG_SEM_CAPTURA), og:image:alt é o `alt` de um `<img>` da própria página.
      `robots.txt` igual ao literal ROBOTS (nenhum `Disallow`), gerado por src/pages/robots.txt.ts;
      `sitemap.xml` (src/pages/sitemap.xml.ts) faz parse, seus `<loc>` são exatamente as URLs das
      INDEXAVEIS (sem repetir, cada uma existe em dist/) e cada `<url>` traz os mesmos três hreflang
@@ -1056,7 +1063,19 @@ TITLE_MAX = 60
 DESCRIPTION_MAX = 160
 MARCA = "GHF Software"
 OG_OBRIGATORIAS = ["og:type", "og:site_name", "og:url", "og:title", "og:description", "og:image",
-                   "og:locale", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]
+                   "og:locale", "twitter:card", "twitter:title", "twitter:description", "twitter:image",
+                   "og:image:type", "og:image:width", "og:image:height", "og:image:alt", "twitter:image:alt"]
+# Imagem de compartilhamento (WP-20, D16): tamanho único e peso que o WhatsApp aceita na prévia grande
+OG_TAMANHO = (1200, 630)
+OG_BYTES_MAX = 307200
+OG_EXTENSOES = {"image/jpeg": (".jpg", ".jpeg"), "image/png": (".png",)}
+# Página pt da landing → nome da arte em public/assets/og/; toda outra página usa a da marca. Declarado
+# aqui (não lido de src/) para que a landing de um app com a arte de outro não passe.
+OG_LANDINGS = {"lottoexpert.html": "lottoexpert", "topowalk.html": "topowalk",
+               "poleposition.html": "poleposition", "eclipsego.html": "eclipsego"}
+OG_MARCA = "ghf"
+# Arte só com ícone e nome, sem captura da página: o alt é próprio (src/i18n/ui.ts)
+OG_SEM_CAPTURA = {"eclipsego.html"}
 
 arq_contrato = os.path.join(REPO, "tools", "contrato.sha256")
 html_contrato = sorted(linha.split()[-1] for linha in ler(arq_contrato).splitlines()
@@ -1078,6 +1097,7 @@ class Cabeca(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.canonicas, self.alternates, self.meta, self.jsonld, self.titulos = [], [], {}, [], []
+        self.alts = []  # `alt` de cada <img>
         self._ld = None
         self._titulo = None
         self._svg = 0
@@ -1096,6 +1116,8 @@ class Cabeca(HTMLParser):
             chave = d.get("property") or d.get("name")
             if chave:
                 self.meta.setdefault(chave.lower(), []).append(d.get("content", ""))
+        elif tag == "img":
+            self.alts.append(d.get("alt", ""))
         elif tag == "script" and d.get("type", "").lower() == "application/ld+json":
             self._ld = []
         elif tag == "title" and not self._svg:
@@ -1141,6 +1163,49 @@ def dimensoes(caminho):
                 return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
             i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
     return None
+
+
+def tipo_imagem(caminho):
+    """`image/png` ou `image/jpeg` pelos bytes iniciais, nunca pela extensão; None se for outro."""
+    with open(caminho, "rb") as f:
+        b = f.read(8)
+    if b == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    return "image/jpeg" if b[:3] == b"\xff\xd8\xff" else None
+
+
+def erros_jpeg(caminho):
+    """Integridade do JPEG: percorre os segmentos (não decodifica) até o EOI, que tem de ser o fim do
+    arquivo, e acusa APP1 (Exif/XMP)."""
+    with open(caminho, "rb") as f:
+        b = f.read()
+    achados, i, dados = [], 2, False
+    while i + 1 < len(b):
+        if b[i] != 0xFF:
+            if not dados:
+                return achados + [f"segmento inválido no byte {i}"]
+            i += 1
+            continue
+        marcador = b[i + 1]
+        if marcador == 0xFF:
+            i += 1
+        elif dados and (marcador == 0 or 0xD0 <= marcador <= 0xD7):
+            i += 2
+        elif marcador == 0xD9:
+            return achados + ([] if i + 2 == len(b) else [f"{len(b) - i - 2} bytes depois do EOI (FFD9)"])
+        else:
+            if marcador == 0xE1:
+                achados.append("tem APP1 (Exif/XMP)")
+            dados = marcador == 0xDA
+            tamanho = int.from_bytes(b[i + 2:i + 4], "big")
+            if tamanho < 2:
+                return achados + [f"segmento inválido no byte {i}"]
+            i += 2 + tamanho
+    return achados + ["não termina em EOI (FFD9): truncado"]
+
+
+def _espacos(texto):
+    return " ".join(texto.split())
 
 
 cabecas = {}
@@ -1220,21 +1285,50 @@ for caminho in paginas:
         erros.append(f"{rel}: sem <meta name=\"robots\" content=\"noindex\"> (está em NOINDEX)")
     if rel not in NOINDEX and tem_noindex:
         erros.append(f"{rel}: noindex numa página indexável — some do Google")
-    # og:image: largura e altura declaradas juntas e iguais às do arquivo (D16)
+    # og:image: largura, altura e tipo declarados, iguais aos do arquivo, que é 1200×630 (D16, WP-20)
     larg, alt_img = c.meta.get("og:image:width", []), c.meta.get("og:image:height", [])
     imagem = (c.meta.get("og:image") or [""])[0]
     if imagem and not (imagem.startswith(SITE) and os.path.isfile(p(imagem[len(SITE):]))):
         erros.append(f"{rel}: og:image {imagem} não é URL absoluta de arquivo do site ({SITE}…)")
+    # a imagem é a da página, em caminho normalizado e sem tag concorrente
+    for chave in ("og:image:url", "og:image:secure_url"):
+        if chave in c.meta:
+            erros.append(f"{rel}: {chave} {c.meta[chave]} — só og:image declara a imagem")
+    caminho_og = imagem[len(SITE) - 1:] if imagem.startswith(SITE) else ""
+    if caminho_og and posixpath.normpath(caminho_og) != caminho_og:
+        erros.append(f"{rel}: og:image {imagem} com caminho não normalizado")
+    arte = OG_LANDINGS.get(pt_rel, OG_MARCA)
+    if imagem and not re.fullmatch(re.escape(SITE) + rf"assets/og/{arte}-v[1-9][0-9]*\.jpg", imagem):
+        erros.append(f"{rel}: og:image {imagem} não é a arte da página ({SITE}assets/og/{arte}-v<n>.jpg)")
+    if pt_rel in OG_LANDINGS and pt_rel not in OG_SEM_CAPTURA:
+        for alt_og in c.meta.get("og:image:alt", []):
+            if _espacos(alt_og) not in {_espacos(a) for a in c.alts if a.strip()}:
+                erros.append(f"{rel}: og:image:alt {alt_og!r} não é o alt de nenhum <img> da página")
     tw_imagem = c.meta.get("twitter:image", [])
     if tw_imagem and tw_imagem[:1] != [imagem]:
         erros.append(f"{rel}: twitter:image {tw_imagem} ≠ og:image {imagem!r}")
-    if bool(larg) != bool(alt_img) or len(larg) > 1 or len(alt_img) > 1:
-        erros.append(f"{rel}: og:image:width {larg} e og:image:height {alt_img} — os dois juntos, uma vez, ou nenhum")
-    elif larg and imagem.startswith(SITE) and os.path.isfile(p(imagem[len(SITE):])):
-        real = dimensoes(p(imagem[len(SITE):]))
+    if len(larg) != 1 or len(alt_img) != 1:
+        erros.append(f"{rel}: og:image:width {larg} e og:image:height {alt_img} — os dois, uma vez cada")
+    if c.meta.get("twitter:card", [])[:1] != ["summary_large_image"]:
+        erros.append(f"{rel}: twitter:card {c.meta.get('twitter:card')} ≠ 'summary_large_image'")
+    if c.meta.get("twitter:image:alt") != c.meta.get("og:image:alt"):
+        erros.append(f"{rel}: twitter:image:alt {c.meta.get('twitter:image:alt')} ≠ og:image:alt {c.meta.get('og:image:alt')}")
+    if imagem.startswith(SITE) and os.path.isfile(p(imagem[len(SITE):])):
+        arq_og = p(imagem[len(SITE):])
+        real, tipo_real = dimensoes(arq_og), tipo_imagem(arq_og)
+        if tipo_real == "image/jpeg":
+            erros.extend(f"{rel}: og:image {imagem} {e}" for e in erros_jpeg(arq_og))
+        if os.path.getsize(arq_og) > OG_BYTES_MAX:
+            erros.append(f"{rel}: og:image {imagem} tem {os.path.getsize(arq_og)} bytes (máximo {OG_BYTES_MAX})")
+        if tipo_real and c.meta.get("og:image:type", [])[:1] != [tipo_real]:
+            erros.append(f"{rel}: og:image:type {c.meta.get('og:image:type')} ≠ formato dos bytes de {imagem} ({tipo_real})")
+        if tipo_real and not imagem.lower().endswith(OG_EXTENSOES[tipo_real]):
+            erros.append(f"{rel}: og:image {imagem} é {tipo_real} com a extensão errada")
+        if real is not None and real != OG_TAMANHO:
+            erros.append(f"{rel}: og:image {imagem} é {real[0]}×{real[1]} (esperado {OG_TAMANHO[0]}×{OG_TAMANHO[1]})")
         if real is None:
             erros.append(f"{rel}: og:image {imagem} não é PNG nem JPEG legível — não dá para conferir width/height")
-        elif (larg[0], alt_img[0]) != (str(real[0]), str(real[1])):
+        elif len(larg) == len(alt_img) == 1 and (larg[0], alt_img[0]) != (str(real[0]), str(real[1])):
             erros.append(f"{rel}: og:image:width×height {larg[0]}×{alt_img[0]} ≠ tamanho real de {imagem} ({real[0]}×{real[1]})")
 
 # tradução com o mesmo <title> ou a mesma description do pt: texto herdado, não traduzido (WP-21);
@@ -1252,6 +1346,8 @@ for pt_rel in LINGUAS:
             erros.append(f"{tr}: <title> igual ao do pt {a.titulos[0]!r}")
         if a.meta.get("description") and _norm(a.meta["description"]) == _norm(b.meta.get("description", [])):
             erros.append(f"{tr}: description igual à do pt {a.meta['description'][0]!r}")
+        if a.meta.get("og:image:alt") and _norm(a.meta["og:image:alt"]) == _norm(b.meta.get("og:image:alt", [])):
+            erros.append(f"{tr}: og:image:alt igual ao do pt {a.meta['og:image:alt'][0]!r}")
 
 # robots.txt e sitemap.xml: endpoints do Astro (ADR-005 §1), nunca public/ (§13 já barra).
 ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: https://ghfsoftware.com/sitemap.xml\n"
