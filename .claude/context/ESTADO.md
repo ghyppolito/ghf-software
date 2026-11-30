@@ -78,4 +78,3 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | WP | Bloqueado por | Desde |
 |---|---|---|
-| WP-10 | capturas do scanner do LottoExpert (usuário, bilhete real); fatias 7 e 8 entregues | 2026-11-25 |
