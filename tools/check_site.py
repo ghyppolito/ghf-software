@@ -388,7 +388,13 @@ PAGINAS_LOTTO = ([i18n.arquivo(l, x) for x in PAGINAS_LOTTO for l in linguas_de(
 # sempre que o check roda — além do HTML gerado em dist/ (PAGINAS_LOTTO), que o check exige.
 FONTES_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
                 "src/i18n/lottoexpert.ts", "src/components/LottoExpert.astro",
+                "src/components/paginas/PaginaLottoExpert.astro",
                 "src/i18n/legal.ts", "src/i18n/apps.ts"]
+# Os componentes da landing (src/components/landing/) montam a página do LottoExpert; são os mesmos
+# das outras landings, e o texto de cada app fica no dicionário dele, fora desta lista.
+FONTES_LANDING = sorted(os.path.relpath(f, REPO).replace(os.sep, "/")
+                        for f in glob.glob(os.path.join(REPO, "src", "components", "landing", "*.astro")))
+FONTES_LOTTO += FONTES_LANDING
 FONTES_LOTTO += [f"src/content/legal/{doc}.{l}.md" for doc in ("lottoexpert-privacy", "lottoexpert-terms")
                  for l in linguas_de(doc + ".html")]
 
@@ -706,6 +712,9 @@ for md in LEGAL.values():
         erros.extend(i18n.regra_front_matter(doc, fms, [l for l in ORIGENS.get(doc, ("", {}))[1] if l != "pt"]))
 
 # ------------------------------------------------------------ 5: copy
+if not FONTES_LANDING:
+    erros.append("src/components/landing/*.astro: nenhum arquivo — a régua de copy do LottoExpert não lê a"
+                 " landing; atualize FONTES_LANDING")
 for rel, caminho in [(r, p(r)) for r in PAGINAS_LOTTO] + [(r, os.path.join(REPO, r)) for r in FONTES_LOTTO]:
     if not os.path.exists(caminho):
         if rel in FONTES_LOTTO:
