@@ -17,8 +17,7 @@ sai de `src/pages/` (`tools/check_site.py` §7). Nav, footer e config mudam só 
 | `package.json` / `package-lock.json` | Astro, `@astrojs/markdown-satteri`, Tailwind 4.3.5 e `@tailwindcss/vite` 4.3.5, html-validate, lighthouse; Node 22.23.5 |
 | `astro.config.mjs` | `build.format: 'preserve'` (cada rota sai como `x.html`, igual às URLs contratuais), fonte Inter local pela API `fonts`, Sätteri com os plugins de `src/markdown/legal.mjs`, Tailwind pelo plugin do Vite (`vite.plugins`) e o piso de navegador no `cssTarget` (Safari 16.4, Chrome 111, Firefox 128; ADR-008 §4) |
 | `src/styles/global.css` | ponto de entrada do Tailwind 4 (`@import 'tailwindcss' source(none)` + `@source` só de `src/`, ADR-008 §3), CSS próprio sem cor literal, movimento reduzido, tipografia do texto legal |
-| `src/styles/tokens.css` | tokens do handoff em `@theme` (`GHF Kit v3`, D11): superfícies, texto, acento por app (`data-app` no `<html>` → `*-app-acc`), papel da legal, semânticos, raio, sombra, tipografia, Inter. Único arquivo com cor literal depois da fatia 10 do WP-10 |
-| `src/styles/legado.css` | até a fatia 10 do WP-10 (ADR-008 §5): temas `[data-tema]` (um por página), nomes `brand.*`/`amber.*`/`glow` do antigo `tailwind.config.mjs` em `@theme inline`, compatibilidade do preflight do v3 e o CSS próprio com cor literal das páginas antigas |
+| `src/styles/tokens.css` | tokens do handoff em `@theme` (`GHF Kit v3`, D11): superfícies, texto, acento por app (`data-app` no `<html>` → `*-app-acc`), papel da legal, semânticos, raio, sombra, tipografia, Inter. Único arquivo com cor literal |
 
 `npm run build` = `astro build --force`. A saída é `dist/`, que não é versionada.
 
@@ -64,7 +63,7 @@ prop `lang`.
 
 | Caminho | Papel |
 |---|---|
-| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `type`/`width`/`height` lidos dos bytes da imagem e `og:image:alt` = `twitter:image:alt` (sem a prop `og`, a imagem da marca), Inter local, slot de JSON-LD, tema da página; faixa `SugestaoIdioma` no fim do `<body>` |
+| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `type`/`width`/`height` lidos dos bytes da imagem e `og:image:alt` = `twitter:image:alt` (sem a prop `og`, a imagem da marca), Inter local, slot de JSON-LD, app da página em `data-app`; faixa `SugestaoIdioma` no fim do `<body>` |
 | `src/layouts/LegalLayout.astro` | hero e card das páginas legais |
 | `src/components/Nav.astro`, `src/components/Footer.astro` | nav e footer, iguais em todas as páginas — mudam só aqui |
 | `src/components/SeletorIdioma.astro` | só as línguas da página: link com 2, lista com 3+ |

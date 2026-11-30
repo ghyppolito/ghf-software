@@ -3,7 +3,7 @@
 // em i18n/poleposition.ts. Links da página para a home vão à home do mesmo idioma. O acento da
 // casca vem de `app` (`data-app`, WP-10 fatia 2). Nav da landing (WP-10, fatia 8, como a do TopoWalk
 // na 7): as âncoras das seções que existem e a política do app (`itensNav`); corpo com o padrão do
-// Base, sem as classes `brand-*` do legado. O `og:image` é a arte 1200×630 com a captura do
+// Base. O `og:image` é a arte 1200×630 com a captura do
 // hero (WP-20), e o `alt` dele é o do hero.
 import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
@@ -32,7 +32,6 @@ const home = rota(lang, 'index.html');
   }}
   lang={lang}
   caminho="poleposition.html"
-  tema="ghf"
   app="poleposition"
   favicon={apps.poleposition.icone}
 >

@@ -3,7 +3,7 @@
 // i18n/eclipsego.ts. Links da página para a home vão à home do mesmo idioma. O acento da casca vem
 // de `app` (`data-app`, WP-10 fatia 2). Nav da landing (WP-10, fatia 5): as âncoras das seções que
 // existem e a política do app (`itensNav`), sem item atual (âncora não é página); corpo com o
-// padrão do Base, sem as classes `brand-*` do legado. O `og:image` é a arte 1200×630 só com ícone e
+// padrão do Base. O `og:image` é a arte 1200×630 só com ícone e
 // nome (WP-20): a captura real mostra um eclipse que já passou, então o `alt` é próprio, de ui.ts.
 import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
@@ -33,7 +33,6 @@ const home = rota(lang, 'index.html');
   }}
   lang={lang}
   caminho="eclipsego.html"
-  tema="ghf"
   app="eclipsego"
   favicon={apps.eclipsego.icone}
 >

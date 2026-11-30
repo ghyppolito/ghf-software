@@ -3,21 +3,21 @@
 // opção no `@tailwindcss/vite`, e com eles o CSS cresceu ~20 KB e atrasou o FCP da home (WP-10
 // fatia 1, CSS-V4-FALLBACKS-01). Dois blocos, os dois só têm efeito abaixo do piso:
 //
-// 1. Cor com opacidade (`bg-white/5`, `bg-brand-primary/20`) ou de `var()` sai duas vezes: uma
+// 1. Cor com opacidade (`bg-white/5`) ou de `var()` sai duas vezes: uma
 //    reserva em sRGB na regra e a real (`color-mix`) repetida dentro de
 //    `@supports (color: color-mix(in lab, red, red)) { mesmo seletor { … } }`. Todo navegador do
 //    piso tem `color-mix` (Safari 16.2, Chrome 111, Firefox 113). O plugin funde as duas numa regra:
 //    - reserva literal (`#ffffff0d`): o Tailwind já calculou a mesma cor; fica a reserva, que é
 //      menor, e o bloco sai;
-//    - reserva com `var()` ou `currentcolor` (as cores do legado, `rgb(var(--brand-primary))`, e
-//      os aliases `--app-acc`): a reserva é a cor opaca, sem a opacidade; fica o `color-mix`.
+//    - reserva com `var()` ou `currentcolor` (as cores dos tokens, inclusive os aliases
+//      `--app-acc`): a reserva é a cor opaca, sem a opacidade; fica o `color-mix`.
 //    Quando a regra anterior não é do mesmo seletor, o bloco só perde o invólucro.
-// 2. `@layer properties { @supports (… margin-trim … rgb(from …)) { *, … { --tw-…: … } } }`: dá
+// 2. `@layer properties { @supports (… margin-trim … cor relativa …) { *, … { --tw-…: … } } }`: dá
 //    valor inicial às variáveis `--tw-*` em navegador sem `@property` (Safari < 16.4, Firefox <
 //    128). O piso tem `@property`, e as regras `@property` ficam.
 //
 // Roda entre o Tailwind (`enforce: 'pre'`) e o minificador de CSS do Vite (no `vite:css-post`),
-// sobre o CSS de src/styles/global.css. Nenhuma classe sai. Abaixo do piso, cor de legado com
+// sobre o CSS de src/styles/global.css. Nenhuma classe sai. Abaixo do piso, cor de token com
 // opacidade fica sem cor e sombra/anel composto fica sem valor inicial, o que a D24 aceita.
 //
 // Teste: tools/test_sem_polyfill.mjs (`npm run test:css`), com a fixture de

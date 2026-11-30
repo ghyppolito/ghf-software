@@ -6,22 +6,28 @@
  *   export entrariam no CSS publicado (ADR-008 §3). Classe montada por concatenação de string não
  *   é detectada: é proibida. O que não puder ser literal vai para `@source inline(...)`, com o
  *   porquê.
- * - tokens.css: o sistema visual do handoff (`@theme`), único arquivo com cor literal depois da
- *   fatia 10 do WP-10.
- * - legado.css: temas `[data-tema]`, nomes `brand.*` e CSS próprio das páginas antigas, até a
- *   fatia 10 (ADR-008 §5). Lá está a regra de camadas deste arquivo também: classe simples em
- *   `@layer components` (o utilitário vence), seletor específico sem camada.
+ * - tokens.css: o sistema visual do handoff (`@theme`), único arquivo com cor literal.
+ * - Camadas: os utilitários do Tailwind 4 estão em `@layer utilities`, e CSS sem camada vence
+ *   qualquer camada. Por isso classe simples vai em `@layer components` (o utilitário vence) e
+ *   seletor específico fica sem camada (vence o utilitário).
  */
 @import 'tailwindcss' source(none);
 @import './tokens.css';
-@import './legado.css';
 
 @source '../';
 
+/* Cursor de botão: o preflight do Tailwind 4 deixa `default`; o site mantém o `pointer`
+ * (bloco do guia de migração do Tailwind 4). */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /* ------------------------------------------------------------------ CSS próprio
- * Copiado do <style> de index.html (WP-08, fatia 1) e das landings (fatias 2–5); o que tem cor
- * literal está em legado.css. Classe simples em `@layer components`: `text-*` posto no ícone e as
- * utilidades de animação vencem, como no Tailwind 3.
+ * Copiado do <style> de index.html (WP-08, fatia 1) e das landings (fatias 2–5). Classe simples em
+ * `@layer components`: `text-*` posto no ícone e as utilidades de animação vencem.
  */
 @layer components {
   /* Ícone em SVG inline (components/Icon.astro, WP-12): o mesmo tamanho, a mesma linha de base e a
@@ -104,7 +110,7 @@
   }
 }
 
-/* Sem camada (seletor específico, vence o utilitário como no Tailwind 3; legado.css). */
+/* Sem camada (seletor específico, vence o utilitário). */
 
 /* Revelar ao rolar — estado final */
 .reveal.active {
@@ -112,7 +118,7 @@
   transform: translateY(0);
 }
 
-/* Nav: transição do vidro ao rolar (o vidro, com cor literal, está em legado.css) */
+/* Nav: transição ao rolar */
 #navbar {
   transition: all 0.3s ease;
 }
@@ -186,7 +192,7 @@
  * src/content/legal/: o markdown não aceita classe, por isso os seletores. Valores do handoff da
  * rodada 3 (`Legal LottoExpert.dc.html`, LG:109-120), só com tokens de papel de tokens.css (WP-10,
  * fatia 3). O mesmo desenho nas 5 páginas, nada por seção (os destaques e a 1ª coluna por tema
- * das páginas antigas saíram com os temas `[data-tema='*-privacy']`); por app, só a cor: link, anel,
+ * das páginas antigas saíram com os temas por página); por app, só a cor: link, anel,
  * barra das caixas e marca do h2 no acento `-light` do `data-app` (WP-30, fatia 4). Desvios do handoff
  * (resposta 8 do usuário, 2026-11-22; o Claude Design confirma): `h2` em `text-h2` (24/32) no
  * lugar de 26/34, tabela em `text-small` (14/22) no lugar de 15/23, raio `--radius-ctl` (8).
