@@ -7,10 +7,10 @@
 
 ## 1. Onde parei
 
-- **WP-34 `done`** (2026-11-29): PR #65 mesclado em `feat/wp-08-layout-unico` (`5232a5f`), CI do #37 verde (run 46333944071), checklist do navegador ok pelo usuário. Vai ao ar no deploy único.
-- Emulador `lotto-api34`: Premium de debug ligado (estado em que estava), `wm size` resetado, demo mode desligado; `sysui_demo_allowed` ficou 1.
-- WP-33, 32, 30, 26, 27, 28 `done`; WP-10 `blocked`. `lychee` não rodou localmente.
-- **Próximo:** a sequência do `ESTADO.md`.
+- **WP-20 `doing`** (2026-11-29, 4 commits locais, sem push, 1b5758d..271c551): 5 imagens 1200×630 e `og:*`/`twitter:*` coerentes; auditoria sem achado alto. Falta o usuário confirmar o `alt` do EclipseGo e as ruas reais do mapa do TopoWalk; depois push/PR e CI do #37. WhatsApp/X/LinkedIn só após o deploy único.
+- **WP-35 criado** (logo da GHF), D37 em aberto. A posição na `SEQUENCIA` ainda não foi pedida ao usuário (não editada).
+- WP-34 `done`; WP-33, 32, 30, 26, 27, 28 `done`; WP-10 `blocked`. `lychee` não rodou localmente.
+- **Próximo:** perguntar a posição do WP-35 e a D37; depois a sequência do `ESTADO.md`.
 
 ## 2. Quebrado ou pela metade agora
 
@@ -58,7 +58,7 @@ Herdados: seletor com 3+ línguas (WP-16); Search Console, preview no WhatsApp e
 2. 2.06.00 na produção da Play (libera o deploy único);
 3. correções nos apps (achados `nota`): TopoWalk (furos de camada no mapa, nome da exclusão, PDF com título colado, strings `help_a1`/`help_a15`, termos sem data nova); Pole (Maps legacy http, rótulos mistos, pista aberta, título da análise, política sem data nova, nome "Hyppolito" sem acento nos termos: corrigido no app, roda-se `/legal poleposition` de novo);
 4. checklists de navegador da seção 3;
-5. sessão do WP-20 no Claude Design;
+5. responder a D37 (WP-35) e dizer onde o WP-35 entra na sequência; o WP-20 não usa mais o Claude Design (D16: o agente compôs as imagens);
 6. apagar as branches remotas já mescladas: `feat/wp-30-revisao-visual`, `feat/wp-26-termos-topowalk`, `feat/wp-27-termos-eclipsego`, `feat/wp-28-termos-poleposition`; locais: `feat/wp-10-fatia-9-lottoexpert`, `docs/wp-27-ampliado-wp-29-respostas-fatia-9`.
 
 **Depois do deploy:** cadastrar as URLs dos termos (TopoWalk, EclipseGo, Pole Position) na ficha da Play (pergunta 8 dos WPs 26–28).

@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**34 WPs** · 24 concluídos · 1 em andamento
+**35 WPs** · 24 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -72,6 +72,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-32](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega | infra | S | medio |  | — | — | `done` |
 | [WP-33](wps/WP-33-copy-do-lottoexpert-na-regua-2-07-02.md) | A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista | landing | M | medio | 🖥️ | — | ADR-007 | `done` |
 | [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `done` |
+| [WP-35](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | Logo da GHF inteiro, sem "since 1996" e legível no escuro | design | M | medio | 🖥️ | WP-20 | ADR-002, ADR-006, ADR-009 | `todo` |
 
 ## Bloqueios ativos
 

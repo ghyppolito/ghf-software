@@ -57,13 +57,13 @@ do escopo. O WP-11 só declarou o tamanho real das imagens atuais, e nenhuma é 
    script; Inter sai de `src/assets/fonts/inter-latin-wght.woff2`. Nenhum hex e nenhuma requisição de
    rede no modelo.
 4. **Uma imagem por app serve pt e en.** Texto dentro da arte: só nome próprio ("GHF Software", nome do
-   app) e `ghfsoftware.com`. Sem frase, slogan, preço nem "Desde 2004": texto traduzível exigiria duas
+   app) e `ghfsoftware.com` (*substituído pela Aprovação: a arte da GHF traz também "Kotlin · Flutter · Google Cloud · Firebase"*). Sem frase, slogan, preço nem "Desde 2004": texto traduzível exigiria duas
    versões (ADR-007). A captura é em português, e o `alt` en diz isso, como o hero já diz.
 5. **Conteúdo.** Captura real sem edição (D26), moldura só em CSS (D33 b); a arte pode sangrar a parte
-   de baixo da captura, não retocar. LottoExpert em tema claro (D35): `lottoexpert/hero.png`.
+   de baixo da captura, não retocar. LottoExpert em tema claro (D35): `lottoexpert/hero.png` (*substituído pela Aprovação: `lottoexpert/bolao.png`*).
    TopoWalk: `topowalk/hero.png`. Pole Position: `poleposition/painel.png`. EclipseGo:
    `eclipsego_phone_screen.png` (460×1024, captura real), **nunca** `eclipsego_screenshot.png` (mockup de
-   iPhone). Nada é ampliado além do tamanho nativo. Ícones: `lottoexpert_favicon_v3.png`,
+   iPhone) (*substituído pela Aprovação: só ícone e nome, sem captura*). Nada é ampliado além do tamanho nativo. Ícones: `lottoexpert_favicon_v3.png`,
    `topo-walk.png`, `poleposition.png` e, no EclipseGo, `eclipse-go.png` (442×442, que já traz o nome
    escrito; `eclipse-go-favicon.png` tem 48 px). Marca: só o símbolo de `GHFSoftware.png` na janela do
    `Logo.astro` (x 189–478, y 94–216, até 289 px de largura); "since 1996" não aparece. A imagem da
@@ -87,7 +87,7 @@ do escopo. O WP-11 só declarou o tamanho real das imagens atuais, e nenhuma é 
 
 **Arquivos-alvo:**
 
-- `tools/og/gerar.mjs` e `tools/og/modelo.html` (novos)
+- `tools/og/gerar.mjs` e `tools/og/modelo.html` (novos); `node tools/og/gerar.mjs [--saida <dir>]`, saída fora de `public/` (padrão: pasta temporária; só se copia para `public/assets/og/` depois da aprovação)
 - `public/assets/og/{ghf,lottoexpert,topowalk,poleposition,eclipsego}-v1.jpg` (novos, depois da aprovação)
 - `src/layouts/Base.astro`
 - `src/components/paginas/Pagina{Home,LottoExpert,TopoWalk,PolePosition,EclipseGo}.astro` (só `og` e o comentário dele)
@@ -153,3 +153,28 @@ Vistas numa página local com os rascunhos 1200×630.
 - **`alt` da marca:** "Logotipo da GHF Software" / "GHF Software logo".
 - Destinos dos achados que saem: os propostos pelo arquiteto (WP novo do logo pelo `/novo-wp`; 10b do WP-10; `nota`).
 - **Em aberto:** a arte da prévia do convite (WP-29, D32 (3)); a resposta não a cobriu.
+
+## Estado (2026-11-29)
+
+Status fica `doing`: faltam a confirmação do usuário em dois pontos, o push/PR e o CI do #37. Quatro commits locais
+(1b5758d, 1b98746, 357f10e, 271c551), sem push. Onde a seção "Aprovação das imagens" diverge do veredito, ela prevalece
+(texto só nome + `ghfsoftware.com` na GHF e sem "since 1996"; `lottoexpert/bolao.png` no LottoExpert; EclipseGo só ícone e
+nome), e os itens do veredito estão anotados.
+
+- **Implementação** (site-dev): `tools/og/`, `public/assets/og/*-v1.jpg`, `Base.astro`, as 5 páginas, `ui.ts`, `check_site.py` §14.
+- **Imagens:** as 5 JPEG são idênticas pixel a pixel às aprovadas (diferença 0), q88, de 57761 a 88012 bytes. O agente principal
+  trocou "maior qualidade que cabe" por q88 (a maior dava 249–303 KB, no limite do WhatsApp).
+- **Verificação no 271c551:** build, `check_site.py` (28 páginas, 808 links), contrato byte a byte, html-validate e unittest verdes;
+  `test:css` 21/21 e as mutações (lista na mensagem do 271c551) relatadas pelo site-dev, não repetidas por mim. Lighthouse "orçamento
+  cumprido" no 357f10e, **não repetido** no 271c551. `lychee` não rodou (não instalado; o CI cobre).
+- **Auditoria** (site-qa, site-seo-perf, site-ux): sem achado alto; correções no 271c551 (regra liga a imagem à página, JPEG
+  íntegro, alt obrigatório). O relatório do seo-perf errou ao dizer que a home pt não tem `og:locale:alternate`: ela tem `en_US`; só a 404 não tem.
+- **Pendente do usuário, antes do push:** (1) confirmar o `alt` do EclipseGo, redigido pelo agente ("Ícone e nome do EclipseGo" /
+  "EclipseGo icon and name"); (2) o mapa do TopoWalk mostra ruas reais ("Rua Antônio de Queiroga", "…Ayrton Senna"): pode ficar?
+- **Pós-deploy único (D13), não verificado:** link da home, de uma landing pt, uma en e uma legal no WhatsApp (prévia grande); X ou
+  LinkedIn sem corte; convite com a prévia inalterada. Só vira verificado com o relato do usuário.
+- **Achados:** os que o veredito lista como "fecham" estão `resolvido` em `achados-novos.md` (a parte do convite de
+  `OG-MOCKUP-JPEG-PESADO-01` segue no WP-29). As linhas do logo foram para o WP-35 (criado; D37 em aberto).
+  `LITERAIS-SEM-TOKEN-HOME-01` e `PRIV-NOME-ACESSIVEL-ORDEM-01` vão ao WP-10 (10b); `HOME-VER-TODAS-SEM-DESENHO-01`,
+  `LEGAL-CALLOUT-SEM-HANDOFF-01` e `PUBLIC-OG-ANTIGAS-ORFAS-01` são `nota`. Destinos aceitos pelo usuário ("pode seguir com as recomendadas").
+- **Impacto no WP-29:** a D32 (3) fica sem dono da arte do convite e `PaginaLottoExpert.astro:25` mudou; registrado como achado roteado ao WP-29.
