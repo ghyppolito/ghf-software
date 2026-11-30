@@ -13,8 +13,9 @@
 // a "Produtos"/"Products", o título da seção de apps da Home; a âncora continua `#portfolio`.
 // WP-30 (fatia 2, copy aprovada pelo usuário em 2026-11-24): `footer_desc` = `hero_desc` de home.ts,
 // verbatim. `EMAIL_SUPORTE`: o e-mail de contato, um lugar só (footer e CTA final da Home).
-// WP-20 (aprovados pelo usuário em 2026-11-29): `og_alt_marca` e `og_alt_eclipsego` são o `og:image:alt`
-// das artes sem captura (as outras landings usam o `alt` da captura que já publicam).
+// WP-20: `og_alt_marca` e `og_alt_eclipsego` são o `og:image:alt` das artes sem captura (as outras
+// landings usam o `alt` da captura que já publicam). O da marca foi aprovado pelo usuário em
+// 2026-11-29; o do EclipseGo é descrição factual redigida pelo agente, pendente de confirmação dele.
 // `Idioma` vem do mapa (idiomas.ts); fica reexportado aqui para os dicionários de src/i18n/.
 import type { Idioma } from './idiomas';
 

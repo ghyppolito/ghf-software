@@ -10,7 +10,7 @@
 // Não roda no build nem no CI: o raster muda com a versão do Chrome, e o JPEG commitado é o artefato.
 // Falha se faltar arquivo, token ou Chrome, se uma imagem for ampliada ou se o JPEG não couber.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -87,12 +87,22 @@ const ARTES = {
 };
 
 const { values } = parseArgs({ options: { saida: { type: 'string' } } });
-const saida = values.saida ? path.resolve(values.saida) : mkdtempSync(path.join(tmpdir(), 'ghf-og-'));
-const publico = path.join(REPO, 'public');
-if (saida === publico || saida.startsWith(publico + path.sep)) {
-  falha('--saida não pode ser public/: gere fora, confira e copie');
+if (values.saida !== undefined && !values.saida.trim()) falha('--saida vazio');
+
+/** Caminho real (symlinks resolvidos), mesmo que as últimas pastas ainda não existam. */
+function real(caminho) {
+  return existsSync(caminho) ? realpathSync(caminho) : path.join(real(path.dirname(caminho)), path.basename(caminho));
 }
-mkdirSync(saida, { recursive: true });
+
+function recusaPublico(caminho) {
+  const publico = realpathSync(path.join(REPO, 'public'));
+  const destino = real(caminho);
+  if (destino === publico || destino.startsWith(publico + path.sep)) {
+    falha('--saida não pode ser public/ (nem um link para lá): gere fora, confira e copie');
+  }
+}
+
+if (values.saida !== undefined) recusaPublico(path.resolve(values.saida));
 
 const css = readFileSync(arquivo(REPO, 'src', 'styles', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const modelo = readFileSync(arquivo(AQUI, 'modelo.html'), 'utf8');
@@ -111,6 +121,7 @@ function tokens(html) {
 const tmp = mkdtempSync(path.join(tmpdir(), 'ghf-og-chrome-'));
 process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));
 
+const prontas = [];
 for (const [nome, arte] of Object.entries(ARTES)) {
   const corpo = await arte.corpo();
   // sem os comentários, que citam nomes de marcador e de token
@@ -146,7 +157,19 @@ for (const [nome, arte] of Object.entries(ARTES)) {
     if (jpeg.length <= BYTES_MAX) break;
   }
   if (jpeg.length > BYTES_MAX) falha(`${nome}: ${jpeg.length} bytes com qualidade ${QUALIDADE_MIN} (máximo ${BYTES_MAX})`);
+  prontas.push({ nome, jpeg, qualidade });
+}
+
+// Só aqui, com as 5 prontas, algo é gravado no destino. O rename troca um link no lugar do arquivo em
+// vez de escrever no alvo dele.
+const saida = values.saida === undefined ? mkdtempSync(path.join(tmpdir(), 'ghf-og-')) : path.resolve(values.saida);
+mkdirSync(saida, { recursive: true });
+recusaPublico(saida);
+for (const { nome, jpeg, qualidade } of prontas) {
   const destino = path.join(saida, `${nome}-v1.jpg`);
-  writeFileSync(destino, jpeg);
-  console.log(`${destino}  ${LARGURA}×${ALTURA}  q${qualidade}  ${statSync(destino).size} bytes`);
+  const parcial = mkdtempSync(path.join(saida, '.parcial-'));
+  writeFileSync(path.join(parcial, 'arte.jpg'), jpeg);
+  renameSync(path.join(parcial, 'arte.jpg'), destino);
+  rmSync(parcial, { recursive: true });
+  console.log(`${destino}  ${LARGURA}×${ALTURA}  q${qualidade}  ${jpeg.length} bytes`);
 }

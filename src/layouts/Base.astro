@@ -95,6 +95,7 @@ const caminhoImagem = og.imagem;
 if (!caminhoImagem.startsWith('/')) {
   throw new Error(`og.imagem deve ser caminho do site, ex.: /assets/x.png (recebido: ${caminhoImagem})`);
 }
+if (!og.alt?.trim()) throw new Error(`og.alt vazio em ${caminho} (${lang}): toda og:image tem texto alternativo`);
 const imagem = SITE + caminhoImagem;
 // Premissa: o build roda na raiz do repositório (npm run build), e a imagem publicada em
 // /assets/x.png é o arquivo public/assets/x.png, copiado byte a byte para dist/ (ADR-002 §3).

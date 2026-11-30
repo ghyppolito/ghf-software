@@ -75,6 +75,10 @@ Checa:
      exatamente 1200×630 (WP-20); arquivo com no máximo OG_BYTES_MAX; og:image:type igual ao
      formato dos bytes, e a extensão coerente com ele; og:image:alt uma vez, não vazio e igual ao
      twitter:image:alt, e o da tradução diferente do pt; twitter:card = summary_large_image.
+     og:image é o da página: `/assets/og/<app>-v<n>.jpg` na landing do app (OG_LANDINGS), em toda
+     língua, e `/assets/og/ghf-v<n>.jpg` nas demais; caminho normalizado, sem og:image:url nem
+     og:image:secure_url. JPEG inteiro (termina em EOI) e sem APP1 (Exif/XMP). Na landing com captura
+     na arte (fora de OG_SEM_CAPTURA), og:image:alt é o `alt` de um `<img>` da própria página.
      `robots.txt` igual ao literal ROBOTS (nenhum `Disallow`), gerado por src/pages/robots.txt.ts;
      `sitemap.xml` (src/pages/sitemap.xml.ts) faz parse, seus `<loc>` são exatamente as URLs das
      INDEXAVEIS (sem repetir, cada uma existe em dist/) e cada `<url>` traz os mesmos três hreflang
@@ -1065,6 +1069,13 @@ OG_OBRIGATORIAS = ["og:type", "og:site_name", "og:url", "og:title", "og:descript
 OG_TAMANHO = (1200, 630)
 OG_BYTES_MAX = 307200
 OG_EXTENSOES = {"image/jpeg": (".jpg", ".jpeg"), "image/png": (".png",)}
+# Página pt da landing → nome da arte em public/assets/og/; toda outra página usa a da marca. Declarado
+# aqui (não lido de src/) para que a landing de um app com a arte de outro não passe.
+OG_LANDINGS = {"lottoexpert.html": "lottoexpert", "topowalk.html": "topowalk",
+               "poleposition.html": "poleposition", "eclipsego.html": "eclipsego"}
+OG_MARCA = "ghf"
+# Arte só com ícone e nome, sem captura da página: o alt é próprio (src/i18n/ui.ts)
+OG_SEM_CAPTURA = {"eclipsego.html"}
 
 arq_contrato = os.path.join(REPO, "tools", "contrato.sha256")
 html_contrato = sorted(linha.split()[-1] for linha in ler(arq_contrato).splitlines()
@@ -1086,6 +1097,7 @@ class Cabeca(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.canonicas, self.alternates, self.meta, self.jsonld, self.titulos = [], [], {}, [], []
+        self.alts = []  # `alt` de cada <img>
         self._ld = None
         self._titulo = None
         self._svg = 0
@@ -1104,6 +1116,8 @@ class Cabeca(HTMLParser):
             chave = d.get("property") or d.get("name")
             if chave:
                 self.meta.setdefault(chave.lower(), []).append(d.get("content", ""))
+        elif tag == "img":
+            self.alts.append(d.get("alt", ""))
         elif tag == "script" and d.get("type", "").lower() == "application/ld+json":
             self._ld = []
         elif tag == "title" and not self._svg:
@@ -1158,6 +1172,40 @@ def tipo_imagem(caminho):
     if b == b"\x89PNG\r\n\x1a\n":
         return "image/png"
     return "image/jpeg" if b[:3] == b"\xff\xd8\xff" else None
+
+
+def erros_jpeg(caminho):
+    """Integridade do JPEG: percorre os segmentos (não decodifica) até o EOI, que tem de ser o fim do
+    arquivo, e acusa APP1 (Exif/XMP)."""
+    with open(caminho, "rb") as f:
+        b = f.read()
+    achados, i, dados = [], 2, False
+    while i + 1 < len(b):
+        if b[i] != 0xFF:
+            if not dados:
+                return achados + [f"segmento inválido no byte {i}"]
+            i += 1
+            continue
+        marcador = b[i + 1]
+        if marcador == 0xFF:
+            i += 1
+        elif dados and (marcador == 0 or 0xD0 <= marcador <= 0xD7):
+            i += 2
+        elif marcador == 0xD9:
+            return achados + ([] if i + 2 == len(b) else [f"{len(b) - i - 2} bytes depois do EOI (FFD9)"])
+        else:
+            if marcador == 0xE1:
+                achados.append("tem APP1 (Exif/XMP)")
+            dados = marcador == 0xDA
+            tamanho = int.from_bytes(b[i + 2:i + 4], "big")
+            if tamanho < 2:
+                return achados + [f"segmento inválido no byte {i}"]
+            i += 2 + tamanho
+    return achados + ["não termina em EOI (FFD9): truncado"]
+
+
+def _espacos(texto):
+    return " ".join(texto.split())
 
 
 cabecas = {}
@@ -1242,6 +1290,20 @@ for caminho in paginas:
     imagem = (c.meta.get("og:image") or [""])[0]
     if imagem and not (imagem.startswith(SITE) and os.path.isfile(p(imagem[len(SITE):]))):
         erros.append(f"{rel}: og:image {imagem} não é URL absoluta de arquivo do site ({SITE}…)")
+    # a imagem é a da página, em caminho normalizado e sem tag concorrente
+    for chave in ("og:image:url", "og:image:secure_url"):
+        if chave in c.meta:
+            erros.append(f"{rel}: {chave} {c.meta[chave]} — só og:image declara a imagem")
+    caminho_og = imagem[len(SITE) - 1:] if imagem.startswith(SITE) else ""
+    if caminho_og and posixpath.normpath(caminho_og) != caminho_og:
+        erros.append(f"{rel}: og:image {imagem} com caminho não normalizado")
+    arte = OG_LANDINGS.get(pt_rel, OG_MARCA)
+    if imagem and not re.fullmatch(re.escape(SITE) + rf"assets/og/{arte}-v[1-9][0-9]*\.jpg", imagem):
+        erros.append(f"{rel}: og:image {imagem} não é a arte da página ({SITE}assets/og/{arte}-v<n>.jpg)")
+    if pt_rel in OG_LANDINGS and pt_rel not in OG_SEM_CAPTURA:
+        for alt_og in c.meta.get("og:image:alt", []):
+            if _espacos(alt_og) not in {_espacos(a) for a in c.alts if a.strip()}:
+                erros.append(f"{rel}: og:image:alt {alt_og!r} não é o alt de nenhum <img> da página")
     tw_imagem = c.meta.get("twitter:image", [])
     if tw_imagem and tw_imagem[:1] != [imagem]:
         erros.append(f"{rel}: twitter:image {tw_imagem} ≠ og:image {imagem!r}")
@@ -1254,6 +1316,8 @@ for caminho in paginas:
     if imagem.startswith(SITE) and os.path.isfile(p(imagem[len(SITE):])):
         arq_og = p(imagem[len(SITE):])
         real, tipo_real = dimensoes(arq_og), tipo_imagem(arq_og)
+        if tipo_real == "image/jpeg":
+            erros.extend(f"{rel}: og:image {imagem} {e}" for e in erros_jpeg(arq_og))
         if os.path.getsize(arq_og) > OG_BYTES_MAX:
             erros.append(f"{rel}: og:image {imagem} tem {os.path.getsize(arq_og)} bytes (máximo {OG_BYTES_MAX})")
         if tipo_real and c.meta.get("og:image:type", [])[:1] != [tipo_real]:
