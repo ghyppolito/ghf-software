@@ -191,7 +191,8 @@ function forma(c: ConteudoApp): unknown {
 }
 
 /** Falha o build se as línguas de uma landing não são espelho (ADR-007) ou se o conteúdo sai do
- *  template: texto vazio, imagem sem `alt` ou sem arquivo, mais de 4 destaques ou fatos. */
+ *  template: texto vazio, imagem sem `alt`, sem arquivo ou sem destaque que a use, destaque com
+ *  `icone` e `imagem`, mais de 4 destaques ou fatos. Teste: tools/test_landing.mjs. */
 export function exigeEspelho(app: string, c: Record<Idioma, ConteudoApp>, chavesImagem: string[] = []): void {
   const erros: string[] = [];
   const linguas = Object.keys(c) as Idioma[];
@@ -213,7 +214,17 @@ export function exigeEspelho(app: string, c: Record<Idioma, ConteudoApp>, chaves
         erros.push(`[${l}] planos.comparacao.principais: índice repetido ou fora de 0..${linhas.length - 1}`);
       }
     }
+    // Imagem passada ao Landing que nenhum destaque usa: o arquivo iria a dist/_astro/ sem aparecer.
+    for (const chave of chavesImagem) {
+      if (!x.funcionalidades.some((f) => f.imagem === chave)) {
+        erros.push(`[${l}] imagens.funcionalidades.${chave}: sem destaque que a use`);
+      }
+    }
     x.funcionalidades.forEach((f, i) => {
+      // O ícone é do destaque sem imagem (Funcionalidades.astro): com imagem, ele não sairia.
+      if (f.icone !== undefined && f.imagem !== undefined) {
+        erros.push(`[${l}] funcionalidades[${i}]: \`icone\` e \`imagem\` juntos`);
+      }
       if (f.imagem === undefined) {
         if (f.imagemTipo) erros.push(`[${l}] funcionalidades[${i}]: \`imagemTipo\` sem imagem`);
         return;

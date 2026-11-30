@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build --force",
     "test:css": "node --test tools/test_sem_polyfill.mjs",
+    "test:landing": "node --test tools/test_landing.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
