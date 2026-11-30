@@ -2,7 +2,7 @@
 id: WP-20
 titulo: Imagens de compartilhamento 1200×630 por página e twitter:card coerente
 area: design
-status: todo
+status: doing
 depende_de: [WP-11]
 adr: [ADR-005]
 spec: docs/AVALIACAO.md
