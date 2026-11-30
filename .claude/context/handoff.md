@@ -7,11 +7,11 @@
 
 ## 1. Onde parei
 
-Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**. Em 2026-11-30, WP-35 (logo da GHF) implementado em dois commits na `feat/wp-35-logo-da-ghf` (`9687a0a`, `bfa91f0`) e aprovado pelo usuário no navegador ("Está ok"); o PR está sendo aberto; status `doing`. WP-36 (`dist/_astro` sem consumidor) na fila, logo após o WP-35.
+Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, `6af1a45`). Em 2026-11-30 o usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está; D37 decidida (#68); CI do `2e42c98` verde (run 46438103563). Também em 2026-11-30 o usuário aprovou as 5 imagens a 360 px ("ok aprovado"): **WP-20 `done`**. Em 2026-11-30, WP-35 (logo da GHF) `done`: PR #70 mesclado em `83efc7d` (`9687a0a`, `bfa91f0`, `1bf7bc7`), arte e navegador aprovados pelo usuário; CI do #37 nesse commit verde nos três jobs (run 46477072474). WP-36 (`dist/_astro` sem consumidor) é o próximo, livre para `/wp WP-36`.
 
 ## 2. Quebrado ou pela metade agora
 
-- **WP-35** (logo da GHF) `doing`: implementado e aprovado no navegador; faltam `lychee` (só no CI) e o CI do PR. Lighthouse não foi repetido depois das correções (só tocaram `tools/`). Pós-deploy: teste de resultados avançados do Google. Achados novos: dois no WP-36, cinco `nota`.
+- **WP-35** `done`. Achados novos: dois no WP-36, cinco `nota`. O SVG do handoff (D37 a2) é `nota`, sem dono.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
 - **WP-10 `blocked`:** fatia 9 sem duas capturas.
   - scanner: existe no adkit (`../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png`, 2.07.02, tema claro, 1080×2400); falta decidir o enquadramento.
@@ -24,6 +24,7 @@ Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, 
 
 `python3 -m http.server 8080 -d dist`. Reportado pelo usuário e **fechado**: WP-33 ("naveguei o site todo, tudo ok") e WP-34 ("validei a tela do lotto expert e esta ok").
 
+- **WP-35 (só depois do deploy único):** teste de resultados avançados do Google em `Organization` e `MobileApplication` (não verificado). Sem `-v2`: prévia do WhatsApp não se aplica.
 - **WP-20:** o usuário viu os rascunhos numa página local, **não as páginas** (as imagens publicadas foram aprovadas a 360 px em 2026-11-30). Prévias no WhatsApp/X/LinkedIn (home, uma landing pt, uma en, uma legal; convite inalterado) só depois do deploy único.
 - **WP-30:** foco por Tab nas 4 cores de acento; Ctrl+P de uma legal; hover do sumário das legais; `prefers-reduced-motion`; Safari e Firefox sem `animation-timeline`.
 - **Páginas novas (WP-26 a 28):** `/topowalk-terms.html`, `/eclipsego-terms.html`, `/poleposition-terms.html` (pt e `/en/`); `/topowalk-privacy.html` (16 seções); `/en/poleposition-privacy.html` seção 2; landings `/topowalk.html` e `/poleposition.html` a 360, 768 e 1280.
@@ -33,7 +34,7 @@ Fechei WP-32 (#62), WP-33 (#63, #64) e WP-34 (#65, #66) e mesclei o WP-20 (#67, 
 
 ## 4. Próxima ação
 
-**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Depois do CI do PR do WP-35: `done` e `/wp WP-36`.
+**Do agente:** com o enquadramento do scanner decidido, usar a captura do adkit; capturar a prestação de contas no `emulator-5580`; fechar a fatia 9 (também `CAPTURAS-BARRA-GESTOS-01`); depois a 10b. Próximo da `SEQUENCIA`: WP-36 (`/wp WP-36`).
 
 **Do usuário, em ordem de impacto no prazo:**
 1. dizer quem faz a arte da prévia do convite (WP-29);
