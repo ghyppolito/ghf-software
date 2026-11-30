@@ -11,12 +11,12 @@
 //   Competitiva" (LOTTO-COPY-VANTAGEM-01). A `meta` é texto do usuário. O `alt` descreve a Home sem
 //   valores e sem falar em ganho.
 // - `funcionalidades` (ordem: fechamento, bolão, scanner, prestação de contas — decisão do usuário em
-//   2026-11-24, WP-30 fatia 2; as duas com captura abrem o zigzag e as duas sem captura fecham em cartões):
+//   2026-11-24, WP-30 fatia 2; as três com captura abrem o zigzag e a sem captura fecha em cartão):
 //   ASO:35 (mais o limite do plano gratuito de FC/LT e LC:49: o teste vale na Lotofácil e na Mega-Sena), ASO:37 (8 modalidades; a frase X/Y é LC:15 e "a garantia é sobre pontos, não sobre lucro" é
 //   ../lotto-expert/docs/SPEC_desdobramento_fechamento_volante.md:91 — a ASO:37 diz "garanta uma
 //   premiação mínima", que a landing não usa), ASO:41 (mais os
 //   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Pro na landing (o texto legal não muda).
-//   Scanner e prestação de contas ainda sem captura (D26): só texto, sem placeholder.
+//   Prestação de contas ainda sem captura (D26): só texto, sem placeholder.
 // - `todas`: LT `feat16_*` e FC:43-44 (Teimosinha), LC:82-87 e APP:102@c6ed3e9b (conferência:
 //   "Vincule cada jogo a um concurso." de LC:82-87 + P2, "Premium" trocado por "Pro"; WP-33, D36 a1),
 //   ASO:45 (resultados), APP:117@c6ed3e9b (Meu Desempenho, com "inclusive dos seus bolões" e a amostra
@@ -82,9 +82,10 @@ export const lottoexpert = {
       },
       {
         titulo: 'Scanner de bilhetes',
-        icone: 'camera',
         descricao:
           'Aponte a câmera e confira seus jogos na hora. O app identifica números, concursos e calcula seus prêmios automaticamente, tudo no seu celular, sem enviar foto para nenhum servidor. O plano gratuito tem 3 capturas de teste, na Lotofácil e na Mega-Sena; no Pro, ilimitado.',
+        imagem: 'scanner',
+        alt: 'Scanner do LottoExpert na Lotofácil: a câmera enquadra um jogo de 15 dezenas, com o aviso de 1 jogo capturado e o botão Ver Resultados.',
       },
       {
         titulo: 'Prestação de contas do bolão',
@@ -269,9 +270,10 @@ export const lottoexpert = {
       },
       {
         titulo: 'Ticket scanner',
-        icone: 'camera',
         descricao:
           'Point the camera and check your tickets on the spot. The app reads the numbers and draws and calculates your prizes automatically, all on your phone, without sending any photo to a server. The free plan includes 3 test captures, for Lotofácil and Mega-Sena; Pro is unlimited.',
+        imagem: 'scanner',
+        alt: 'LottoExpert scanner on Lotofácil: the camera frames a 15-number game, with the notice of 1 game captured and the Ver Resultados button (app interface in Portuguese).',
       },
       {
         titulo: 'Sweepstake settlement',

@@ -2,7 +2,7 @@
 id: WP-10
 titulo: A home e as landings de app seguem o sistema visual do handoff
 area: design
-status: blocked
+status: doing
 depende_de: [WP-06, WP-08]
 adr: [ADR-001, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, ADR-009]
 spec: docs/AVALIACAO.md
@@ -17,13 +17,13 @@ branch: feat/wp-10-fatia-10a-aceite-parcial
 
 **Depende de:** WP-06 (handoff), WP-08 (componentes únicos) · **Achados roteados:** ECLIPSE-ICONE-OFFLINE-01 (ícone do card "offline" do EclipseGo, D21), POLE-PRINTS-2X-01 (do WP-12) · o WP-19 (rodada 3) está `done` e não segura mais as landings
 
-**Estado (2026-11-25):** fatias 7 e 8 entregues (abaixo). Falta: fatia 9 (capturas do scanner, do usuário, e da prestação de contas, do agente, com o concurso 3090 já sorteado), 10b e `apps.ts` do LottoExpert na 2.06.00 quando sair na Play. `blocked` até as capturas do scanner.
+**Estado (2026-11-30):** fatias 7 e 8 entregues; fatia 9 **parcial** (scanner entregue, branch `feat/wp-10-fatia-9-scanner`, commits locais `83236c7` e `35cc95e`, sem push nem PR). `doing`, não `blocked`. Falta: prestação de contas (abaixo), `CAPTURAS-BARRA-GESTOS-01` e `apps.ts` (já em `v2.07.00` pelo WP-33), e depois a 10b. A fatia 9 não fecha.
 
-**Capturas da fatia 9 (2026-11-29, usuário):** "a captura do scanner ja tem no adkit e a prestacao de contas da para usar o
-emulador também". Scanner: `../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png` (commit `2ce307f` do adkit, 2.07.02,
-tema claro, jogo sintético; 1080×2400, e as outras capturas são 1080×1920: enquadramento a decidir na retomada).
-Prestação de contas: emulador `lotto-api34`, com a cópia #3093 lacrada, que sorteia em 01/12
-(`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`). Só a prestação de contas e a 10b ainda seguram o `blocked`.
+**Capturas da fatia 9 (2026-11-29/30, usuário):** scanner e prestação de contas vêm do adkit e do emulador.
+- **Scanner (entregue em 2026-11-30):** `../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png` (commit `2ce307f` do adkit, 2.07.02, tema claro), celular do dono com volante neutro impresso, sem marca da Caixa (nem emulador, nem bilhete real). Recorte A: left 0, top 126, 1080×2214, sem barra de status nem de gestos. O recorte é exceção à D26 ("só redimensiona e converte"), registrada como nota na D26 sem reabri-la. Alt pt aprovado; alt en com "game" em vez de "ticket", como aprovado. Andamento escolhido: "Scanner agora, resto depois".
+- **Orçamento:** `bytes_imagem` de `/lottoexpert.html` 159366 → 194534 (medido 162112 + 20 %), autorizado. Lighthouse em `83236c7`: "orçamento cumprido", página 222 KB, img 158 KB, perf 100, LCP 1,80 s. `bytes_total` tem só 15–20 KB de folga (achado novo, abaixo).
+- **Navegador:** `/lottoexpert.html` e `/en/lottoexpert.html` a 360, 768 e 1280, seção Funcionalidades: "Está ok". Aprova a seção com o scanner, não o checklist inteiro da fatia 9 (`handoff.md` §3).
+- **Prestação de contas (falta):** emulador `lotto-api34`, cópia #3093 lacrada, que sorteia em 01/12 (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`). Ninguém verificou que a tela aparece; fica em cartão até lá.
 
 **Retomada (2026-11-24):** o WP-30 está `done`. Retomar depois do WP-32: fatias 7 (TopoWalk), 8 (Pole Position), 9 (capturas do scanner e da prestação de contas do LottoExpert) e 10b, já na direção do WP-30 (`design/REVISAO-VISUAL.md` §7). A fatia 9 fica parcial na `feat/wp-10-fatia-9-lottoexpert`. A 10b recebe `LEGAL-VOLTAR-BORDA-CASCA-01` e `ICONE-ECLIPSE-48PX-01`; a 7, `TOPOWALK-SELO-CONTRASTE-01`.
 
@@ -397,7 +397,7 @@ prova é o checklist de navegador.
    - **Capturas (D26):** o agente captura no emulador (`../lotto-expert/scripts/emulador.sh`,
      `emulator-5580`, build debug 2.06.00, Pro pelo toggle de debug), com dados de exemplo sem dado
      pessoal. Feitas: Home (hero), fechamento da Lotofácil, bolão "Turma do Trabalho" lacrado. Faltam:
-     **scanner**, que o usuário captura no próprio celular com bilhete real; **prestação de contas**,
+     **scanner** (resolvido em 2026-11-30 com a captura do adkit, ver "Capturas da fatia 9"); **prestação de contas**,
      depois do sorteio da Mega-Sena 3090 (bolão de exemplo já lacrado nesse concurso). Telas da 2.06.00
      valem mesmo antes da Play; se a versão mudar, recapturar.
    - **`/en/`:** mesmas capturas em pt (o app só tem pt), com `alt` em inglês, como no EclipseGo.
@@ -422,7 +422,7 @@ prova é o checklist de navegador.
    - Capturas `hero`, `fechamento` e `bolao` 1080x1920 da 2.06.00 em demo mode. Removidos: mockup, `lottoexpert.png` e os 9 logos.
    - Orçamento Lighthouse de `/lottoexpert.html` (325778 / 144680) autorizado. Medido: perf 98, a11y 100, bp 100, seo 100, LCP 2,25 s.
    - Prova: build, `check_site.py` (raiz e `dist`), contrato, html-validate, unittest 42 OK, `test:css` 21 pass. `lychee` não rodou localmente (CI cobre).
-   **Falta para fechar a fatia 9 (4 destaques com captura):** scanner (o usuário captura no celular com bilhete real; o agente recorta só a barra de status) e prestação de contas (o agente captura no `emulator-5580` depois do sorteio da Mega-Sena 3090, de 24/11/2026; bolão "Turma do Trabalho" já lacrado nesse concurso). Depois: `apps.ts` (`tag` e `atualizadoEm` da 2.06.00) quando a versão chegar à Play.
+   **Falta para fechar a fatia 9 (atualizado em 2026-11-30):** o scanner já entrou (ver "Capturas da fatia 9" no alto). Faltam a prestação de contas (emulador `lotto-api34`, bolão #3093, sorteio de 01/12; a tela ainda não foi verificada), `CAPTURAS-BARRA-GESTOS-01` e o `apps.ts`, já em `v2.07.00` (WP-33). Depois: 10b.
 10. A fatia 10 se divide em 10a e 10b (D29, complemento de 2026-11-22). As duas ficam numa
     posição diferente da ordem: a 10a vem logo depois da 6, a 10b é a última.
 
