@@ -156,8 +156,8 @@ Vistas numa página local com os rascunhos 1200×630.
 
 ## Estado (2026-11-29)
 
-Status fica `doing`: faltam a confirmação do usuário em dois pontos, o push/PR e o CI do #37. Quatro commits locais
-(1b5758d, 1b98746, 357f10e, 271c551), sem push. Onde a seção "Aprovação das imagens" diverge do veredito, ela prevalece
+Status fica `doing`: faltam dois "ok" do usuário (abaixo). **Mesclado** no PR #67 em `6af1a45` (2026-11-29, quatro commits:
+1b5758d, 1b98746, 357f10e, 271c551); CI do #37 verde nesse commit (run 46341316906: plano, site com lychee, lighthouse). Onde a seção "Aprovação das imagens" diverge do veredito, ela prevalece
 (texto só nome + `ghfsoftware.com` na GHF e sem "since 1996"; `lottoexpert/bolao.png` no LottoExpert; EclipseGo só ícone e
 nome), e os itens do veredito estão anotados.
 
@@ -169,7 +169,7 @@ nome), e os itens do veredito estão anotados.
   cumprido" no 357f10e, **não repetido** no 271c551. `lychee` não rodou (não instalado; o CI cobre).
 - **Auditoria** (site-qa, site-seo-perf, site-ux): sem achado alto; correções no 271c551 (regra liga a imagem à página, JPEG
   íntegro, alt obrigatório). O relatório do seo-perf errou ao dizer que a home pt não tem `og:locale:alternate`: ela tem `en_US`; só a 404 não tem.
-- **Pendente do usuário, antes do push:** (1) confirmar o `alt` do EclipseGo, redigido pelo agente ("Ícone e nome do EclipseGo" /
+- **Pendente do usuário (perguntado em 2026-11-29, sem resposta; (2) já está na imagem mesclada, e um "não" gera `topowalk-v2`, pois o `-v1` ainda não foi ao ar):** (1) confirmar o `alt` do EclipseGo, redigido pelo agente ("Ícone e nome do EclipseGo" /
   "EclipseGo icon and name"); (2) o mapa do TopoWalk mostra ruas reais ("Rua Antônio de Queiroga", "…Ayrton Senna"): pode ficar?
 - **Pós-deploy único (D13), não verificado:** link da home, de uma landing pt, uma en e uma legal no WhatsApp (prévia grande); X ou
   LinkedIn sem corte; convite com a prévia inalterada. Só vira verificado com o relato do usuário.

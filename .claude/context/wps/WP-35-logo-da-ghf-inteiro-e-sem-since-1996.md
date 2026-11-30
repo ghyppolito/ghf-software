@@ -51,7 +51,7 @@ do ponto direito, medido no WP-20, ainda não tem linha em `achados-novos.md`.
 **Ler antes:** D37; ADR-006 §1-2; ADR-009 §1-2 e §5; `src/components/Logo.astro`;
 `GHF Kit v3.dc.html:244-270` (rodada 3); `docs/AVALIACAO.md` §3.3.
 
-## Fatia 1 — o símbolo inteiro (não depende de arte nem da D37)
+## Fatia 1 — o símbolo inteiro (não depende da arte)
 
 Recorte mecânico do PNG atual, sem redesenho: `src/assets/img/ghf-simbolo.png`, por `sharp.extract` com a
 janela que contém x 190–485 e y 96–213 e a proporção 52:22 (sugestão: `left 186, top 91, width 304,
@@ -60,20 +60,18 @@ height 128`; o texto do logo começa em y 235). O comando fica no comentário do
 caixa 52×22 do handoff não muda. Fecha o corte e `LOGO-RECORTE-DECODIFICA-01`. O comentário do
 `Logo.astro` (linhas 2-8 e 10-12) deixa de citar a sessão do WP-20 e a janela antiga.
 
-O `/wp` para no pré-voo enquanto a D37 estiver aberta (`decisoes:` vale para o WP inteiro). Se o usuário
-quiser o corte antes da arte, a fatia 1 sai para um WP próprio (S, `decisoes: []`), com estes critérios.
+## Fatia 2 — a arte e os consumidores
 
-## Fatia 2 — a arte e os consumidores (depois da D37)
+D37 (decidida em 2026-11-30): o agente deriva a arte do PNG atual, sem redesenhar (a2) e sem texto (b1).
+**PARA** com a arte pronta: o usuário aprova cada arquivo antes de ele entrar em `public/assets/`.
 
-Conforme a resposta da D37. **PARA** com a arte pronta: o usuário aprova antes de qualquer arquivo entrar
-em `public/assets/`.
-
-1. `Logo.astro`: versão escura da arte no lugar do recorte; sai o `brightness`, porque a cor passa a
-   ser da arte. Se for SVG, inline ou por `astro:assets`, sem texto.
+1. `Logo.astro`: versão escura da arte (o símbolo recortado, com a cor fixada para fundo escuro) no
+   lugar do recorte; sai o `brightness`, porque a cor passa a ser da arte. Raster, por `astro:assets`, sem
+   texto. O SVG do handoff fica para depois (D37 (a2)).
 2. `Organization.logo`: arquivo quadrado novo em `public/assets/` (URL fixa, ADR-006 §2), com lado de pelo
    menos 112 px, legível em fundo branco e escuro, sem ampliar raster. `GHFSoftware.png` fica em
    `public/assets/` (nunca sobrescrito: buscadores guardam a URL) e sem consumidor.
-3. Favicon padrão (`Base.astro:80`): o mesmo quadrado, se a D37 (c) mandar.
+3. Favicon padrão (`Base.astro:80`): o mesmo quadrado (D37 (c1)).
 4. `ghf-v2.jpg` **só se a arte do símbolo mudar**: `tools/og/gerar.mjs` grava `<nome>-v1.jpg` fixo no
    laço final, então o sufixo passa a ser por arte; só a da GHF vai a `-v2`; `-v1` fica no lugar,
    porque a prévia está em cache pela URL. `Base.astro` (`/assets/og/ghf-v1.jpg`) passa a `-v2`. O
@@ -81,7 +79,8 @@ em `public/assets/`.
 5. EclipseGo: emenda ao ADR-009 §2 (`/adr`, antes do código), com a regra "`image` é o ícone do app em
    `public/assets/`, com o menor lado ≥ 112 px; é o favicon quando ele tem esse tamanho, senão um campo
    próprio em `apps.ts`". `apps.ts` e `tools/regras_apps.py` seguem a emenda, e a regra passa a ler o
-   tamanho do arquivo. Origem da imagem: D37 (d).
+   tamanho do arquivo. Origem da imagem: `public/assets/eclipse-go.png`,
+   442×442 (D37 (d1)).
 6. `check_site.py` §14: `Organization.logo` quadrado e com lado ≥ 112 px, lido dos bytes.
 
 **Arquivos-alvo:**
@@ -96,7 +95,7 @@ em `public/assets/`.
 **Fora:** `tools/contrato.sha256` e os arquivos dele, convite, `public/assets/*` existente,
 `tools/lighthouse.py` e o orçamento, `package.json`, texto da `ghf-v1.jpg`.
 
-**Passos:** fatia 1; `/verify`; D37; arte; aprovação do usuário; fatia 2 com a emenda do ADR; `/verify`;
+**Passos:** fatia 1; `/verify`; arte; aprovação do usuário; fatia 2 com a emenda do ADR; `/verify`;
 auditoria `site-qa`, `site-seo-perf` e `site-ux`.
 
 **Critérios de aceite:**
