@@ -37,7 +37,7 @@ function arquivo(...partes) {
   return caminho;
 }
 
-/** URL da imagem de `pasta` (src/assets/img/); falha se `largura`×`altura` (a exibida) passar da nativa. */
+/** URL da imagem de `pasta` (padrão: src/assets/img/); falha se `largura`×`altura` (a exibida) passar da nativa. */
 async function imagem(nome, largura, altura = 0, pasta = path.join(ASSETS, 'img')) {
   const caminho = arquivo(pasta, nome);
   const nativa = await sharp(caminho).metadata();

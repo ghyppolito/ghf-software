@@ -11,7 +11,7 @@
 //                    cantos retos e fundo até a borda.
 // A saída padrão é uma pasta nova do diretório temporário, nunca public/: quem publica copia depois da
 // aprovação, e arte nova na URL fixa é -v2, nunca sobrescrita. Não roda no build nem no CI.
-// Falha se faltar arquivo ou token, ou se o recorte cortar o símbolo.
+// Falha se faltar arquivo ou token, ou se a caixa do símbolo na origem não for a esperada.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -70,14 +70,20 @@ if (info.channels !== 4 || info.width < RECORTE.left + RECORTE.width || info.hei
   falha(`GHFSoftware.png: ${info.width}×${info.height}, ${info.channels} canais — não é a arte esperada`);
 }
 
+let [x0, y0, x1, y1] = [info.width, info.height, -1, -1]; // caixa real do alfa > 0, acima do texto
 for (let y = 0; y < info.height; y += 1) {
   for (let x = 0; x < info.width; x += 1) {
     const i = (y * info.width + x) * 4;
-    const dentro = x >= SIMBOLO.left && x < SIMBOLO.left + SIMBOLO.width
-      && y >= SIMBOLO.top && y < SIMBOLO.top + SIMBOLO.height;
-    if (data[i + 3] > 0 && y < TEXTO_Y && !dentro) falha(`GHFSoftware.png: pixel do símbolo fora da caixa (${x}, ${y})`);
+    if (data[i + 3] > 0 && y < TEXTO_Y) {
+      [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+    }
     for (let c = 0; c < 3; c += 1) data[i + c] = Math.min(255, Math.round(GANHO * data[i + c]));
   }
+}
+if (x0 !== SIMBOLO.left || y0 !== SIMBOLO.top
+  || x1 !== SIMBOLO.left + SIMBOLO.width - 1 || y1 !== SIMBOLO.top + SIMBOLO.height - 1) {
+  falha(x1 < 0 ? 'GHFSoftware.png: símbolo todo transparente'
+    : `GHFSoftware.png: símbolo em x ${x0}–${x1}, y ${y0}–${y1}, diferente da caixa esperada`);
 }
 
 const recorta = (area) => sharp(data, { raw: info }).extract(area).png().toBuffer();

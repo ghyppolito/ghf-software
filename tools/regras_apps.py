@@ -438,6 +438,8 @@ def confere_adr009(rotulo, html, app, site, tamanho, ano_fundacao):
                     erros.append(f"{rotulo}: MobileApplication.image {esperada!r} com {t[0]}×{t[1]}: menor lado abaixo de {IMAGEM_MIN} px (ADR-009)")
             if campo == "imagem":
                 t = tamanho(app["icone"].lstrip("/"))
-                if t is not None and min(t) >= IMAGEM_MIN:
+                if t is None:
+                    erros.append(f"{rotulo}: {app['nome']} com imagem em apps.ts e icone {app['icone']!r} que não existe no site ou não é PNG nem JPEG legível (ADR-009)")
+                elif min(t) >= IMAGEM_MIN:
                     erros.append(f"{rotulo}: {app['nome']} com imagem em apps.ts e icone já com {t[0]}×{t[1]}: sem duas fontes, tire a imagem (ADR-009)")
     return erros

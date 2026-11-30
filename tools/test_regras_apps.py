@@ -313,6 +313,15 @@ class JsonLdAdr009(unittest.TestCase):
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("icone já com 112×120: sem duas fontes", erros[0])
 
+    def test_imagem_com_icone_estreito(self):
+        # 111×512: o menor lado é o que conta, então a imagem é necessária
+        self.assertEqual(self.confere_imagem("/assets/estreito.png", "/assets/grande.png"), [])
+
+    def test_imagem_com_icone_ausente_morde(self):
+        erros = self.confere_imagem("/assets/nada.png", "/assets/grande.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("icone '/assets/nada.png' que não existe no site", erros[0])
+
     def test_url_description_e_oferta(self):
         apps, _ = valido()
         html = troca_ld(ler("landing.html"), url="https://ghfsoftware.com/en/alfa.html", description="Outra.",

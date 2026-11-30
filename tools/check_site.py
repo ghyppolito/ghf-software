@@ -89,11 +89,12 @@ Checa:
      `id` do botão da Play da página; o texto do JSON-LD (já decodificado) passa pela régua do §5.
      ADR-009 (regras_apps.confere_adr009): `MobileApplication.url` = canonical, `description` = meta
      description, `image` = SITE + `imagem` do app em apps.ts ou, sem ela, o `icone` (o arquivo existe
-     e o menor lado, lido dos bytes, tem ≥ 112 px; `imagem` com `icone` já ≥ 112 é erro), `offers` com
+     e o menor lado, lido do cabeçalho do PNG ou JPEG, tem ≥ 112 px; `imagem` com `icone` ausente,
+     sem cabeçalho legível ou já ≥ 112 é erro; a integridade do arquivo não é conferida), `offers` com
      `availability` InStock só se o app não é `indisponivel`; `Organization.description` = meta
      description, `foundingDate` = o ano de `since_2004` de src/i18n/home.ts (e ele aparece no corpo),
      `sameAs` = lista de https:// contida nos links do `<footer>`. `Organization.logo` é URL absoluta de
-     arquivo do site, quadrado e com lado ≥ 112 px, lidos dos bytes.
+     arquivo do site, quadrado e com lado ≥ 112 px, lidos do cabeçalho do PNG ou JPEG (não a integridade).
      Título e descrição (WP-21): `<title>` (uma vez, lido com as entidades decodificadas) com no
      máximo TITLE_MAX caracteres e description com no máximo DESCRIPTION_MAX; og:title =
      twitter:title = `<title>` e og:description = twitter:description = description (uma fonte só
