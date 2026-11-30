@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**35 WPs** · 25 concluídos · 0 em andamento
+**35 WPs** · 25 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -25,7 +25,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | # | WP | Status | Nota |
 |---|---|---|---|
 | 1 | [WP-10 — A home e as landings de app seguem o sistema visual do handoff](wps/WP-10-redesign-com-o-handoff.md) | `blocked` | redesign da home e das landings de app com o handoff: hierarquia por app, anatomia única de landing, página legal legível. L, depois do WP-06 e WP-08 |
-| 2 | [WP-35 — Logo da GHF inteiro, sem "since 1996" e legível no escuro](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | `todo` | logo da GHF inteiro, sem 'since 1996' e legível no escuro (D37 decidida: arte derivada do PNG atual, sem texto, aprovada arquivo por arquivo): recorte do símbolo, depois logo quadrado do JSON-LD, favicon padrão e `image` do EclipseGo, com emenda ao ADR-009 §2. M, visual; sai de `feat/wp-08-layout-unico`, vai no deploy único se fechar a tempo e não o segura |
+| 2 | [WP-35 — Logo da GHF inteiro, sem "since 1996" e legível no escuro](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | `doing` | logo da GHF inteiro, sem 'since 1996' e legível no escuro (D37 decidida: arte derivada do PNG atual, sem texto, aprovada arquivo por arquivo): recorte do símbolo, depois logo quadrado do JSON-LD, favicon padrão e `image` do EclipseGo, com emenda ao ADR-009 §2. M, visual; sai de `feat/wp-08-layout-unico`, vai no deploy único se fechar a tempo e não o segura |
 | 3 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
 | 4 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
 | 5 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
@@ -72,7 +72,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-32](wps/WP-32-lab-do-lighthouse-com-gzip-como-o-pages.md) | O Lighthouse do CI mede o site com gzip, como o GitHub Pages entrega | infra | S | medio |  | — | — | `done` |
 | [WP-33](wps/WP-33-copy-do-lottoexpert-na-regua-2-07-02.md) | A landing do LottoExpert vende o que o app 2.07.02 vende, sem conferência paga, ROI nem Algoritmo Especialista | landing | M | medio | 🖥️ | — | ADR-007 | `done` |
 | [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `done` |
-| [WP-35](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | Logo da GHF inteiro, sem "since 1996" e legível no escuro | design | M | medio | 🖥️ | WP-20 | ADR-002, ADR-006, ADR-009 | `todo` |
+| [WP-35](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | Logo da GHF inteiro, sem "since 1996" e legível no escuro | design | M | medio | 🖥️ | WP-20 | ADR-002, ADR-006, ADR-009 | `doing` |
 
 ## Bloqueios ativos
 

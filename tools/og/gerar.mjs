@@ -37,9 +37,9 @@ function arquivo(...partes) {
   return caminho;
 }
 
-/** URL da imagem de src/assets/img/; falha se `largura`×`altura` (a exibida) passar da nativa. */
-async function imagem(nome, largura, altura = 0) {
-  const caminho = arquivo(ASSETS, 'img', nome);
+/** URL da imagem de `pasta` (src/assets/img/); falha se `largura`×`altura` (a exibida) passar da nativa. */
+async function imagem(nome, largura, altura = 0, pasta = path.join(ASSETS, 'img')) {
+  const caminho = arquivo(pasta, nome);
   const nativa = await sharp(caminho).metadata();
   if (largura > nativa.width || altura > nativa.height) {
     falha(`${nome}: exibida a ${largura} px, nativa ${nativa.width}×${nativa.height} — nada é ampliado`);
@@ -58,7 +58,8 @@ async function soIcone(nome, icone) {
 }
 
 async function marca() {
-  return `<div class="m"><div class="s"><img src="${await imagem('GHFSoftware.png', 677)}"></div>`
+  const simbolo = await imagem('GHFSoftware.png', 677, 0, path.join(REPO, 'public', 'assets'));
+  return `<div class="m"><div class="s"><img src="${simbolo}"></div>`
     + '<h1>GHF Software</h1><div class="l">Kotlin · Flutter · Google Cloud · Firebase</div></div>';
 }
 
