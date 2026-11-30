@@ -15,7 +15,7 @@
 ## 2. Quebrado ou pela metade agora
 
 Fatia 9 do WP-10 sem duas capturas:
-- **scanner:** o usuário, no celular, com bilhete real; o agente recorta só a barra de status.
+- **scanner:** já existe no adkit (`../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png`, 2.07.02, tema claro, 1080×2400); falta decidir o enquadramento (usuário, 2026-11-29).
 - **prestação de contas:** o agente, no emulador do LottoExpert (`scripts/emulador.sh` em `../lotto-expert`, AVD `lotto-api34`, porta 5580). No emulador o "Turma do Trabalho" que existe é o #3092, sorteado e **não lacrado** (7/10, "Convite Bloqueado"); o #3090 lacrado não aparece na lista. Não se verificou se a prestação de contas aparece sem lacre. A cópia #3093, lacrada em 2026-11-29 para o WP-34, sorteia em 01/12 e pode servir (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`).
 
 Faltam também a 10b e o `apps.ts` com a 2.06.00 (o §21 avisa "tag v2.06.00 depois de v2.05.03"), quando a versão sair na Play. Ajuste futuro, sem WP: traçado do Pole com o contorno de Interlagos (`POLE-TRACADO-INTERLAGOS-01`; emulador `pole-play34`, imagem Google Play, porta 5584, criado e desligado).

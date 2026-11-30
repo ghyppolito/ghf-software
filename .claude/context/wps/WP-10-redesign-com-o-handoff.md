@@ -19,6 +19,12 @@ branch: feat/wp-10-fatia-10a-aceite-parcial
 
 **Estado (2026-11-25):** fatias 7 e 8 entregues (abaixo). Falta: fatia 9 (capturas do scanner, do usuário, e da prestação de contas, do agente, com o concurso 3090 já sorteado), 10b e `apps.ts` do LottoExpert na 2.06.00 quando sair na Play. `blocked` até as capturas do scanner.
 
+**Capturas da fatia 9 (2026-11-29, usuário):** "a captura do scanner ja tem no adkit e a prestacao de contas da para usar o
+emulador também". Scanner: `../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png` (commit `2ce307f` do adkit, 2.07.02,
+tema claro, jogo sintético; 1080×2400, e as outras capturas são 1080×1920: enquadramento a decidir na retomada).
+Prestação de contas: emulador `lotto-api34`, com a cópia #3093 lacrada, que sorteia em 01/12
+(`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`). Só a prestação de contas e a 10b ainda seguram o `blocked`.
+
 **Retomada (2026-11-24):** o WP-30 está `done`. Retomar depois do WP-32: fatias 7 (TopoWalk), 8 (Pole Position), 9 (capturas do scanner e da prestação de contas do LottoExpert) e 10b, já na direção do WP-30 (`design/REVISAO-VISUAL.md` §7). A fatia 9 fica parcial na `feat/wp-10-fatia-9-lottoexpert`. A 10b recebe `LEGAL-VOLTAR-BORDA-CASCA-01` e `ICONE-ECLIPSE-48PX-01`; a 7, `TOPOWALK-SELO-CONTRASTE-01`.
 
 **Objetivo:** tokens do handoff em `src/styles/tokens.css` (`@theme`, ADR-008); home com hierarquia por app (um
