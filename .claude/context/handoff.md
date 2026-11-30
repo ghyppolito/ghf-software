@@ -7,10 +7,10 @@
 
 ## 1. Onde parei
 
-- **WP-34 implementado e auditado em commits locais** (`e539a86` e HEAD), status `doing` (`visual: true`). Faltam: checklist do navegador do usuário (no WP), push e PR para `feat/wp-08-layout-unico` (só com autorização).
+- **WP-34 implementado e auditado em commits locais** (`e539a86` e HEAD), status `doing` (`visual: true`). Checklist do navegador ok (usuário, 2026-11-29). Faltam push e PR para `feat/wp-08-layout-unico` (só com autorização) e o CI do #37; depois, `done`.
 - Emulador `lotto-api34`: Premium de debug ligado (estado em que estava), `wm size` resetado, demo mode desligado; `sysui_demo_allowed` ficou 1.
 - WP-33, 32, 30, 26, 27, 28 `done`; WP-10 `blocked`. `lychee` não rodou localmente.
-- **Próximo:** relato do usuário sobre o WP-34, depois a sequência do `ESTADO.md`.
+- **Próximo:** push, PR e CI do WP-34, depois a sequência do `ESTADO.md`.
 
 ## 2. Quebrado ou pela metade agora
 

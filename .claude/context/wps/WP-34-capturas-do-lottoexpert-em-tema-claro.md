@@ -168,3 +168,6 @@ Commits `e539a86` (capturas) e o seguinte, HEAD (alt do bolão e orçamento). St
 - texto das telas legível nos destaques;
 - nenhum dado pessoal;
 - `alt` do bolão em "cotas".
+
+**Relato do usuário (2026-11-29):** "validei a tela do lotto expert e esta ok", com `dist/` do `a4de650` servido
+localmente. Falta o CI do #37 depois do merge do PR do WP para fechar (`done`).
