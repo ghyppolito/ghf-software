@@ -2,7 +2,7 @@
 id: WP-34
 titulo: As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro
 area: landing
-status: doing
+status: done
 depende_de: []
 adr: [ADR-006, ADR-007]
 spec: ""
@@ -171,3 +171,6 @@ Commits `e539a86` (capturas) e o seguinte, HEAD (alt do bolão e orçamento). St
 
 **Relato do usuário (2026-11-29):** "validei a tela do lotto expert e esta ok", com `dist/` do `a4de650` servido
 localmente. Falta o CI do #37 depois do merge do PR do WP para fechar (`done`).
+
+**Fechamento (2026-11-29):** PR #65 mesclado (`5232a5f`); CI do #37 verde nesse commit (run 46333944071: `plano`,
+`site`, `lighthouse`). WP fechado (`done`).
