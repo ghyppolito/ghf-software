@@ -3,14 +3,13 @@
 // landing (components/landing/, WP-10 fatia 9; D29) com o conteúdo de i18n/lottoexpert.ts. Nav e
 // footer ficam na página (paginas/PaginaLottoExpert.astro). tools/check_site.py §5 lê este arquivo
 // (FONTES_LOTTO): ele fica, mesmo fino.
-// Capturas (D26, respostas do usuário em 2026-11-24): telas do app 2.07.02 em tema claro (D35, WP-34),
-// feitas no emulador lotto-api34 com dado fictício, em src/assets/img/lottoexpert/, sem edição (o
-// astro:assets só redimensiona e converte). O hero é a Home, inteira na moldura de
-// aparelho (WP-30, fatia 2: sai o recorte quadrado). O scanner vem de
-// ../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png (2ce307f do adkit, 1080×2400, jogo
-// sintético), sem a barra de status nem a de gestos: recorte left 0, top 126, 1080×2214, escolhido
-// pelo usuário em 2026-11-30. Só a prestação de contas ainda está sem captura: o destaque sai em
-// cartão, com ícone.
+// Capturas (D26, D35): telas do app 2.07.02 em tema claro, em src/assets/img/lottoexpert/ (o
+// astro:assets só redimensiona e converte). Hero, fechamento e bolão: emulador lotto-api34, dado
+// fictício, sem edição (WP-34); o hero é a Home, inteira na moldura de aparelho (WP-30, fatia 2).
+// Scanner: ../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png (2ce307f do adkit, 1080×2400),
+// do celular do dono com volante neutro impresso, sem marca da Caixa; a única edição é o recorte que
+// tira a barra de status e a de gestos (left 0, top 126, 1080×2214), escolhido pelo usuário em
+// 2026-11-30. Só a prestação de contas ainda está sem captura: o destaque sai em cartão, com ícone.
 import Landing from './landing/Landing.astro';
 import hero from '../assets/img/lottoexpert/hero.png';
 import fechamento from '../assets/img/lottoexpert/fechamento.png';
