@@ -30,6 +30,7 @@ RE_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 OBRIGATORIOS = ("nome", "id", "pagina", "privacidade", "icone", "atualizadoEm", "tag")
 MAX_DESTAQUE = 4
 DIAS_AVISO = 30
+IMAGEM_MIN = 112  # menor lado, em px, do `image` do JSON-LD e do `Organization.logo` (ADR-009, emenda)
 VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -123,6 +124,8 @@ def le_apps_ts(texto):
             erros.append(f"apps.ts: `{chave}` sem {', '.join(faltam)} (formato `campo: 'valor'`)")
         elif not campos["icone"].startswith("/assets/"):
             erros.append(f"apps.ts: `{chave}` com icone \"{campos['icone']}\" fora de /assets/ (URL fixa de public/, ADR-006)")
+        elif "imagem" in campos and not campos["imagem"].startswith("/assets/"):
+            erros.append(f"apps.ts: `{chave}` com imagem \"{campos['imagem']}\" fora de /assets/ (URL fixa de public/, ADR-006)")
         elif data_iso(campos["atualizadoEm"]) is None:
             erros.append(f"apps.ts: `{chave}` com atualizadoEm \"{campos['atualizadoEm']}\" fora de AAAA-MM-DD válida")
     return apps, ordem, erros
@@ -378,10 +381,11 @@ class LePagina(HTMLParser):
             self.texto.append(data)
 
 
-def confere_adr009(rotulo, html, app, site, existe, ano_fundacao):
+def confere_adr009(rotulo, html, app, site, tamanho, ano_fundacao):
     """Erros dos campos do ADR-009 no JSON-LD da página. `app`: o registro de apps.ts da landing
-    (None fora das landings); `site`: `https://ghfsoftware.com/`; `existe(rel)`: o arquivo existe
-    em dist/; `ano_fundacao`: o de `le_fundacao`. JSON-LD que não faz parse fica para o §14."""
+    (None fora das landings); `site`: `https://ghfsoftware.com/`; `tamanho(rel)`: (largura,
+    altura) do arquivo de dist/, ou None se não existe ou não é legível; `ano_fundacao`: o de
+    `le_fundacao`. JSON-LD que não faz parse fica para o §14."""
     pg = LePagina()
     pg.feed(html)
     pg.close()
@@ -422,9 +426,20 @@ def confere_adr009(rotulo, html, app, site, existe, ano_fundacao):
                 erros.append(f"{rotulo}: MobileApplication.url {o.get('url')!r} ≠ canonical {canonica!r} (ADR-009)")
             if o.get("description") != descricao:
                 erros.append(f"{rotulo}: MobileApplication.description {o.get('description')!r} ≠ meta description {descricao!r} (ADR-009)")
-            esperada = site.rstrip("/") + app["icone"]
+            campo = "imagem" if "imagem" in app else "icone"
+            esperada = site.rstrip("/") + app[campo]
             if o.get("image") != esperada:
-                erros.append(f"{rotulo}: MobileApplication.image {o.get('image')!r} ≠ {esperada!r}, o icone de {app['nome']} em apps.ts (ADR-009)")
-            elif not existe(app["icone"].lstrip("/")):
-                erros.append(f"{rotulo}: MobileApplication.image {esperada!r}: o arquivo não existe no site (ADR-009)")
+                erros.append(f"{rotulo}: MobileApplication.image {o.get('image')!r} ≠ {esperada!r}, o campo `{campo}` de {app['nome']} em apps.ts (ADR-009)")
+            else:
+                t = tamanho(app[campo].lstrip("/"))
+                if t is None:
+                    erros.append(f"{rotulo}: MobileApplication.image {esperada!r}: o arquivo não existe no site ou não é PNG nem JPEG legível (ADR-009)")
+                elif min(t) < IMAGEM_MIN:
+                    erros.append(f"{rotulo}: MobileApplication.image {esperada!r} com {t[0]}×{t[1]}: menor lado abaixo de {IMAGEM_MIN} px (ADR-009)")
+            if campo == "imagem":
+                t = tamanho(app["icone"].lstrip("/"))
+                if t is None:
+                    erros.append(f"{rotulo}: {app['nome']} com imagem em apps.ts e icone {app['icone']!r} que não existe no site ou não é PNG nem JPEG legível (ADR-009)")
+                elif min(t) >= IMAGEM_MIN:
+                    erros.append(f"{rotulo}: {app['nome']} com imagem em apps.ts e icone já com {t[0]}×{t[1]}: sem duas fontes, tire a imagem (ADR-009)")
     return erros

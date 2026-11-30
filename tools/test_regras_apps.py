@@ -58,6 +58,8 @@ class LeituraApps(unittest.TestCase):
         self.assertEqual(apps["alfa"]["nome"], "Alfa")  # o comentário com `nome: 'Ignorado'` não conta
         self.assertEqual(apps["alfa"]["termos"], "alfa-terms.html")
         self.assertEqual(apps["delta"]["tag"], "v3.1.4")
+        self.assertEqual(apps["gama"]["imagem"], "/assets/gama-grande.png")
+        self.assertNotIn("imagem", apps["alfa"])  # opcional: fora de OBRIGATORIOS
         self.assertTrue(apps["eps"]["indisponivel"])
         self.assertFalse(apps["alfa"]["indisponivel"])
 
@@ -77,6 +79,12 @@ class LeituraApps(unittest.TestCase):
                 _, _, erros = r.le_apps_ts(ler(caso))
                 self.assertEqual(len(erros), 1, erros)
                 self.assertIn("`gama` com atualizadoEm", erros[0])
+
+    def test_imagem_fora_de_assets(self):
+        for ruim in ("assets/gama-grande.png", "/img/gama-grande.png", ""):
+            _, _, erros = r.le_apps_ts(ler("valido.ts").replace("imagem: '/assets/gama-grande.png'", f"imagem: '{ruim}'"))
+            self.assertEqual(len(erros), 1, erros)
+            self.assertIn(f'`gama` com imagem "{ruim}" fora de /assets/', erros[0])
 
     def test_formato_ausente(self):
         self.assertTrue(r.le_apps_ts("export const outra = 1;")[2])
@@ -199,8 +207,9 @@ class Home(unittest.TestCase):
 SITE = "https://ghfsoftware.com/"
 
 
-def existe_fixture(rel):
-    return rel in {"assets/alfa.png", "assets/beta.png"}
+def tamanho_fixture(rel):
+    return {"assets/alfa.png": (112, 120), "assets/beta.png": (512, 512), "assets/pequeno.png": (48, 48),
+            "assets/estreito.png": (111, 512), "assets/grande.png": (442, 442)}.get(rel)
 
 
 def troca_ld(html, **campos):
@@ -223,55 +232,101 @@ class JsonLdAdr009(unittest.TestCase):
         self.assertTrue(r.le_fundacao("outra: 'x'")[1])
 
     def test_organization_correta(self):
-        self.assertEqual(r.confere_adr009("index.html", ler("organization.html"), None, SITE, existe_fixture, "2004"), [])
+        self.assertEqual(r.confere_adr009("index.html", ler("organization.html"), None, SITE, tamanho_fixture, "2004"), [])
 
     def test_founding_date_com_outro_ano_do_corpo_morde(self):
         # 2026 está no corpo (data do card), mas não é o ano de since_2004
         html = troca_ld(ler("organization.html"), foundingDate="2026")
-        erros = r.confere_adr009("index.html", html, None, SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("index.html", html, None, SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("foundingDate '2026' ≠ o ano de since_2004", erros[0])
 
     def test_founding_date_fora_do_corpo(self):
         html = ler("organization.html").replace("Desde 2004", "Desde sempre").replace("desde 2004", "desde sempre")
-        erros = r.confere_adr009("index.html", html, None, SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("index.html", html, None, SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("não aparece no corpo", erros[0])
 
     def test_organization_description_e_same_as(self):
         html = troca_ld(ler("organization.html"), description="Outra.", sameAs=["https://www.facebook.com/fora-do-rodape"])
-        erros = r.confere_adr009("index.html", html, None, SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("index.html", html, None, SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 2, erros)
         self.assertIn("Organization.description 'Outra.' ≠ meta description", erros[0])
         self.assertIn("sameAs com ['https://www.facebook.com/fora-do-rodape'] fora dos links do <footer>", erros[1])
         for ruim in ([], "https://www.youtube.com/c/ghf", ["http://www.youtube.com/c/ghf"]):
-            erros = r.confere_adr009("index.html", troca_ld(ler("organization.html"), sameAs=ruim), None, SITE, existe_fixture, "2004")
+            erros = r.confere_adr009("index.html", troca_ld(ler("organization.html"), sameAs=ruim), None, SITE, tamanho_fixture, "2004")
             self.assertEqual(len(erros), 1, (ruim, erros))
             self.assertIn("não é lista não vazia de URLs https://", erros[0])
 
     def test_landing_correta(self):
         apps, _ = valido()
-        self.assertEqual(r.confere_adr009("alfa.html", ler("landing.html"), apps["alfa"], SITE, existe_fixture, "2004"), [])
+        self.assertEqual(r.confere_adr009("alfa.html", ler("landing.html"), apps["alfa"], SITE, tamanho_fixture, "2004"), [])
 
     def test_image_de_outro_app_morde(self):
         # o arquivo existe, mas é o ícone de Beta
         apps, _ = valido()
         html = troca_ld(ler("landing.html"), image="https://ghfsoftware.com/assets/beta.png")
-        erros = r.confere_adr009("alfa.html", html, apps["alfa"], SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("alfa.html", html, apps["alfa"], SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("image 'https://ghfsoftware.com/assets/beta.png' ≠ 'https://ghfsoftware.com/assets/alfa.png'", erros[0])
 
     def test_image_sem_arquivo(self):
         apps, _ = valido()
-        erros = r.confere_adr009("alfa.html", ler("landing.html"), apps["alfa"], SITE, lambda rel: False, "2004")
+        erros = r.confere_adr009("alfa.html", ler("landing.html"), apps["alfa"], SITE, lambda rel: None, "2004")
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("o arquivo não existe no site", erros[0])
+
+    def confere_imagem(self, icone, imagem=None, image=None):
+        apps, _ = valido()
+        alfa = dict(apps["alfa"], icone=icone, **({"imagem": imagem} if imagem else {}))
+        html = troca_ld(ler("landing.html"), image="https://ghfsoftware.com" + (image or imagem or icone))
+        return r.confere_adr009("alfa.html", html, alfa, SITE, tamanho_fixture, "2004")
+
+    def test_imagem_com_icone_pequeno(self):
+        self.assertEqual(self.confere_imagem("/assets/pequeno.png", "/assets/grande.png"), [])
+
+    def test_icone_pequeno_sem_imagem_morde(self):
+        erros = self.confere_imagem("/assets/pequeno.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("com 48×48: menor lado abaixo de 112 px", erros[0])
+
+    def test_menor_lado_decide(self):
+        erros = self.confere_imagem("/assets/estreito.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("com 111×512: menor lado abaixo de 112 px", erros[0])
+
+    def test_favicon_no_lugar_da_imagem_morde(self):
+        erros = self.confere_imagem("/assets/pequeno.png", "/assets/grande.png", image="/assets/pequeno.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("≠ 'https://ghfsoftware.com/assets/grande.png', o campo `imagem` de Alfa", erros[0])
+
+    def test_imagem_pequena_ou_ausente_morde(self):
+        erros = self.confere_imagem("/assets/pequeno.png", "/assets/estreito.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("com 111×512", erros[0])
+        erros = self.confere_imagem("/assets/pequeno.png", "/assets/nada.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("o arquivo não existe no site", erros[0])
+
+    def test_imagem_com_icone_suficiente_morde(self):
+        erros = self.confere_imagem("/assets/alfa.png", "/assets/grande.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("icone já com 112×120: sem duas fontes", erros[0])
+
+    def test_imagem_com_icone_estreito(self):
+        # 111×512: o menor lado é o que conta, então a imagem é necessária
+        self.assertEqual(self.confere_imagem("/assets/estreito.png", "/assets/grande.png"), [])
+
+    def test_imagem_com_icone_ausente_morde(self):
+        erros = self.confere_imagem("/assets/nada.png", "/assets/grande.png")
+        self.assertEqual(len(erros), 1, erros)
+        self.assertIn("icone '/assets/nada.png' que não existe no site", erros[0])
 
     def test_url_description_e_oferta(self):
         apps, _ = valido()
         html = troca_ld(ler("landing.html"), url="https://ghfsoftware.com/en/alfa.html", description="Outra.",
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "BRL"})
-        erros = r.confere_adr009("alfa.html", html, apps["alfa"], SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("alfa.html", html, apps["alfa"], SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 3, erros)
         self.assertIn("offers", erros[0])
         self.assertIn("MobileApplication.url 'https://ghfsoftware.com/en/alfa.html' ≠ canonical", erros[1])
@@ -280,11 +335,11 @@ class JsonLdAdr009(unittest.TestCase):
     def test_indisponivel_sem_in_stock(self):
         apps, _ = valido()
         alfa = dict(apps["alfa"], indisponivel=True)
-        erros = r.confere_adr009("alfa.html", ler("landing.html"), alfa, SITE, existe_fixture, "2004")
+        erros = r.confere_adr009("alfa.html", ler("landing.html"), alfa, SITE, tamanho_fixture, "2004")
         self.assertEqual(len(erros), 1, erros)
         self.assertIn("InStock só se o app não é `indisponivel`", erros[0])
         html = troca_ld(ler("landing.html"), offers={"@type": "Offer", "price": "0", "priceCurrency": "BRL"})
-        self.assertEqual(r.confere_adr009("alfa.html", html, alfa, SITE, existe_fixture, "2004"), [])
+        self.assertEqual(r.confere_adr009("alfa.html", html, alfa, SITE, tamanho_fixture, "2004"), [])
 
 
 class Tag(unittest.TestCase):

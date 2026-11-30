@@ -2,7 +2,7 @@
 id: WP-35
 titulo: Logo da GHF inteiro, sem "since 1996" e legível no escuro
 area: design
-status: todo
+status: doing
 depende_de: [WP-20]
 adr: [ADR-002, ADR-006, ADR-009]
 spec: docs/AVALIACAO.md
@@ -47,6 +47,69 @@ do ponto direito, medido no WP-20, ainda não tem linha em `achados-novos.md`.
 5. **JSON-LD.** `Organization.logo` é 677×369, e o Google prefere quadrado. `MobileApplication.image` do EclipseGo é 48×48
    (`apps.ts:71,172`), abaixo de 112 px. O ADR-009 §2 amarra `image` ao favicon e
    `tools/regras_apps.py:426` cobra. Os outros três ícones passam de 112 px (512, 252×257, 225×223).
+
+## Veredito de arquitetura (site-arquiteto, 2026-11-30): APROVADO, com as condições abaixo
+
+Onde divergir das fatias, vale esta seção. Nenhuma URL contratual, texto legal ou workflow de deploy; a
+lista fechada `PUBLIC` (`check_site.py:998`) não muda. Medidas com `sharp` sobre `GHFSoftware.png` e o
+`dist/` de 2026-11-30.
+
+1. **Recorte (corrige a fatia 1).** `left 182, top 89, width 312, height 132`: 52:22 exato, 17151 pixels com
+   alfa > 0 (todos) e, reduzido a 104×44, alfa máximo 3 na borda. A sugestão 304×128 não é 52:22: o
+   `sharp` do Astro usa `cover` quando recebe largura e altura, e apara 0,5 px; 298×126 encosta o
+   símbolo na borda (alfa 133 em 104×44). Custo: o símbolo exibido vai de 53,3 (cortado em 52) a
+   49,3 px de largura. Critério a mais: alfa ≤ 8 na borda das duas variantes publicadas.
+2. **Arquivos.** Três, e nenhum outro:
+   - `src/assets/img/ghf-simbolo.png`, 312×132: fatia 1 com a cor original; fatia 2 regrava o mesmo
+     arquivo com a cor fixada. Não tem URL fixa (sai com hash), então regravar é permitido;
+   - `public/assets/ghf-logo-v1.png`: o quadrado, URL fixa do `Organization.logo`. Arte nova é `-v2`;
+   - `src/assets/img/ghf-logo-v1.png`: cópia byte a byte (`cmp`), que o `Base.astro:109-112` exige pelo
+     mesmo nome para o favicon de 48 px (ADR-006 §1).
+3. **`src/assets/img/GHFSoftware.png` sai na fatia 2.** O glob `eager` de `Base.astro:109` (e o de
+   `LegalLayout.astro:63`) publica em `dist/_astro/` o PNG original que nenhuma página transforma: hoje
+   acontece com `eclipse-go.CDNhVVkm.png` (339 KB). Sem consumidor, o `GHFSoftware.png` iria ao ar
+   inteiro, com "since 1996". O `gerar.mjs:61` passa a lê-lo de `public/assets/` (mesmos bytes), sem
+   outra mudança na composição. Critério: `ls dist/_astro | grep -E 'GHFSoftware|^ghf-(simbolo|logo).*\.png'`
+   mostra só o favicon de 48 px. O `eclipse-go` em `_astro` é achado do `site-docs`, não deste WP.
+4. **Derivação reproduzível.** `tools/logo/gerar.mjs` (novo, fatia 2; `sharp` do lockfile, fora do build e do
+   CI, saída nunca em `public/`, como `tools/og/`): lê `public/assets/GHFSoftware.png` e o `--color-bg` de
+   `src/styles/tokens.css`, grava os dois PNG. Nenhum hex digitado. Na fatia 1 basta o comando no
+   comentário do `Logo.astro`; na fatia 2 o comentário aponta o script.
+5. **Cor.** Padrão proposto ao usuário: `min(255, round(1,9·v))` em R, G e B, alfa intacto, que é o filtro
+   publicado e o que o handoff desenha (`GHF Kit v3.dc.html:250`). Ardósia mediana (84,111,129) vira
+   (160,211,245): 11,77:1 sobre `--color-bg`.
+6. **Quadrado: fundo sólido, não transparente.** O projeto já obriga: "legível em branco e escuro" mais
+   cor fixada para escuro (D37 a2). O símbolo clareado sobre branco dá 1,60:1 (nós 1,22:1), e o
+   original transparente dá 5,29:1 no branco, com nós a 2,00:1, e 3,04:1 na aba escura (`#202124`). O
+   handoff também desenha o favicon em quadrado com `--bg` (`GHF Kit v3.dc.html:265`). Então: 336×336
+   (48×7), fundo `--color-bg` opaco, símbolo nativo 296×118 centrado (folga lateral de 20 px), sem
+   escala. O usuário escolhe na aprovação da arte: cantos retos (padrão) ou arredondados com borda,
+   como no handoff (canto transparente); a folga, que muda só o lado, nunca a escala; e se a leitura
+   a 16 px (símbolo de 14×6 px) serve. Se não servir, é decisão nova (D37 c1), não redesenho do agente.
+   Mostrar em 336, 48, 32 e 16 px, sobre branco, `--color-bg` e `#202124`.
+7. **`ghf-v2.jpg`: critério.** Para cada pixel com alfa > 0 do símbolo, comparar R, G, B e alfa da arte com o
+   PNG original depois do item 5. Diferença ≤ 1 em todo canal: a arte **não mudou**; não há `-v2`, e
+   `modelo.html`, o sufixo do `gerar.mjs` e `Base.astro:93` não mudam (o `filter` do modelo dá a mesma
+   cor). Qualquer diferença > 1 (o usuário pediu outra cor, por exemplo `#94BEDD`): há `-v2` pelo item 4 da
+   fatia 2, e o modelo troca o `filter` pela arte nova. Não comparar JPEG: o raster muda com a
+   versão do Chrome. Mudar só o recorte ou o quadrado não muda a `og:image`.
+8. **EclipseGo.** Emenda de 2026-11-30 no ADR-009. Em `apps.ts`, campo opcional `imagem` (só em `eclipsego`,
+   `/assets/eclipse-go.png`) e `image: SITE + (a.imagem ?? a.icone)`. O `favicon` do `Base`, o ícone da
+   legal e `icones-apps.ts` não mudam. Em `regras_apps.py`: `le_apps_ts` confere `imagem` sob
+   `/assets/` (fora de `OBRIGATORIOS`); `confere_adr009` troca o `existe(rel)` por `tamanho(rel)` → `(l, a)`
+   ou `None` (o módulo segue sem ler disco; o `check_site.py` passa `dimensoes` de `:1147` guardado por
+   `isfile`). Acusa: `image` ≠ esperada; arquivo ausente ou ilegível; menor lado < 112; `imagem`
+   declarada com `icone` já ≥ 112. Nos testes, `existe_fixture` e o `lambda rel: False`
+   (`test_regras_apps.py:202,266`) viram tamanhos; casos novos por `dict(apps["alfa"], imagem=…)`, como
+   o de `indisponivel` (`:282`): as fixtures HTML não mudam; `valido.ts` ganha um `imagem` para o parse.
+9. **`Organization.logo`.** Em `check_site.py` (bloco do `logo`, depois de `isfile`): dimensões lidas, lado igual e ≥ 112.
+   Também atualizar a docstring do §14 (`:90-94`). `organization.html` pode seguir com o logo antigo: a
+   regra não está em `confere_adr009`.
+10. **Arquivos-alvo a mais:** `tools/logo/gerar.mjs` (novo), remoção de `src/assets/img/GHFSoftware.png`.
+
+**Erros do WP contra o código:** `image` está em `apps.ts:173`, não `:172`; a regra vai de
+`regras_apps.py:425` a `:429`; o texto do logo começa em y 234, não 235; o corte já tem linha,
+`LOGO-CORTE-DIREITO-01` (`achados-novos.md:271`), e os achados já estão roteados para o `WP-35`.
 
 **Ler antes:** D37; ADR-006 §1-2; ADR-009 §1-2 e §5; `src/components/Logo.astro`;
 `GHF Kit v3.dc.html:244-270` (rodada 3); `docs/AVALIACAO.md` §3.3.
@@ -114,6 +177,40 @@ auditoria `site-qa`, `site-seo-perf` e `site-ux`.
   `public/assets/og/*-v1.jpg`.
 - Se houver `-v2`: 1200×630, ≤ 307200 bytes, e só `ghf` mudou de sufixo.
 - Aprovação da arte registrada neste arquivo, arquivo por arquivo.
+
+## Aprovação da arte (usuário, 2026-11-30, questionário)
+
+- `public/assets/ghf-logo-v1.png` (336×336, `Organization.logo` e favicon): aprovado o quadrado A, de
+  cantos retos. Leitura a 16 px: "Serve".
+- `src/assets/img/ghf-logo-v1.png`: cópia byte a byte do arquivo acima.
+- `src/assets/img/ghf-simbolo.png` (312×132, cor fixada): aprovado.
+- `public/assets/og/ghf-v2.jpg`: não há (diferença 0 pelo item 7 do veredito).
+
+Fatia 1 no navegador (nav e rodapé, home pt e `/en/` a 360, 768 e 1280 px, landing e legal): "Está ok".
+
+## Estado (2026-11-30)
+
+Status `doing`. Fatias 1 e 2 **implementadas e aprovadas no navegador** em commits locais, sem push nem PR: `9687a0a` (logo inteiro, quadrado novo e
+`image` do EclipseGo) e `bfa91f0` (correções da auditoria: `icone` ausente volta a acusar, caixa do símbolo conferida). Arte
+aprovada em 2026-11-30 (seção acima).
+
+- **Verificação** (agente principal, no estado final): `gen_estado.py`, `check_plano.py`, `npm ci`, build, `check_site.py` (28 páginas,
+  808 links), contrato byte a byte, html-validate, 52 unittests e reprodução da arte byte a byte por `tools/logo/gerar.mjs`.
+- **Lighthouse** "orçamento cumprido" rodado pelo site-dev e de novo pelo site-qa no código de `9687a0a`; **não repetido** depois das
+  correções, que só tocaram `tools/`. `npm run test:css` pelo site-dev em `9687a0a`. `lychee` não rodou (só no CI).
+- **Mutações** da fatia 2 relatadas pelo site-dev e em parte repetidas pelo site-qa.
+- **Auditorias:** `site-seo-perf` sem alta nem média. `site-ux` sem bloqueante nem alto (não abriu as capturas a 768 nem as de 1280 em
+  escala 1). `site-qa`: 1 média (`icone` ausente calado, corrigida) e 8 baixas (corrigidos os itens de teste, docstring, caixa do
+  símbolo e comentário).
+- **Achados:** os cinco roteados que o código cobre estão `resolvido` em `achados-novos.md`. `LOGO-ANO-E-FUNDO-ESCURO-01` está `nota`
+  (ano e contraste resolvidos; o SVG da D37 (a2) fica sem dono). Das sete linhas novas, duas foram para o WP-36
+  (`ECLIPSE-ORIGINAL-EM-ASTRO-01`, `GHFSOFTWARE-VOLTA-AO-SRC-01`) e cinco são `nota`.
+- **Navegador, fatia 2 (usuário, 2026-11-30, questionário):** a pergunta cobriu nav e rodapé em `/` e `/en/` a 360, 768 e 1280 px
+  com zoom de 300 %, uma landing, uma legal e o ícone da aba em `/`, `/en/` e `/404.html` nos temas claro e escuro, com o símbolo a
+  49,3 px e sem filtro. Resposta literal: "Está ok".
+
+**Falta para `done`:** `lychee` (só o CI) e o CI do PR verdes. Depois do deploy, o teste de resultados avançados do Google
+(`Organization`, `MobileApplication`), não verificado.
 
 **Só no navegador** (usuário):
 

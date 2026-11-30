@@ -17,7 +17,7 @@ export const apps = {
   gama: {
     nome: 'Gama', id: 'com.exemplo.gama', categoria: 'LifestyleApplication', play: `${PLAY}com.exemplo.gama`,
     pagina: 'gama.html', privacidade: 'gama-privacy.html',
-    icone: '/assets/gama.png', tag: 'v0.9.1', atualizadoEm: '2026-08-01',
+    icone: '/assets/gama.png', imagem: '/assets/gama-grande.png', tag: 'v0.9.1', atualizadoEm: '2026-08-01',
   },
   delta: {
     nome: 'Delta', id: 'com.exemplo.delta', categoria: 'UtilitiesApplication', play: `${PLAY}com.exemplo.delta`,

@@ -27,8 +27,11 @@ export interface App {
   /** caminho pt dos termos de uso, quando o app tem (URL contratual, ADR-001); o Footer lista */
   termos?: string;
   /** caminho do favicon do app em public/assets/ (URL fixa, ADR-006): o `favicon` do Base na
-   *  landing e o `image` do JSON-LD (ADR-009) */
+   *  landing e, sem `imagem`, o `image` do JSON-LD (ADR-009) */
   icone: string;
+  /** caminho, em public/assets/, do `image` do JSON-LD (ADR-009, emenda de 2026-11-30): só quando o
+   *  menor lado do `icone` não chega a 112 px (`check_site.py` §14 confere os dois tamanhos) */
+  imagem?: string;
   /** tag de release do app no repositório dele, cuja data de commit é `atualizadoEm`
    *  (`check_site.py` §21 confere as duas) */
   tag: string;
@@ -68,7 +71,7 @@ export const apps = {
   eclipsego: {
     nome: 'EclipseGo', id: 'br.com.ghfsoftware.eclipsego', categoria: 'LifestyleApplication', play: `${PLAY}br.com.ghfsoftware.eclipsego`,
     pagina: 'eclipsego.html', privacidade: 'eclipsego-privacy.html', termos: 'eclipsego-terms.html',
-    icone: '/assets/eclipse-go-favicon.png', tag: 'v1.0.1', atualizadoEm: '2026-07-26',
+    icone: '/assets/eclipse-go-favicon.png', imagem: '/assets/eclipse-go.png', tag: 'v1.0.1', atualizadoEm: '2026-07-26',
   },
 } as const satisfies Record<string, App>;
 
@@ -160,7 +163,7 @@ export function dataCurta(iso: string, lang: Idioma): string {
 
 /** JSON-LD `MobileApplication` da landing (ADR-005 §6, ampliado pelo ADR-009): só campo derivado
  *  de dado que a página já publica. `descricao` é a `meta description` da landing (a mesma string do
- *  `Base`); `url` é a canônica; `image`, o favicon do app (o mesmo arquivo do `favicon` do `Base`);
+ *  `Base`); `url` é a canônica; `image`, a `imagem` do app ou, sem ela, o favicon (`icone`);
  *  `availability` sai de o app não ser `indisponivel`. */
 export function mobileApplication(chave: ChaveApp, lang: Idioma, descricao: string) {
   const a: App = apps[chave];
@@ -170,7 +173,7 @@ export function mobileApplication(chave: ChaveApp, lang: Idioma, descricao: stri
     name: a.nome,
     url: SITE + rota(lang, a.pagina),
     description: descricao,
-    image: SITE + a.icone,
+    image: SITE + (a.imagem ?? a.icone),
     operatingSystem: 'Android',
     applicationCategory: a.categoria,
     installUrl: PLAY + a.id,
@@ -192,7 +195,7 @@ export function organization(descricao: string, fundacao: string) {
     '@type': 'Organization',
     name: 'GHF Software',
     url: 'https://ghfsoftware.com/',
-    logo: 'https://ghfsoftware.com/assets/GHFSoftware.png',
+    logo: 'https://ghfsoftware.com/assets/ghf-logo-v1.png',
     description: descricao,
     foundingDate: fundacao,
     sameAs: Object.values(REDES_GHF),

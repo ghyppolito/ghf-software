@@ -88,10 +88,13 @@ Checa:
      `applicationCategory` os da landing (APP_DA_PAGINA, D17); `installUrl` com o mesmo
      `id` do botão da Play da página; o texto do JSON-LD (já decodificado) passa pela régua do §5.
      ADR-009 (regras_apps.confere_adr009): `MobileApplication.url` = canonical, `description` = meta
-     description, `image` = SITE + `icone` do app em apps.ts (e o arquivo existe), `offers` com
+     description, `image` = SITE + `imagem` do app em apps.ts ou, sem ela, o `icone` (o arquivo existe
+     e o menor lado, lido do cabeçalho do PNG ou JPEG, tem ≥ 112 px; `imagem` com `icone` ausente,
+     sem cabeçalho legível ou já ≥ 112 é erro; a integridade do arquivo não é conferida), `offers` com
      `availability` InStock só se o app não é `indisponivel`; `Organization.description` = meta
      description, `foundingDate` = o ano de `since_2004` de src/i18n/home.ts (e ele aparece no corpo),
-     `sameAs` = lista de https:// contida nos links do `<footer>`.
+     `sameAs` = lista de https:// contida nos links do `<footer>`. `Organization.logo` é URL absoluta de
+     arquivo do site, quadrado e com lado ≥ 112 px, lidos do cabeçalho do PNG ou JPEG (não a integridade).
      Título e descrição (WP-21): `<title>` (uma vez, lido com as entidades decodificadas) com no
      máximo TITLE_MAX caracteres e description com no máximo DESCRIPTION_MAX; og:title =
      twitter:title = `<title>` e og:description = twitter:description = description (uma fonte só
@@ -1477,7 +1480,7 @@ for rel, c in sorted(cabecas.items()):
                 erros.append(f"{rel}: JSON-LD fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
     app_pg = next((a for a in dados_apps.values() if a.get("pagina") == i18n.pagina_de(rel)[1]), None)
     erros.extend(regras_apps.confere_adr009(rel, ler(p(rel)), app_pg if JSONLD_TIPO.get(rel) == "MobileApplication" else None,
-                                            SITE, lambda r_: os.path.isfile(p(r_)), ano_fundacao))
+                                            SITE, lambda r_: dimensoes(p(r_)) if os.path.isfile(p(r_)) else None, ano_fundacao))
     tipos = [o.get("@type") if isinstance(o, dict) else type(o).__name__ for o in objetos]
     esperado = [JSONLD_TIPO[rel]] if rel in JSONLD_TIPO else []
     if len(c.jsonld) == len(objetos) and tipos != esperado:
@@ -1497,6 +1500,12 @@ for rel, c in sorted(cabecas.items()):
             logo = o.get("logo", "")
             if not (isinstance(logo, str) and logo.startswith(SITE) and os.path.isfile(p(logo[len(SITE):]))):
                 erros.append(f"{rel}: Organization.logo {logo!r} não é URL absoluta de arquivo do site")
+            else:
+                lados = dimensoes(p(logo[len(SITE):]))
+                if lados is None:
+                    erros.append(f"{rel}: Organization.logo {logo!r} não é PNG nem JPEG legível")
+                elif lados[0] != lados[1] or lados[0] < regras_apps.IMAGEM_MIN:
+                    erros.append(f"{rel}: Organization.logo {logo!r} com {lados[0]}×{lados[1]} — quadrado, com lado ≥ {regras_apps.IMAGEM_MIN} px")
             continue
         if o.get("operatingSystem") != "Android":
             erros.append(f"{rel}: MobileApplication.operatingSystem {o.get('operatingSystem')!r} ≠ 'Android'")
