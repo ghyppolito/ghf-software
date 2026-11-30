@@ -12,11 +12,12 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ListaApps from '../components/ListaApps.astro';
+import { home } from '../i18n/home';
 import { atributosLink } from '../i18n/idiomas';
 import { ORDEM_APPS } from '../i18n/apps';
 
-// Ordem, nomes, ícones e cores de src/i18n/apps.ts (fonte única, WP-10 fatia 10a), na lista
-// compartilhada com a Home (ListaApps.astro, variante `404`).
+// Ordem, nomes e ícones de src/i18n/apps.ts (fonte única, WP-10 fatia 10a), na lista
+// compartilhada com a Home (ListaApps.astro). Na 404 o título da lista é só para leitor de tela.
 ---
 <Base
   title="Página não encontrada · Page not found · GHF Software"
@@ -43,7 +44,8 @@ import { ORDEM_APPS } from '../i18n/apps';
       <p lang="en" class="mt-2 text-body text-text-muted">Page not found</p>
       <a {...atributosLink('pt', '/en/')} class="inline-flex items-center min-h-11 text-text-2 underline underline-offset-4 decoration-border-strong hover:text-text anel-foco">Back to the home page</a>
     </div>
-    <ListaApps lang="pt" chaves={ORDEM_APPS} variante="404" />
+    <h2 id="todos-apps" class="sr-only">{home.pt.todos_apps}</h2>
+    <ListaApps lang="pt" chaves={ORDEM_APPS} rotuladaPor="todos-apps" acimaDaDobra />
   </main>
   <Footer lang="pt" inicio="/" />
 </Base>

@@ -1,8 +1,8 @@
 ---
 // "Todos os apps GHF" da Home (WP-10, fatia 6; D12, `GHF Kit v3` §6): a lista compacta do que não
 // entrou na grade (app sem atualização há mais de 12 meses, retirado da Play ou além do 4º). Sem
-// desenho no handoff (HOME-VER-TODAS-SEM-DESENHO-01): a lista da 404 (ListaApps.astro, variante
-// `home`). App `indisponivel`: nome sem link, selo "Indisponível" e só o link da política. Lista
+// desenho no handoff (HOME-VER-TODAS-SEM-DESENHO-01): a lista da 404 (ListaApps.astro),
+// com o selo. App `indisponivel`: nome sem link, selo "Indisponível" e só o link da política. Lista
 // vazia: não renderiza. WP-30 (fatia 1): título em eyebrow e mais distância da grade.
 import ListaApps from './ListaApps.astro';
 import { type ChaveApp } from '../i18n/apps';
@@ -20,8 +20,8 @@ const x = home[lang];
 {
   chaves.length > 0 && (
     <div class="mt-[clamp(40px,5vw,64px)] flex flex-col gap-3">
-      <h3 class="text-eyebrow uppercase text-text-muted">{x.todos_apps}</h3>
-      <ListaApps lang={lang} chaves={chaves} variante="home" />
+      <h3 id="todos-apps" class="text-eyebrow uppercase text-text-muted">{x.todos_apps}</h3>
+      <ListaApps lang={lang} chaves={chaves} rotuladaPor="todos-apps" selo />
     </div>
   )
 }
