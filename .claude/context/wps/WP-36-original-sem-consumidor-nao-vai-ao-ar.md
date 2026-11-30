@@ -96,3 +96,23 @@ que ficaram `nota`.
 **Risco:** baixo. O `check_site.py` também roda no `deploy.yml`: um falso positivo barra o deploy, nunca
 publica errado, e sai com um revert. A medição deu zero falso positivo. Limite conhecido: nome montado
 em tempo de execução por JavaScript seria acusado; hoje `dist/_astro/` não tem `.js`.
+
+## Estado (2026-11-30)
+
+Status `doing`. Implementado em `31c539f` (parte a: `soIcone` lê de `public/assets/`, `src/assets/img/eclipse-go.png`
+removido; parte b: regra §22 do `check_site.py`) e `01d1cd0` (correção da auditoria). O agente abre o PR para a integração
+`feat/wp-08-layout-unico`; o merge é do usuário. Falta o lychee e o Lighthouse no CI, que roda pelo PR #37 depois do
+merge (o `pr.yml` não roda em PR para a integração). Nada visual.
+
+- **Provas do `site-dev`** (sobre `31c539f`): `diff -rq` com uma linha; as cinco `-v1.jpg` iguais; cinco mutações com
+  saída 1; `test:css` 21; Lighthouse "orçamento cumprido" (antes da correção, que só tocou o `check_site.py`).
+- **Verificação do agente principal** (estado final): `gen_estado.py`, `check_plano.py`, `npm ci`, build, `check_site.py`
+  (28 páginas, 808 links), contrato, html-validate e unittest verdes. Mutações `GHFSoftware.png` (saída 1) e texto
+  não UTF-8 fora de `_astro/` (saída 0; antes 1) repetidas.
+- **Auditorias.** `site-seo-perf`: sem achado (`dist/_astro` 1221044 para 881939 bytes). `site-qa`: nenhuma alta ou
+  média; cinco baixas: (1) falso positivo com `(`, `)` ou `'` no nome, limite declarado na docstring; (2) texto não
+  UTF-8 derrubava o check, corrigido em `01d1cd0`; (3) symlink quebrado em `_astro/` dá traceback; (4) comparação
+  por basename; (5) `.json`, `.svg` e `.webmanifest` não são lidos, declarado na docstring. Os itens 3 e 4 e o
+  `.css` não UTF-8 dentro de `_astro/` estão em `achados-novos.md` (`nota`).
+- **Achados fechados:** `GHFSOFTWARE-VOLTA-AO-SRC-01` e `ECLIPSE-ORIGINAL-EM-ASTRO-01` (`resolvido`); no ar só no
+  deploy único (D13).
