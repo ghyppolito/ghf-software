@@ -7,8 +7,9 @@
 
 ## 1. Onde parei
 
-**WP-37 `doing`**: captura e página aprovadas pelo usuário; auditoria (QA, UX, SEO/perf) sem bloqueador; falta o PR para a integração e o CI do #37 (lychee não rodou local). **WP-39 `blocked`**, só no roteiro A do usuário. **WP-41 `todo`**: não trava; adiantá-lo ao WP-39 foi sugerido, não decidido.
-**Ponto novo, do usuário, antes do deploy único:** o espelho legal do LottoExpert está atrás da tag 2.08.00 (`LEGAL-LOTTO-ESPELHO-ATRASADO-01`, §4.8 do bolão); decidir `/legal lottoexpert` e a FAQ (`LOTTO-FAQ-SERVIDORES-BOLAO-01`). `sync_legal.py --check` dá falso verde (ref local atrasada).
+**WP-37 `done`. WP-42 `doing`**: espelho legal do LottoExpert na v2.08.00 pronto (`5de7049`, `e1985e0`), usuário navegou e aprovou; aguarda PR e CI do #37 (lychee só no CI).
+Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13). WP-41 não trava.
+Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos da master local no `check_site.py`).
 
 ## 2. Quebrado ou pela metade agora
 

@@ -166,3 +166,15 @@ por resposta do usuário registrada aqui (D25). (3) Um lugar só: nenhuma marca�
 
 **Passo 2, aprovado (usuário, questionário, 2026-12-01):** P1, F1 e Q1 ("P1, exceção explicada", "F1, lista os dados", "Compartilhar Link de
 Convite"), pt e en como na lista acima; a Q entra neste WP e fecha `LOTTO-LANDING-QR-BOLAO-01`.
+
+## Execução e auditoria (2026-12-01)
+
+**Commits:** `5de7049` (espelho pt v2.08.00, en, caixa, frases P1/F1/Q1) e `e1985e0` (3 termos do en fiéis ao pt, mais 1 do QA).
+**Provas:** pt = v2.08.00 byte a byte; `check_site.py` verde com os 2 avisos esperados (master local do app); convite 173; contrato, html-validate, unittest, `test:css`, `test:landing` verdes; mutação da caixa reprova. `lychee` não rodou local (CI).
+**QA:** nenhuma cláusula nova amaciada. Médio corrigido em `e1985e0`: 4 trocas em `lottoexpert-privacy.en.md` (failure diagnostics, linking of shares, shares, no games), em linhas antigas fora do diff do pt: fora do escopo literal "só o que mudou", registrado.
+**UX:** 4 caixas, 11 seções, nada novo estoura. O agente viu só 4 capturas pt-360; o resto por medida.
+**SEO/perf** (base construída de verdade): orçamento cumprido, CSS +69 B, HTML +1,2%.
+**Exceção de alvo:** `tools/gen_estado.py` (SEQUENCIA), escrituração.
+**Relato do usuário (2026-12-01),** depois da prévia local com a lista de páginas e viewports: "naveguei, tudo ok, pode abrir o PR" (sem detalhar viewport).
+**Achados:** resolvidos aqui os 4 roteados; novos: `README-SITE-LOTTO-SERVIDORES-QR-01`, `LEGAL-APP-POLITICA-CRAWLER-01`, `LEGAL-EN-LOTTO-TICKET-GAME-01`, `LEGAL-TABELA-360-SEM-INDICACAO-01`.
+**Status:** segue `doing` até o merge do PR e o CI do #37.
