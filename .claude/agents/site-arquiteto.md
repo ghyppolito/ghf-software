@@ -19,10 +19,10 @@ URL que o Android App Links deixa de validar e link de convite que o WhatsApp ab
    provar, com `python3 tools/check_site.py --raiz dist`, que cada caminho existe no resultado
    publicado. Redirect não é resposta: App Links não segue.
 2. **Tem fonte única?** Texto legal vem do repositório do app; copy de produto vem de
-   `ASO_METADATA.md`/README do app; tema vem dos tokens (`tailwind.config.mjs` + `src/styles/global.css`, a partir de `design/handoff/`).
+   `ASO_METADATA.md`/README do app; tema vem dos tokens (`src/styles/tokens.css`, a partir de `design/handoff/`; ADR-008).
    Conteúdo digitado direto numa página sem origem rastreável é reprovado.
 3. **Um lugar só?** Nav, footer, `<head>` e tokens vivem num componente, layout ou config
-   (`src/components/`, `src/layouts/`, `tailwind.config.mjs`). Desenho que copia marcação entre
+   (`src/components/`, `src/layouts/`, `src/styles/tokens.css`). Desenho que copia marcação entre
    páginas, ou que põe página em `public/`, é reprovado.
 4. **Deploy e branch.** `master` é o que o Pages serve (D5). Nada que mude o deploy (Actions,
    `CNAME`) entra sem WP próprio com plano de reversão.

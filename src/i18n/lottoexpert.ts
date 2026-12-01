@@ -11,12 +11,11 @@
 //   Competitiva" (LOTTO-COPY-VANTAGEM-01). A `meta` é texto do usuário. O `alt` descreve a Home sem
 //   valores e sem falar em ganho.
 // - `funcionalidades` (ordem: fechamento, bolão, scanner, prestação de contas — decisão do usuário em
-//   2026-11-24, WP-30 fatia 2; as três com captura abrem o zigzag e a sem captura fecha em cartão):
+//   2026-11-24, WP-30 fatia 2; as quatro com captura, em zigzag):
 //   ASO:35 (mais o limite do plano gratuito de FC/LT e LC:49: o teste vale na Lotofácil e na Mega-Sena), ASO:37 (8 modalidades; a frase X/Y é LC:15 e "a garantia é sobre pontos, não sobre lucro" é
 //   ../lotto-expert/docs/SPEC_desdobramento_fechamento_volante.md:91 — a ASO:37 diz "garanta uma
 //   premiação mínima", que a landing não usa), ASO:41 (mais os
 //   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Pro na landing (o texto legal não muda).
-//   Prestação de contas ainda sem captura (D26): só texto, sem placeholder.
 // - `todas`: LT `feat16_*` e FC:43-44 (Teimosinha), LC:82-87 e APP:102@c6ed3e9b (conferência:
 //   "Vincule cada jogo a um concurso." de LC:82-87 + P2, "Premium" trocado por "Pro"; WP-33, D36 a1),
 //   ASO:45 (resultados), APP:117@c6ed3e9b (Meu Desempenho, com "inclusive dos seus bolões" e a amostra
@@ -89,9 +88,10 @@ export const lottoexpert = {
       },
       {
         titulo: 'Prestação de contas do bolão',
-        icone: 'receipt',
         descricao:
           'Após o sorteio, o organizador gera uma imagem com o resultado do bolão e a divisão informativa do prêmio por participante. Nomes podem ser ocultados.',
+        imagem: 'prestacao',
+        alt: 'Prestação de contas de um bolão da Mega-Sena no LottoExpert: o resultado sem prêmio, o valor por cota, a lista de participantes com as cotas e o valor de cada um, a opção de mostrar nomes e o botão Prestar contas.',
       },
     ],
     todas: [
@@ -277,9 +277,10 @@ export const lottoexpert = {
       },
       {
         titulo: 'Sweepstake settlement',
-        icone: 'receipt',
         descricao:
           'After the draw, organizers generate an image with the sweepstake result and an informational prize split per participant. Names can be hidden.',
+        imagem: 'prestacao',
+        alt: 'Settlement of a Mega-Sena sweepstake in LottoExpert: the result with no prize, the amount per share, the list of participants with their shares and amounts, the option to show names and the Prestar contas button (app interface in Portuguese).',
       },
     ],
     todas: [
