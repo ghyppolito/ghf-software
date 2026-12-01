@@ -3,7 +3,7 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2026-12-01.** Branch `chore/fecha-wp-41` sobre `0a4abb3` (PR #90 aberto para `feat/wp-08-layout-unico`, só docs). Este handoff está em commit local por cima, sem push: o #90 não o tem até o usuário pedir o push. O PR #37 (integração → `develop`) **nunca se mescla antes do deploy único** (D13).
+**Sessão de 2026-12-01.** Branch `chore/fecha-wp-41`: o #90 foi mesclado; este handoff está num commit local por cima, sem push, e precisa de PR novo para a integração. O PR #37 (integração → `develop`) **nunca se mescla antes do deploy único** (D13).
 
 ## 1. Onde parei
 
