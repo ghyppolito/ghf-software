@@ -32,8 +32,9 @@ scanner é livre na Mega-Sena e na Lotofácil e exclusivo do plano pago nas outr
   o que pode gerar frustração e avaliação ruim. O scanner fica livre na Mega-Sena e na Lotofácil, e a
   trava que resta é a de 10 jogos salvos. Ajustar textos e imagens da landing; "isso vai no próximo
   lançamento".
-- **O app ainda não mudou.** `2cf6f1ee` é só contexto: WP-225 `doing`, D75 do app, versão-alvo 2.08.00,
-  `app/build.gradle.kts:31` em "2.07.02", e `FreemiumConfig.kt` ainda com `FREE_SCAN_TRIAL_LIMIT = 3`. Até a 2.08.00 chegar ao
+- **O app mudou na branch, ainda não publicou.** (Corrigido em 2026-12-01.) `2cf6f1ee` era só contexto; o código do scanner livre está em
+  `dbce4f2d` e os textos de loja em `4871e29a` (branch `feat/wp-225-scanner-livre-na-mega-e-na-lotofacil` do app), sem tag nem publicação e
+  com `app/build.gradle.kts` ainda em "2.07.02" (versão-alvo 2.08.00, D75 do app). Até a 2.08.00 chegar ao
   aparelho, "livre" é falso. A ordem que o WP-225 fixa é: versão em produção (100% do rollout), depois
   ficha e assinatura na Play, depois campanha. O site entra depois da versão, nunca antes.
 - **O que a landing diz hoje** (`src/i18n/lottoexpert.ts`):

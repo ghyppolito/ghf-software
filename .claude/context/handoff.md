@@ -7,11 +7,11 @@
 
 ## 1. Onde parei
 
-WP-10 `done` (2026-11-30): integrado, não publicado (D13). CI do #37 em `a99b021`, run 46557276029, `success` nos três jobs. Acessibilidade 100 nas 27 páginas; contraste sem falha (menor texto 5,06); navegador A a E aprovado. Achados do WP-10 todos destinados. Primeiros da `SEQUENCIA` agora (usuário, 2026-12-01): WP-38 (para no pré-voo: D38 em aberto) e WP-37 (espera o WP-38 e o app 2.08.00 na Play a 100%). Depois deles, o WP-31, que espera o deploy único (`/release` próprio); sem essa espera, o primeiro é o WP-16 (WP-15 `done`; pré-condição: `diff` do pt espelhado contra a origem vazio, WP-16 passo 1).
+WP-10 `done` (2026-11-30): integrado, não publicado (D13). CI do #37 em `a99b021`, run 46557276029, `success` nos três jobs. Acessibilidade 100 nas 27 páginas; contraste sem falha (menor texto 5,06); navegador A a E aprovado. Achados do WP-10 todos destinados. Primeiros da `SEQUENCIA` agora (usuário, 2026-12-01): **WP-39** (teste do link do convite; D40 decidida: trava o deploy único), depois WP-38 (para no pré-voo: D38 em aberto) e WP-37 (espera o WP-38 e o app 2.08.00 na Play a 100%). Depois deles, o WP-31, que espera o deploy único (`/release` próprio); sem essa espera, o primeiro é o WP-16 (WP-15 `done`; pré-condição: `diff` do pt espelhado contra a origem vazio, WP-16 passo 1).
 
 ## 2. Quebrado ou pela metade agora
 
-- Nada quebrado. WP-18 e WP-24 dependem do WP-10 (agora `done`); o WP-24 ainda espera o WP-23, que espera o deploy único.
+- Nada quebrado. **WP-40 (`convite.html`, ADR-060 do app) na `SEQUENCIA` antes do WP-23** (D41 decidida: depois do deploy único, `/release` próprio, antes do WP-209 do app na Play; a página antiga recebe só o WP-23, e o WP-24 e o WP-29 miram a nova). WP-18 e WP-24 dependem do WP-10 (agora `done`); o WP-24 ainda espera o WP-23, que espera o deploy único.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
 - **Ambiente:** emulador 5580 desligado, demo mode encerrado; `emulator-5582` (`pole-api36`) é de outra sessão. No `lotto-api34` ficaram Premium de debug ligado e `sysui_demo_allowed` 1. Servidor da 8080 parado. `lychee` não está instalado localmente (o CI cobre).
 - **Cuidados:** o merge local é barrado pela permissão (agente abre o PR, usuário mescla). PR direto para a integração, sem branches empilhadas (causou o #58). Não rode `npm ci` em worktree com `node_modules` em symlink. Em laço com `pgrep`, use `^python3 tools/lighthouse.py`.
@@ -27,10 +27,10 @@ WP-10 `done` (2026-11-30): integrado, não publicado (D13). CI do #37 em `a99b02
 
 ## 4. Próxima ação
 
-**Do agente:** abrir o PR desta branch para a integração, se o usuário pedir (nada foi commitado nem enviado). Depois, a `SEQUENCIA` do `ESTADO.md`.
+**Do agente:** abrir o PR desta branch para a integração, se o usuário pedir (nada foi commitado nem enviado). Depois, `/wp WP-39` e a `SEQUENCIA` do `ESTADO.md`.
 
 **Do usuário, em ordem de impacto no prazo:**
-1. dizer quem faz a arte da prévia do convite (WP-29);
+1. fazer o roteiro A do WP-39 quando ele chegar lá (trava o deploy único, D40), e dizer quem faz a arte da prévia do convite (WP-29);
 2. confirmar que a versão do LottoExpert que libera o deploy único está na produção da Play (a D13 pede a 2.06.00; a D39 (a1), de 2026-12-01, faz o deploy único esperar a **2.08.00 a 100% do rollout até 2026-12-15** e, passada a data, subir sem o WP-37; o código do app está na 2.07.02, nada verificado na Play), e decidir a D38 (nome do plano, WP-38);
 3. correções nos apps (achados `nota`): TopoWalk (furos de camada no mapa, nome da exclusão, PDF com título colado, `help_a1`/`help_a15`, termos sem data nova); Pole (Maps legacy http, rótulos mistos, pista aberta, título da análise, política sem data nova, "Hyppolito" sem acento nos termos: rodar `/legal poleposition` de novo);
 4. mesclar o PR desta branch (aceite final) e apagar branches já mescladas: remotas `feat/wp-30-revisao-visual`, `feat/wp-26-termos-topowalk`, `feat/wp-27-termos-eclipsego`, `feat/wp-28-termos-poleposition`; locais `feat/wp-10-fatia-9-lottoexpert`, `docs/wp-27-ampliado-wp-29-respostas-fatia-9`.
@@ -51,7 +51,7 @@ Por quê não foram: são parâmetros e escolhas locais a um WP, com o registro 
 
 ## 6. Esperando publicação
 
-Registrado em 2026-11-29 (não reconferido nesta sessão): `origin/develop` tem 8 commits à frente de `origin/master`, todos de documentação e merges, e `git log origin/master..origin/develop -- src/content/legal` é vazio. O grosso espera na integração `feat/wp-08-layout-unico` (PR #37, aberto), com o texto legal dos WPs 26 a 28 e o bootstrap das outras legais; o WP-10 entra nela. **Urgência:** os termos de uso ficam fora do ar até o deploy único (prazo do usuário: antes do fim de 2026). Deploy só pelo usuário via `/release` (`lighthouse` obrigatório em `master`, D22; rollback por tag). O que o registro diz que ainda se espera: a versão do LottoExpert na Play (D13 cita a 2.06.00; desde 2026-12-01, pela D39 (a1), também a **2.08.00 a 100% do rollout, até 2026-12-15**; passada a data, o deploy único sobe sem o WP-37, que vai em `/release` próprio; o código do app está na 2.07.02, o WP-225 dele não começou, e a Play **não foi verificada**). O aceite final da 10b, que antes constava aqui, está feito. Grupo F do navegador e itens pós-deploy: §3.
+Registrado em 2026-11-29 (não reconferido nesta sessão): `origin/develop` tem 8 commits à frente de `origin/master`, todos de documentação e merges, e `git log origin/master..origin/develop -- src/content/legal` é vazio. O grosso espera na integração `feat/wp-08-layout-unico` (PR #37, aberto), com o texto legal dos WPs 26 a 28 e o bootstrap das outras legais; o WP-10 entra nela. **Urgência:** os termos de uso ficam fora do ar até o deploy único (prazo do usuário: antes do fim de 2026). Deploy só pelo usuário via `/release` (`lighthouse` obrigatório em `master`, D22; rollback por tag). O que o registro diz que ainda se espera: a versão do LottoExpert na Play (D13 cita a 2.06.00; desde 2026-12-01, pela D39 (a1), também a **2.08.00 a 100% do rollout, até 2026-12-15**; passada a data, o deploy único sobe sem o WP-37, que vai em `/release` próprio; o código do app está na 2.07.02, o scanner livre (WP-225 do app) já tem código na branch dele, `dbce4f2d`/`4871e29a`, sem tag nem publicação e sem tocar no codec do convite, e a Play **não foi verificada**; **observação, a D13 não foi mudada:** o `humano.md` do app (H75, H87) diz que a 2.06.00 não vai à Play e a 2.07.00 vai direto, então a nota da D13 que pede a 2.06.00 se lê como "a 2.06.00 ou posterior", a confirmar com o usuário; desde 2026-12-01 a D40 também faz o deploy único esperar o **WP-39**). O aceite final da 10b, que antes constava aqui, está feito. Grupo F do navegador e itens pós-deploy: §3.
 
 ## 7. Escrituração
 

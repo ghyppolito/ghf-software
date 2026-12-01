@@ -3,10 +3,10 @@ id: WP-24
 titulo: O convite do bolão segue o sistema visual do handoff, com o parse de `?d=` intocado
 area: design
 status: todo
-depende_de: [WP-10, WP-23]
+depende_de: [WP-10, WP-23, WP-40]
 adr: [ADR-001, ADR-006, ADR-008]
 spec: docs/AVALIACAO.md
-decisoes: [D4, D13, D25]
+decisoes: [D4, D13, D25, D41]
 tamanho: M
 risco: alto
 visual: true
@@ -15,7 +15,13 @@ branch: feat/wp-24-convite-redesign
 
 # WP-24 — O convite do bolão segue o sistema visual do handoff
 
-**Depende de:** WP-10 (tokens e sistema visual no ar pelo deploy único, D13) e WP-23 (convite sem
+**Emenda (2026-12-01, D41 (b1), usuário; prevalece sobre o texto abaixo):** o alvo é **só `convite.html`** (WP-40). A página antiga
+(`lottoexpert-invite.html`) não é redesenhada e mantém a aparência de hoje; a comparação antes/depois, o `diff` do bloco `<script>` e a linha de
+`contrato.sha256` são os de `convite.html`, que lê `#d=` e `?d=`. O parse intocado é o do WP-40 (fragmento, query, `hashchange`). Roteiro de
+navegador: links `#d=` e `?d=` em `convite.html`; o item do App Link só vale com versão do app que o intercepta (WP-209 do app).
+O `og:image` preservado é o que estiver no ar na `convite.html` (o do WP-29, se ele já tiver saído). `npm run test:convite` verde é critério.
+
+**Depende de:** WP-40 (a `convite.html` no ar e relatada), WP-10 (tokens e sistema visual no ar pelo deploy único, D13) e WP-23 (convite sem
 terceiros, com `<main>`, já publicado). O WP-23 só começa depois do deploy único, então este WP
 também. Pré-voo: `git fetch origin && git merge-base --is-ancestor <commit do WP-23 em develop> origin/master`
 sai 0, ou seja, o `/release` do WP-23 já foi ao ar e o teste de produção dele foi relatado.
@@ -27,9 +33,9 @@ sem outro WP no mesmo deploy, numa janela de pouco uso do bolão escolhida pelo 
 **Achados roteados:** `CONVITE-REDESIGN-CONTRATO-01`. **Não entra:** `CONVITE-TEMA-ESCURO-01`
 (segue `nota`; o usuário pediu para não criar WP ainda — tema escuro desenhado é D nova).
 
-**Objetivo:** o convite (`/lotto-expert/sweepstake-invite/lottoexpert-invite.html`, ADR-001) tem a
+**Objetivo:** o convite (`/lotto-expert/sweepstake-invite/convite.html`, ADR-001) tem a
 aparência de `design/handoff/2026-10-13-rodada-3/Convite Bolao.dc.html`, com o mesmo caminho, o
-mesmo parse de `?d=` (v1 e v2), os mesmos `og:*` e o mesmo comportamento de abrir o app.
+mesmo parse de `#d=` e `?d=` (v1 e v2), os mesmos `og:*` e o mesmo comportamento de abrir o app.
 
 **Contexto:**
 
@@ -53,10 +59,9 @@ proposta, e escreve o ADR antes do `site-dev`. Sem ADR, o WP não passa do passo
 **Ler antes:** ADR-001 inteiro; ADR-006 §2 e §5; ADR-008; WP-23 (veredito e roteiro de navegador);
 `Convite Bolao.dc.html`; o convite publicado inteiro; `SweepstakeCoder.kt:30-82`.
 
-**Arquivos-alvo:** `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html` (só o CSS e o
-markup do card), `tools/contrato.sha256` (só a linha do convite), e o que o ADR do pré-voo listar
-(nenhum caminho novo em `public/` sem ele). **Fora:** o JS de `?d=`, os `og:*`, o `og:image`
-(`assets/lottoexpert_app_mockup.png`, cujo hash não muda), `.well-known/assetlinks.json`, `CNAME`.
+**Arquivos-alvo:** `public/lotto-expert/sweepstake-invite/convite.html` (só o CSS e o
+markup do card), `tools/contrato.sha256` (só a linha de `convite.html`), e o que o ADR do pré-voo listar
+(nenhum caminho novo em `public/` sem ele). **Fora:** `lottoexpert-invite.html` (D41 (b1)), o JS de `#d=` e `?d=`, os `og:*` e o `og:image`, `.well-known/assetlinks.json`, `CNAME`.
 
 **Passos:**
 
