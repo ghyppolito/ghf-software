@@ -7,14 +7,14 @@
 
 ## 1. Onde parei
 
-**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único.
+**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único. **WP-41 `doing`** (D47, arte aprovada): branch atualizada, aguarda PR e CI do #37.
 Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13). WP-41 não trava.
 Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos da master local no `check_site.py`).
 
 ## 2. Quebrado ou pela metade agora
 
 - Nada quebrado no site. Pendências de ordem:
-  - WP-37 `doing` (D45): entra na integração antes de a 2.08.00 estar em produção; `hero.png` (captura nova da Home) é alvo. WP-41 depende do WP-39 e do roteiro A **antes** dele. WP-40 vem depois do deploy único e antes do WP-209 do app.
+  - WP-41 antes do WP-39 (D47); `test_convite.mjs --producao` acusa só o mockup até o deploy. WP-40 vem depois do deploy único e antes do WP-209 do app.
   - WP-16/17/18 (línguas) esperam a cláusula de prevalência do pt nos apps (`PREVALENCIA-PT-NOS-APPS-01`); uma busca simples nas políticas dos checkouts locais não a achou. **Lacuna:** nenhum WP traduz os termos de uso de TopoWalk e Pole Position nas outras línguas; dita ao usuário, sem resposta.
 - **Sem resposta do usuário:** (1) a D13 "2.06.00" vale como "2.06.00 ou posterior"? (a D44 amarra o deploy à 2.08.00, mas não responde isto); (2) o WP-24 segue fora da `SEQUENCIA`?; (3) quem faz a arte da prévia do convite (WP-29, D32 (3)), agora só para `convite.html`; (4) termos nas outras línguas; (5) `CONVITE-LINK-PRE-TAG-404-01`: algum build anterior à v1.14.15 circulou?; (6) os dois links do roteiro A (bolão v1 e v2 do passo 1). Respondida: a antiga (5), `verify.md` e `release.md` rodarem o `test_convite.mjs`, está na branch `chore/verify-e-release-convite`.
 - **Ambiente:** servidor da 8080 parado. O emulador 5580 aparece ligado (outra sessão: não mexer). No `lotto-api34` ficaram Premium de debug e `sysui_demo_allowed` 1. `lychee` não está instalado localmente (o CI cobre). Node local 22.23.4 (projeto 22.23.5). O worktree `../lotto-expert-wp225` é de outra sessão.
@@ -24,7 +24,7 @@ Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zer
 
 `npm run build && python3 -m http.server 8080 -d dist`. Aceite A a E do WP-10 aprovado em 2026-11-30: não repetir. Pendente, nada visto:
 
-- **WP-39, roteiro A (antes do `/release` e antes do WP-41), depois o B:** link real do convite, v1 e v2, no aparelho. O passo 5 (`--producao` contra o site atual) é do usuário; o que os agentes rodaram não o substitui.
+- **WP-39, roteiro A (antes do `/release`), depois o B:** link real do convite, v1 e v2, no aparelho. O passo 5 (`--producao` contra o site atual) é do usuário; o que os agentes rodaram não o substitui.
 - **Grupo F:** Safari no iPhone e Firefox (abrir pelo IP da máquina e parar o servidor depois): Home, uma landing, uma legal; sem `animation-timeline` o conteúdo continua visível.
 - **Seletor com 3+ línguas** (WP-16).
 - **Não medido no aceite final do WP-10:** contraste a 768, hover de links e do `summary` a 768, foco além das 70 primeiras paradas das legais, impressão, `prefers-contrast`.
@@ -32,10 +32,10 @@ Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zer
 
 ## 4. Próxima ação
 
-**Do agente:** terminar o WP-37 (D45; a aprovação de `hero.png` é do usuário). Depois do roteiro A: `"aparelho": "presente"` em `vetores.json`, fechar o WP-39, então o WP-41.
+**Do agente:** fechar o WP-41 depois do merge e do CI do #37. Depois do roteiro A: `"aparelho": "presente"` em `vetores.json` e fechar o WP-39.
 
 **Do usuário, em ordem de impacto no prazo:**
-1. roteiro A do WP-39 (dois links do app): libera o WP-39 e o WP-41;
+1. roteiro A do WP-39 (dois links do app): libera o WP-39;
 2. avisar quando a 2.08.00 for à produção da Play (D44: o deploy único sobe junto, sem data-limite);
 3. responder as perguntas da §2;
 4. correções nos apps (achados `nota`) e apagar branches remotas já mescladas (cerca de 33 em `git branch -r --merged`; apagar é dele).

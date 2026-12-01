@@ -19,7 +19,8 @@ branch: feat/wp-39-teste-do-convite
 integração. Roda **antes** do deploy único. Pela D40 (2026-12-01, usuário) ele **bloqueia** o
 deploy único, o passo entra no `deploy.yml` e os 9 ícones mais `lottoexpert.png` entram em `tools/contrato.sha256`.
 **Ordem (emenda 2026-12-01, D42):** o roteiro A roda **antes** do WP-41, que troca os bytes do mockup: com eles trocados, o `--producao` do passo 5 do
-roteiro falharia nessa linha contra o site atual sem defeito real. O WP-41 depende deste WP e vai em PR separado.
+roteiro falharia nessa linha contra o site atual sem defeito real. O WP-41 depende deste WP e vai em PR separado. *(Emenda 2026-12-01, D47: o WP-41 vem antes
+e não depende deste WP; a falha só na linha do mockup, até o deploy, é esperada no passo 5.)*
 
 **Achados roteados:** `CONVITE-ICONES-SEM-REGRA-01`. **Não entra:** `INVITE-PAKO-CDNJS-01` (WP-23),
 `CONVITE-HTML-FRAGMENTO-SEM-WP-01` (WP-40).
