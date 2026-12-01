@@ -2,7 +2,7 @@
 id: WP-10
 titulo: A home e as landings de app seguem o sistema visual do handoff
 area: design
-status: doing
+status: done
 depende_de: [WP-06, WP-08]
 adr: [ADR-001, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, ADR-009]
 spec: docs/AVALIACAO.md
@@ -721,6 +721,18 @@ Branch `feat/wp-10-fatia-10b-9`, commits `27e8dc8` e `7e357ae` (correções da a
 - **Não rodaram:** Lighthouse (`dist/` idêntico) e `lychee` (não instalado).
 - CI do #37 (run 46545047457): `status` `completed`, `conclusion` `success`, `headSha` `4ac5ae7`, ou seja, o merge do #75, não este commit.
 
+## Aceite final, 2026-11-30
+
+Código `a99b021` (merge do PR #77 em `feat/wp-08-layout-unico`). Nenhuma verificação nova mudou código; `done` ainda não, ver "Falta".
+
+- **CI do #37**, run 46557276029 (`gh run view`): `success` nos três jobs: `plano` (5 s), `site` (16 s, com `lychee`) e `lighthouse` (5 min 26 s).
+- **Lighthouse acessibilidade mobile**, 1 rodada por página, local (agente principal): **100 nas 27 páginas geradas**. O convite (`lottoexpert-invite.html`) dá 94 (`landmark-one-main`): fora do Astro, congelado pela D13, tratado no WP-23.
+- **Contraste** (`site-ux`, Chrome 157 + axe 4.14, 10 548 medições, 27 rotas, 360 e 1280, pt e en): nenhum texto abaixo de AA, nenhum controle ou foco abaixo de 3:1; menor texto 5,06 (`th` "Pro" do LottoExpert sobre a faixa tingida, 1280). Tabela nova no apêndice. **Não medidos:** 768 px, hover de links e do `summary`, foco além das 70 primeiras paradas por página, impressão, `prefers-contrast`, texto sobre imagem; a tabela de planos do LottoExpert a 360 saiu por cálculo de camadas, não por pixel.
+- **Checklist de navegador** (grupos A a F, enviado ao usuário): resposta "tudo certo"; perguntado sobre o F, "Só A a E; F depois do deploy". Aprovados A a E: casca, Home, LottoExpert, TopoWalk, Pole Position e EclipseGo, legais. **F não verificado** (Safari no iPhone e Firefox), junto dos itens pós-deploy em `handoff.md` §3.
+- **Achados com destino `WP-10`:** 15 `resolvido` com evidência (`achados-novos.md`; `HERO-ASPECT-RETRATO-01` incluído: só o tipo `foto`, do EclipseGo, usa `aspect-square`, as capturas saem inteiras no `Aparelho` desde o WP-30); `BORDAS-EDGE-ABAIXO-3-1-01` `aceito`; `LITERAIS-SEM-TOKEN-LEGAL-01` e `POLE-TRACADO-INTERLAGOS-01` `nota` (respostas do usuário, 2026-11-30).
+
+**Fechado em 2026-11-30.** Critérios conferidos: tokens (o `grep` de literais só acha o `#3092` de um comentário em `LottoExpert.astro:8`, número do bolão, não cor); anatomia por fatia, com `site-ux` AUDITAR; contraste AA (tabela no apêndice); `check_site.py` verde (28 páginas, 812 links); acessibilidade 100 nas 27 páginas geradas (o convite, 94, é congelado pela D13 e fica no WP-23); navegador A a E aprovado. O grupo F (Safari e Firefox) e os itens pós-deploy **não foram verificados**, por decisão do usuário, e seguem em `handoff.md` §3. Integrado em `feat/wp-08-layout-unico` (PR #37), **não publicado** (D13).
+
 ## Apêndice — tabela de contraste da fatia 10a (`site-ux`, Chrome headless, 2026-11-22)
 
 Escopo: 10 legais (`LegalLayout`, papel), 404, Home, EclipseGo (template `landing/*`), pt e en
@@ -817,3 +829,25 @@ Fora do critério por decisão documentada (não é texto nem controle): `border
 
 
 Fora da tabela (não redesenhadas, entram na 10b): `TopoWalk.astro`, `LottoExpert.astro` e `PolePosition.astro` ainda usavam `brand-accent`/`brand-primary` (legado, que saiu na 10b-1); o contraste delas é medido na fatia de cada landing.
+
+## Apêndice — tabela de contraste do aceite final (`site-ux`, Chrome 157 + axe 4.14, 2026-11-30)
+
+Código `a99b021`, `dist/` servido por cópia. 10 548 medições (cor composta de texto e fundo por `getComputedStyle`, com gradientes amostrados por pixel), 27 rotas, 360 e 1280 px, pt e en, `prefers-reduced-motion: reduce`, `details` abertos; o convite congelado fica fora. `axe color-contrast`: 0 violações nas 54 cargas. **Falhas: nenhuma.** Os tokens não mudaram desde a 10a, então as tabelas 1, 3 e 4 acima valem; o que segue é o que passou a ser medido.
+
+Acento por app (texto `app-acc`, `→`, eyebrow, "Pro") e botão primário:
+
+| App | sobre bg | sobre surface | sobre raised | `bg` sobre `acc` (repouso) | hover | ativo |
+|---|---|---|---|---|---|---|
+| LottoExpert | 6,92 | 6,52 | 5,78 | 6,92 | 8,67 | 4,98 |
+| TopoWalk | 7,21 | 6,79 | 6,02 | 7,21 | 8,95 | 5,21 |
+| Pole Position | 10,05 | 9,47 | 8,39 | 10,05 | 11,47 | 7,16 |
+| EclipseGo | 6,62 | 6,24 | 5,53 | 6,62 | 8,35 | 4,80 |
+| teal GHF (Home) | 9,29 | 8,76 | 7,76 | 9,29 | 10,79 | 6,59 |
+
+Tabela de planos do LottoExpert: "Pro" sobre a faixa tingida 5,06 a 5,13 (1280, por pixel) e 5,10 a 5,82 (360, por camadas); `text` >= 6,93; `text-2` >= 7,95.
+
+Papel das legais, acento `-light`: `lotto-light` 6,62 sobre paper (5,96 chip, 7,10 raised); `topo-light` 5,65 (6,06); `pole-light` 5,13 (5,51); `eclipse-light` 5,73 (6,15). Borda do "voltar" `paper-border-strong` sobre paper 4,45.
+
+Foco por Tab real (971 paradas em 31 páginas): anel 2 px (3 px na tabela rolável a 360 e no `summary`) com 7,76 a 9,29 no tema escuro e 5,13 a 6,62 no papel; todo elemento focável mostrou anel.
+
+Menor razão de texto por família de página (360 / 1280): `/` 6,24; `/404.html` 6,92; EclipseGo 6,24; LottoExpert 5,42 / 5,06; TopoWalk 5,60; Pole Position 6,73; legais 5,13 a 6,62. Exceções decorativas: texto em gradiente do h1 da Home (>= 9,29 nas pontas), "2004" (`aria-hidden`), bordas `border`, `paper-border` e `app-*-edge` (1,19 a 3,31, sempre acompanhando texto).
