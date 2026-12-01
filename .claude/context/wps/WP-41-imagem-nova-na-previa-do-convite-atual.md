@@ -135,3 +135,5 @@ tela que ainda não tem: aceito pelo usuário (D43 (b)); (e) a arte não ficar p
   WP-34", e a arte a exibe menor (440 px).
 - **Auditoria QA (`5e14a0e`):** sem achado alto; 131 caminhos iguais em `dist/`, só o mockup difere; 1 bit trocado reprova; arte regenerada igual à commitada. Corrigidos
   depois: largura da captura numa variável só, campo `fixa` no gerador, docs. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado, D47).
+- **Só no navegador, parte A (usuário, 2026-12-01):** "ficou otimo", depois de o agente abrir no navegador do PC a imagem e os dois convites de teste (Mega-Sena e
+  Lotomania) de `dist/` local. Não disse navegador nem viewport; o Firefox e os 360 px não foram relatados.
