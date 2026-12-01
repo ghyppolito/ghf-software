@@ -394,7 +394,8 @@ PAGINAS_LOTTO = ([i18n.arquivo(l, x) for x in PAGINAS_LOTTO for l in linguas_de(
 # Nome do plano pago (WP-38, D38): "Premium", e o recurso é "Filtros Avançados"/"Advanced Filters"; "Pro"
 # reprova sem exceção. Sensível a caixa: o selo "PRO" do app e a chave `etiqueta.pro` não são alvo. Só a
 # copy da landing: a Home fica fora, porque fala também do TopoWalk Pro, que é outro produto.
-# Sem `\b` de propósito: publicidade_html cola tags inline vizinhas ("01Pro", "ProMensal"), e `\b` não casaria.
+# Sem `\b` de propósito: publicidade_html cola tags inline vizinhas ("01Pro"), e `\b` não casaria. Colado a
+# letra minúscula depois ("Promensal") não casa: hoje não há caso no HTML, e a fonte acusaria.
 NOME_PLANO_PROIBIDO = r"Pro(?![a-zà-ÿ])"
 FONTE_NOME_PLANO = "src/i18n/lottoexpert.ts"
 PAGINAS_NOME_PLANO = [i18n.arquivo(l, "lottoexpert.html") for l in linguas_de("lottoexpert.html")]
