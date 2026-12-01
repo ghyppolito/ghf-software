@@ -48,7 +48,7 @@ Detalhe de cada parte em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 │   ├── .well-known/           # assetlinks.json (App Links do LottoExpert)
 │   ├── lotto-expert/          # Convite do bolão (/lotto-expert/sweepstake-invite/lottoexpert-invite.html)
 │   └── CNAME                  # Domínio do GitHub Pages
-├── tools/                     # Verificações em Python (check_site.py, check_plano.py, sync_legal.py, …)
+├── tools/                     # Verificações (check_site.py, check_plano.py, sync_legal.py, testes .mjs, …) e geradores de arte (og/, logo/)
 ├── docs/                      # ARQUITETURA.md, AVALIACAO.md e o README técnico de cada app
 ├── design/                    # Brief e handoff do sistema visual
 └── astro.config.mjs           # Configuração do Astro e do Tailwind 4 (plugin do Vite)

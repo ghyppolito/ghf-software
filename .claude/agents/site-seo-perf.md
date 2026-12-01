@@ -19,7 +19,7 @@ existir (WP-11: `Organization` na home, `MobileApplication` por app).
 
 **Performance:** o site já publica o CSS do Tailwind 4 compilado no build (tokens em
 `src/styles/tokens.css`), ícones SVG inline, Inter local e imagens pelo `astro:assets` (ADR-006,
-ADR-008), sem CDN; o orçamento é `tools/orcamento-lighthouse.json`. Diff que **adiciona** script
+ADR-008), sem CDN (salvo o convite congelado, D13); o orçamento é `tools/orcamento-lighthouse.json`. Diff que **adiciona** script
 externo, fonte, peso de fonte ou imagem sem `width/height` é achado. Hero sem `fetchpriority="high"` é achado.
 
 **Medição:** quando houver Lighthouse disponível (`npx lighthouse <url> --output=json --quiet

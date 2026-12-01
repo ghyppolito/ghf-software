@@ -1805,16 +1805,23 @@ ancoras = sorted(set(re.findall(
 if CAIXAS_LEGAIS and not ancoras:
     erros.append("src/styles/global.css: nenhum seletor `[data-doc='<página>'] … [id='secao-…']` — CAIXAS_LEGAIS"
                  " tem caixas e o check não achou o estilo delas (WP-22)")
-# Cada alvo de CAIXAS_LEGAIS tem de ter o seletor dele: sem o seletor a caixa some da página e o
-# §12, que só olha o texto, continua verde. O seletor é o preâmbulo de uma regra, partido nas
-# vírgulas, sem aspas e sem espaço em volta de `+` e `>`.
+# Cada alvo de CAIXAS_LEGAIS tem de ter o seletor dele, e nenhum seletor de caixa fica fora da tabela:
+# sem o seletor a caixa some da página e o §12, que só olha o texto, continua verde. O seletor é o
+# preâmbulo de uma regra com ao menos uma declaração, partido nas vírgulas, sem aspas e sem espaço em
+# volta de `+` e `>`; a forma é única (`:is()` e aninhamento são acusados). Não vê em que `@media`
+# a regra está.
 seletores_css = {re.sub(r"\s*([+>])\s*", r"\1", re.sub(r"['\"]", "", re.sub(r"\s+", " ", s))).strip()
-                 for pre in re.findall(r"([^{};]+)\{", css_global) for s in pre.split(",")}
-for doc in CAIXAS_LEGAIS:
-    for descricao, fim in seletores_caixas(doc):
-        if not any(s.endswith(f"[data-doc={doc}] {fim}") for s in seletores_css):
-            erros.append(f"src/styles/global.css: nenhum seletor `{descricao}` — caixa de destaque de CAIXAS_LEGAIS"
-                         " sem estilo (WP-10)")
+                 for pre, corpo in re.findall(r"([^{};]+)\{(?=([^{}]*))", css_global) if corpo.strip()
+                 for s in pre.split(",")}
+caixas_esperadas = {f".legal-corpo[data-doc={doc}] {fim}": descricao
+                    for doc in CAIXAS_LEGAIS for descricao, fim in seletores_caixas(doc)}
+for seletor, descricao in caixas_esperadas.items():
+    if seletor not in seletores_css:
+        erros.append(f"src/styles/global.css: nenhum seletor `.legal-corpo{descricao}` com declaração — caixa de"
+                     " destaque de CAIXAS_LEGAIS sem estilo (WP-10)")
+for seletor in sorted(seletores_css):
+    if re.search(r"\[data-doc=[^\]]*\].*\[id=secao-", seletor) and seletor not in caixas_esperadas:
+        erros.append(f"src/styles/global.css: seletor `{seletor}` não é de nenhuma caixa de CAIXAS_LEGAIS (WP-10)")
 for doc, sid in ancoras:
     if doc + ".html" not in LEGAL:
         continue  # já acusado acima
