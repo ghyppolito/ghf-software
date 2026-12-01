@@ -15,8 +15,8 @@ Procure o que já existe — recriar é o desperdício mais comum aqui:
 - Nav, footer, seletor de idioma, JSON-LD: componentes em `src/components/`; botão da Play, card
   de app e bloco de feature: reuse o das landings (`src/components/LottoExpert.astro`,
   `Home.astro`); não redesenhe
-- Tokens: `tailwind.config.mjs` (`brand.*`, Inter) com os valores por tema em
-  `src/styles/global.css`. Cor fora dos tokens é reprovada
+- Tokens: `src/styles/tokens.css` (`@theme` do Tailwind 4: cor, Inter, acento por app via
+  `data-app`; ADR-008). Cor fora dos tokens é reprovada
 - Dicionários i18n em `src/i18n/` (`ui.ts` nav/footer, `<pagina>.ts`, `legal.ts`, `apps.ts`); toda
   string nova entra **em todas as línguas que `src/i18n/idiomas.json` lista para a página**, no
   mesmo commit

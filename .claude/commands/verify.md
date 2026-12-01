@@ -9,7 +9,11 @@ Descubra o que o diff tocou — `git diff --name-only develop...HEAD` mais `git 
 **Sempre** (o mesmo que o job `site` do `pr.yml` cobra, mais o escopo):
 ```bash
 python3 tools/gen_estado.py --check && python3 tools/check_plano.py
-npm ci && npm run build && python3 tools/check_site.py --raiz dist
+npm ci
+npm run test:css        # plugin sem-polyfill (ADR-008 §7)
+npm run test:landing    # espelho das landings (exigeEspelho, ADR-007)
+npm run build && python3 tools/check_site.py --raiz dist
+python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py   # regras de i18n e da lista de apps
 (cd dist && sha256sum --quiet -c ../tools/contrato.sha256)   # convite, assetlinks, og:image do convite, CNAME (D13)
 npx html-validate 'dist/**/*.html'
 lychee --offline --no-progress --root-dir "$PWD/dist" 'dist/**/*.html'   # se o binário não estiver instalado: "não verificado"

@@ -122,7 +122,7 @@ Checa:
      normalizados como o axe (NFKD, sem acento, sem o que está entre parênteses, minúsculas);
      (d) nenhum `href` com `hl=pt_BR` ou `locale=pt_BR` em página que não é pt; (e) global.css:
      todo `[data-doc=…]` é uma página de LEGAL, todo `[id='secao-…']` dela existe em cada língua,
-     nenhum `[id^='secao-…']` nem `#secao-…`, e há seletor se CAIXAS_LEGAIS tem entradas
+     nenhum `[id^='secao-…']` nem `#secao-…`, e cada alvo de CAIXAS_LEGAIS tem o seletor dele
  18. CSS publicado sem os polyfills do Tailwind abaixo do piso (ADR-008 §7, SEM-POLYFILL-TESTE-01):
      existe CSS em `_astro/`, e nenhum `.css` de lá tem `@supports (color: color-mix(in lab…` nem
      `@layer properties { @supports (… margin-trim …` — se tiver, src/styles/sem-polyfill.mjs virou
@@ -314,7 +314,8 @@ PUBLICIDADE_TABELA = (r"(confer|check|verification)\w*[^.;]{0,80}\b(manual(ly|me
                       r"[^.;]{0,80}autom")
 FONTES_PUBLICIDADE_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
                             "src/i18n/lottoexpert.ts", "src/components/LottoExpert.astro",
-                            "src/i18n/apps.ts"]
+                            "src/components/paginas/PaginaLottoExpert.astro",
+                            "src/i18n/apps.ts"]  # mais FONTES_LANDING, abaixo
 
 
 def normaliza_publicidade(texto):
@@ -398,6 +399,7 @@ FONTES_LANDING = sorted(os.path.relpath(f, REPO).replace(os.sep, "/")
                         for f in glob.glob(os.path.join(REPO, "src", "components", "landing", "**", "*.astro"),
                                            recursive=True))
 FONTES_LOTTO += FONTES_LANDING
+FONTES_PUBLICIDADE_LOTTO += FONTES_LANDING
 FONTES_LOTTO += [f"src/content/legal/{doc}.{l}.md" for doc in ("lottoexpert-privacy", "lottoexpert-terms")
                  for l in linguas_de(doc + ".html")]
 
@@ -454,7 +456,8 @@ if os.path.realpath(raiz) == os.path.realpath(os.path.join(REPO, "dist")):
     if not os.path.exists(gerado):
         erros.append(f"{raiz}/index.html ausente — rode `npm run build`")
     else:
-        fontes = (["src", "public", "astro.config.mjs", "tailwind.config.mjs", "postcss.config.mjs", "package.json"]
+        # src/ inclui o estilo: src/styles/ (global.css, tokens.css, sem-polyfill.mjs; ADR-008)
+        fontes = (["src", "public", "astro.config.mjs", "package.json"]
                   + list(LEGAL.values())
                   + [md[: -len(".pt.md")] + f".{l}.md" for pg, md in LEGAL.items() for l in traducoes(pg)])
         t, novo = mais_novo(fontes)
@@ -839,6 +842,17 @@ CAIXAS_LEGAIS = {
         ("secao-3", ["ul"], ["li:last", 0], r"\b188\b"),
     ],
 }
+
+
+def seletores_caixas(doc):
+    """(descrição, seletor normalizado a partir do título) de cada alvo das caixas de `doc`."""
+    for id_, seq, alvos, _ in CAIXAS_LEGAIS[doc]:
+        ultimo = alvos[0] == "li:last"
+        for i in alvos[1:] if ultimo else alvos:
+            irmaos = seq[: i + 1]
+            sufixo = " > li:last-child" if ultimo else ""
+            yield (f"[data-doc='{doc}'] [id='{id_}'] + {' + '.join(irmaos)}{sufixo}",
+                   f"[id={id_}]+{'+'.join(irmaos)}{sufixo.replace(' ', '')}")
 
 
 class FilhosCorpo(HTMLParser):
@@ -1791,6 +1805,23 @@ ancoras = sorted(set(re.findall(
 if CAIXAS_LEGAIS and not ancoras:
     erros.append("src/styles/global.css: nenhum seletor `[data-doc='<página>'] … [id='secao-…']` — CAIXAS_LEGAIS"
                  " tem caixas e o check não achou o estilo delas (WP-22)")
+# Cada alvo de CAIXAS_LEGAIS tem de ter o seletor dele, e nenhum seletor de caixa fica fora da tabela:
+# sem o seletor a caixa some da página e o §12, que só olha o texto, continua verde. O seletor é o
+# preâmbulo de uma regra com ao menos uma declaração, partido nas vírgulas, sem aspas e sem espaço em
+# volta de `+` e `>`; a forma é única (`:is()` e aninhamento são acusados). Não vê em que `@media`
+# a regra está.
+seletores_css = {re.sub(r"\s*([+>])\s*", r"\1", re.sub(r"['\"]", "", re.sub(r"\s+", " ", s))).strip()
+                 for pre, corpo in re.findall(r"([^{};]+)\{(?=([^{}]*))", css_global) if corpo.strip()
+                 for s in pre.split(",")}
+caixas_esperadas = {f".legal-corpo[data-doc={doc}] {fim}": descricao
+                    for doc in CAIXAS_LEGAIS for descricao, fim in seletores_caixas(doc)}
+for seletor, descricao in caixas_esperadas.items():
+    if seletor not in seletores_css:
+        erros.append(f"src/styles/global.css: nenhum seletor `.legal-corpo{descricao}` com declaração — caixa de"
+                     " destaque de CAIXAS_LEGAIS sem estilo (WP-10)")
+for seletor in sorted(seletores_css):
+    if re.search(r"\[data-doc=[^\]]*\].*\[id=secao-", seletor) and seletor not in caixas_esperadas:
+        erros.append(f"src/styles/global.css: seletor `{seletor}` não é de nenhuma caixa de CAIXAS_LEGAIS (WP-10)")
 for doc, sid in ancoras:
     if doc + ".html" not in LEGAL:
         continue  # já acusado acima
