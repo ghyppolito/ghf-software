@@ -2,7 +2,7 @@
 id: WP-42
 titulo: Política e termos do LottoExpert no site são os da 2.08.00
 area: legal
-status: doing
+status: done
 depende_de: [WP-37]
 adr: [ADR-001, ADR-004, ADR-007, ADR-010]
 spec: ""
@@ -178,3 +178,5 @@ Convite"), pt e en como na lista acima; a Q entra neste WP e fecha `LOTTO-LANDIN
 **Relato do usuário (2026-12-01),** depois da prévia local com a lista de páginas e viewports: "naveguei, tudo ok, pode abrir o PR" (sem detalhar viewport).
 **Achados:** resolvidos aqui os 4 roteados; novos: `README-SITE-LOTTO-SERVIDORES-QR-01`, `LEGAL-APP-POLITICA-CRAWLER-01`, `LEGAL-EN-LOTTO-TICKET-GAME-01`, `LEGAL-TABELA-360-SEM-INDICACAO-01`.
 **Status:** segue `doing` até o merge do PR e o CI do #37.
+
+**Fechado (2026-12-01):** PR #86 mesclado pelo usuário (`d4849c3`); CI do #37 verde (run 46719279110: `plano`, `site` com lychee, `lighthouse`).

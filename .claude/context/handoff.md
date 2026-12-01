@@ -7,7 +7,7 @@
 
 ## 1. Onde parei
 
-**WP-37 `done`. WP-42 `doing`**: espelho legal do LottoExpert na v2.08.00 pronto (`5de7049`, `e1985e0`), usuário navegou e aprovou; aguarda PR e CI do #37 (lychee só no CI).
+**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único.
 Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13). WP-41 não trava.
 Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos da master local no `check_site.py`).
 
