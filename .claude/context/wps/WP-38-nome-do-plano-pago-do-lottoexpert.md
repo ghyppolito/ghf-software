@@ -15,7 +15,7 @@ branch: feat/wp-38-nome-do-plano-lottoexpert
 
 # WP-38 — O plano pago do LottoExpert tem na landing o nome decidido na D38
 
-**Depende de:** — (para no pré-voo enquanto a D38 estiver em aberto; não espera versão do app). ·
+**Depende de:** — (D38 decidida em 2026-12-01; não espera versão do app). ·
 **Achados roteados:** nenhum. Relacionado: `LOTTO-APP-PRO-PREMIUM-MISTO-01` (`nota`, repositório do app).
 
 **Objetivo:** a landing do LottoExpert, em pt e em en, usa um nome só para o plano pago, o da D38, e o
@@ -84,17 +84,18 @@ registrada, e o WP-37 fica livre.
    Premium, até 12", "o backup Premium", "an optional Premium plan", "on Premium".
 4. "Filtros Pro no Gerador" / "Pro Filters in Generator": fica, é nome de recurso do app, salvo se a D38
    disser outra coisa.
+   *(Emenda 2026-12-01, D38: na `v2.08.00` o recurso é "Filtros Avançados". O usuário confirmou em
+   2026-12-01: "Filtros Avançados" / "Advanced Filters". Cai a exceção da regra no passo 2; as contagens de 24 e 2 linhas passam a 26 e 0.)*
 5. Comentários do cabeçalho: sai "Premium trocado por Pro"; entra a D38.
 6. `/verify` e navegador.
 
 **Critérios de aceite:**
 - `npm run build && python3 tools/check_site.py` verde, com a regra; a saída vermelha está no WP.
-- `grep -nw Pro src/i18n/lottoexpert.ts | grep -vE ':\s*//'` dá exatamente as 2 linhas de "Filtros Pro" e
-  "Pro Filters" (com (a1)).
+- `grep -nw Pro src/i18n/lottoexpert.ts | grep -vE ':\s*//'` não dá linha nenhuma *(emenda 2026-12-01, D38; antes: as 2 de "Filtros Pro")*.
 - **Mutações** (uma por vez, reprova e volta): `colPago: 'Pro'` em pt; em en; uma etiqueta; "acesso Pro" na
-  FAQ. E uma que tem de **passar**: "Filtros Pro no Gerador" intacta.
+  FAQ. E "Filtros Pro no Gerador" também reprova *(emenda 2026-12-01, D38; antes tinha de passar)*.
 - `git diff -U0 src/i18n/lottoexpert.ts`, com "Premium" trocado de volta por "Pro", não deixa diferença
-  fora dos comentários: nenhuma outra palavra mudou.
+  fora dos comentários, salvo as 2 linhas de "Filtros Avançados" / "Advanced Filters" *(emenda 2026-12-01, D38)*: nenhuma outra palavra mudou.
 - `dist/topowalk.html` e `dist/en/topowalk.html` com `sha256sum` igual ao build da base, e o mesmo nas
   legais do LottoExpert.
 - `npm run test:landing`, unittest de i18n e apps, `contrato.sha256`, html-validate verdes; `git diff

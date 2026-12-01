@@ -2,7 +2,7 @@
 id: WP-39
 titulo: O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert
 area: infra
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
@@ -18,6 +18,8 @@ branch: feat/wp-39-teste-do-convite
 **Depende de:** nada em código. A branch sai de `feat/wp-08-layout-unico` (integração da D13) e o PR mira essa
 integração. Roda **antes** do deploy único. Pela D40 (2026-12-01, usuário) ele **bloqueia** o
 deploy único, o passo entra no `deploy.yml` e os 9 ícones mais `lottoexpert.png` entram em `tools/contrato.sha256`.
+**Ordem (emenda 2026-12-01, D42):** o roteiro A roda **antes** do WP-41, que troca os bytes do mockup: com eles trocados, o `--producao` do passo 5 do
+roteiro falharia nessa linha contra o site atual sem defeito real. O WP-41 depende deste WP e vai em PR separado.
 
 **Achados roteados:** `CONVITE-ICONES-SEM-REGRA-01`. **Não entra:** `INVITE-PAKO-CDNJS-01` (WP-23),
 `CONVITE-HTML-FRAGMENTO-SEM-WP-01` (WP-40).
@@ -31,7 +33,7 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
 
 - **O que já prende os bytes.** `tools/contrato.sha256` (4 linhas: convite, `assetlinks.json`,
   `lottoexpert_app_mockup.png`, `CNAME`) roda no `pr.yml` e no `deploy.yml`; os quatro são iguais a
-  `origin/master`. Isso prova que a página não mudou. **Não prova que ela funciona**, e deixa de proteger no
+  `origin/master` *(emenda 2026-12-01, D42: o mockup deixa de ser depois do WP-41; os outros três seguem)*. Isso prova que a página não mudou. **Não prova que ela funciona**, e deixa de proteger no
   dia em que um WP (23, 24, 29) muda o hash de propósito.
 - **Lacuna: os ícones das loterias.** A página monta `../../assets/lottoexpert/<Loteria>.png` por JS
   (`lottoexpert-invite.html:290-300` e `:407`); só o `MegaSena.png` está no HTML (`:247`). Os 9 PNG são iguais por
@@ -60,13 +62,15 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
   | `702fca12` | v2.01.01 | v1 até 100 dezenas, senão v2; máximo 115 jogos |
   | `51af6789` | v2.02.01, v2.02.02, v2.03.00, v2.04.02, v2.05.02, v2.05.03 | idem; máximo 150 jogos |
   | `14c2528e` | commit `39e4b4e2`, nenhuma tag | idem (muda só o `decode`) |
-  | `bae4bf7f` | v2.06.00, v2.07.00, 2.07.02 (`9458a181`) e `4871e29a` | idem (teto de 64 KB no `decode`, ADR-053 do app) |
+  | `bae4bf7f` | v2.06.00, v2.07.00, 2.07.02 (`9458a181`) e v2.08.00 | idem (teto de 64 KB no `decode`, ADR-053 do app) |
 
-  O WP-225 (2.08.00, `4871e29a`, worktree limpo) **não toca no coder**, e `git grep 'convite\.html'` em
-  `app/src/main` de todas as branches sai vazio. O link é o mesmo literal em todas as 14 tags e em `4871e29a`
+  O WP-225 (v2.08.00, antes `4871e29a`, worktree limpo) **não toca no coder**, e `git grep 'convite\.html'` em
+  `app/src/main` de todas as branches sai vazio. O link é o mesmo literal em todas as 14 tags e em v2.08.00
   (hoje `SweepstakeViewModel.kt:1006`). O app de release usa R8, e o
   `proguard-rules.pro` mantém `domain.model.**` nas tags conferidas (v1.14.15, v1.17.00, v2.00.07, v2.02.01,
-  v2.06.00, v2.07.00) e em `4871e29a`: as chaves JSON do v1 não são renomeadas.
+  v2.06.00, v2.07.00) e em v2.08.00: as chaves JSON do v1 não são renomeadas.
+
+  *(Emenda 2026-12-01: a tag `v2.08.00` existe e aponta o que esta tabela chamava de `4871e29a`; os dois nomes são o mesmo blob `bae4bf7f`. Tag e hash de commit não se misturam mais no texto.)*
 - **O token legado do teste do app não é emissão de aparelho.** O de `SweepstakeCoderTest.kt:121-122` tem o
   cabeçalho gzip `1f8b08 00 00000000 02 ff` (XFL=2, OS=255); o `GZIPOutputStream` do Java escreve XFL=0. Foi
   feito à mão. Serve como vetor extra, **não** como prova da versão antiga.
@@ -105,6 +109,15 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
    passo no `deploy.yml` impede a publicação.
 
 Sem ADR novo: nada disto muda o ADR-001 nem o ADR-006.
+
+**Condições do arquiteto (2026-12-01, pré-código; veredito aprovado):** a tag `v2.08.00` (`9f5b67fe`, blob `bae4bf7f`) é a ref principal
+desse blob e prevalece sobre `4871e29a` no texto acima (15 tags, não 14); `refs` é lista por blob. `vetores.json` tem
+`"aparelho": "pendente" | "presente"`: `pendente` exige zero vetores `aparelho`, `presente` exige ao menos um v1 e um v2, outro valor
+reprova (asserção sempre executada, sem `skip`). Nenhum hash, dimensão ou assinatura do mockup no teste (WP-41); `--producao` lê a lista
+de `contrato.sha256`, sem número fixo de linhas. `assetlinks.json`: a lista inteira das **duas** relações (`handle_all_urls` e
+`get_login_creds`). `pako` e o script inline no mesmo contexto `vm`. Diretório do teste por `CONVITE_DIST`. O PR para a integração não
+dispara o `pr.yml`: "CI verde" é o do #37 depois do merge; antes, prova local com saída. `kotlinc` e `gson` com versão e sha256 em
+`regenerar.md`; `java.util.Base64` nos blobs que já o usam.
 
 **Ler antes:** ADR-001; `invariantes.md`; a linha da D13 e da D40; `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html:289-429`;
 `../lotto-expert` ADR-006, ADR-053 e ADR-060 (só leitura) e `SweepstakeCoder.kt`; `tools/test_landing.mjs` (molde).
@@ -184,6 +197,7 @@ Sem ADR novo: nada disto muda o ADR-001 nem o ADR-006.
 - **Chrome uma vez (site-qa, local):** com o `pako` real do cdnjs, os vetores (no mínimo um por blob, formato e
   borda) abertos no Chrome headless dão os mesmos textos e o mesmo `href` que o `vm`; saída no relato. Diferença =
   o DOM mínimo está errado, e o WP não fecha.
+- `"aparelho": "presente"` em `vetores.json` (depois do roteiro A) antes do `done`.
 - `npm audit` sem aviso novo; `node --test` sem `skip` nem `todo`.
 - `deploy.yml` roda o teste entre o contrato e o upload; a prova é
   `gh workflow run deploy.yml --ref <branch>` só até o job `build` **se o usuário o disparar** (o ambiente
@@ -210,7 +224,7 @@ segura o `done` (senão a D40 (a) travaria o `/release` que ele espera): é o te
 
 6. `node tools/test_convite.mjs --producao` verde.
 7. Os dois links do passo 1 pelo WhatsApp: com o app, abrem direto o app e importam; em aparelho sem o
-   app e no PC, abrem a página com o card e o botão "Baixar na Google Play"; a prévia sai com o mockup.
+   app e no PC, abrem a página com o card e o botão "Baixar na Google Play"; a prévia sai com o mockup *(emenda 2026-12-01, D42: a imagem nova, se o WP-41 estiver no deploy; a antiga por cache do WhatsApp não é defeito)*.
 8. Um convite **novo** gerado pela versão da Play depois do deploy, um pela versão antiga, e um aparelho com
    **instalação nova** do app (a verificação do App Link acontece na instalação): `pm get-app-links` em `verified`.
 
@@ -227,3 +241,21 @@ falhar sem defeito real: PR pequeno que o remove, decisão do usuário, nunca `c
 app, com o blob conferido; (b) DOM mínimo diferente do navegador — fechado pelo Chrome da auditoria e pelos passos 3 e 7; (c) falso
 vermelho no deploy — teste sem rede, sem relógio e sem aleatoriedade; (d) dado pessoal em repositório público — só bolões
 inventados; (e) a versão nova mudar o link (ADR-060 do app) entre este WP e a Play — o pré-voo e o passo 8 pegam.
+
+## Estado da implementação (2026-12-01)
+
+Emenda datada; os critérios acima não mudaram. O WP segue `doing`: faltam o roteiro A do usuário, `"aparelho": "presente"` em
+`vetores.json` e o CI do #37 (o `pr.yml` só dispara em PR ou push para `develop`/`master`).
+
+- **Código** (`022d500`, `fcd5122`): 132 vetores, 173 casos verdes sem rede em cerca de 0,9 s; 14 linhas no contrato; as mutações
+  originais e as da auditoria do `site-qa` reprovam.
+- **Chrome 157 local:** 173 de 177 casos iguais em `022d500`. As 4 diferenças são tokens fora do alfabeto do app. Os 4 casos v2
+  cortados, novos, não foram ao Chrome.
+- **`site-seo-perf`:** `dist/` idêntico (131 arquivos). `--producao` contra o site atual passou, rodado pelos agentes; isso **não
+  substitui** o passo 5 do roteiro A, que é do usuário.
+- **Rede cortada** provada com `bwrap --unshare-net`, porque `unshare -rn` é bloqueado nesta máquina. O `site-qa` aceitou a
+  equivalência; o usuário não a confirmou.
+- **`d0ec1ab1` nunca apontou para o convite atual:** seu link era `ghyppolito.github.io/ghf-software/lottoexpert.html?d=`. O vetor
+  vale só pelo formato do token, não pelo caminho.
+- **gson:** 9 versões geram vetores byte a byte iguais.
+- **Resíduo roteado:** `CONVITE-LINK-PRE-TAG-404-01` (`triagem`) e `TEST-CONVITE-LEITOR-BAIXOS-01` (WP-40), em `achados-novos.md`.

@@ -6,7 +6,7 @@ status: todo
 depende_de: [WP-38]
 adr: [ADR-006, ADR-007]
 spec: ""
-decisoes: [D25, D26, D35, D38, D39]
+decisoes: [D25, D26, D35, D38, D39, D44]
 tamanho: M
 risco: medio
 visual: true
@@ -75,7 +75,8 @@ scanner é livre na Mega-Sena e na Lotofácil e exclusivo do plano pago nas outr
     `public/assets/og/lottoexpert-v1.jpg` (tela do bolão): nenhuma toca tela que o WP-225 muda. O WP-29
     (prévia do convite) é tela do bolão e não é afetado.
   - Ordem das funcionalidades, hero e og ficam (D39 (b1), 2026-12-01).
-- **Quando vai ao ar (D39 (a1)):** se a 2.08.00 chegar a 100% do rollout na Play até 2026-12-15 e este WP
+- **Emenda (2026-12-01, D44, usuário; prevalece sobre a data abaixo):** não há data-limite; este WP sobe no deploy único, que espera a 2.08.00 em produção.
+- **Quando vai ao ar (D39 (a1), data revogada pela D44):** se a 2.08.00 chegar a 100% do rollout na Play até 2026-12-15 e este WP
   fechar, ele sobe no deploy único, pela integração `feat/wp-08-layout-unico`. Passada a data, o deploy
   único sobe sem ele, e o WP vai num `/release` próprio: branch de `develop`, PR para `develop`.
 
@@ -123,7 +124,7 @@ Nada em `src/content/legal/`, no convite nem em `tools/contrato.sha256`.
 6. `apps.ts`: `tag: 'v2.08.00'` e `atualizadoEm` da tag (§21). Sem a tag, não muda e
    `LOTTO-TAG-2-07-02-AUSENTE-01` segue aberta.
 7. `/verify` e o roteiro de navegador. **O PR não mescla na integração antes do passo 1 provado** (D39):
-   texto mesclado antes prenderia o deploy único à versão do app além de 2026-12-15.
+   o texto não entra na integração antes de a versão estar em produção (a data 2026-12-15 caiu, D44).
 
 **Critérios de aceite:**
 - `npm run build && python3 tools/check_site.py` verde, com a regra do passo 4; a saída vermelha anterior
@@ -153,8 +154,7 @@ Nada em `src/content/legal/`, no convite nem em `tools/contrato.sha256`.
 - No aparelho, com a 2.08.00 da Play em plano grátis: o que a página promete é o que o app faz (Mega-Sena
   e Lotofácil sem trava; Quina pede o plano). O usuário reporta.
 
-**Irreversível:** nenhuma URL contratual, nem texto legal. O deploy é o da D39 (a1): o único até
-2026-12-15 ou `/release` próprio depois (só o usuário).
+**Irreversível:** nenhuma URL contratual, nem texto legal. O deploy é o único (D44, sem data-limite; só o usuário).
 Promessa de "livre" vista por quem chega da campanha não se desfaz; por isso o portão do passo 1.
 
 **Risco:** médio.

@@ -116,10 +116,12 @@ política/termos do repositório do app) · `/decisao <texto>` · `/adr <texto>`
 npm ci && npm run build                                       # Astro → dist/ (Node 22.23.5)
 python3 tools/check_site.py                                   # sobre dist/ (= --raiz dist; sem dist/, pede o build): URLs contratuais,
                                                               # links, assets, metadados, datas legais contra src/content/legal/, copy
-(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite e CNAME iguais ao publicado (D13)
+(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite, CNAME e ícones das loterias (D40) iguais ao publicado (D13)
 python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py  # regras de i18n (ADR-007) e da lista de apps (D12, D31) sobre tools/fixtures/
 npm run test:css                                              # plugin src/styles/sem-polyfill.mjs (ADR-008 §7) sobre tools/fixtures/sem-polyfill/
 npm run test:landing                                          # `exigeEspelho` de src/i18n/landing.ts (ADR-007) sobre tools/fixtures/landing/ e as 4 landings
+npm run test:convite                                          # o convite de dist/ abre com os tokens de cada versão do app (tools/fixtures/convite/; sem rede)
+node tools/test_convite.mjs --producao                        # à mão, com rede: o convite, o assetlinks e os ícones no ar iguais aos de dist/ (não roda no CI)
 python3 tools/gen_estado.py && python3 tools/check_plano.py   # backlog: regenerar e verificar
 python3 -m http.server 8080 -d dist                           # servir dist/ para inspeção (Claude in Chrome ou usuário)
 python3 tools/sync_legal.py --todos --check                    # o site está atrás do app? igual / atrás / à frente-divergente / origem ausente
@@ -133,10 +135,10 @@ python3 tools/lighthouse.py                                   # orçamento de by
 
 `.github/workflows/pr.yml` roda em todo PR e push para `develop`/`master`, em três jobs: `plano`
 (`gen_estado.py --check`, `check_plano.py`), `site` (`npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`,
-`check_site.py --raiz dist`, unittest das regras de i18n e da lista de apps, contrato byte a byte,
+`check_site.py --raiz dist`, unittest das regras de i18n e da lista de apps, contrato byte a byte, `npm run test:convite`,
 html-validate e lychee sobre `dist/`) e `lighthouse` (build e `tools/lighthouse.py --raiz dist` contra
 `tools/orcamento-lighthouse.json`). `.github/workflows/deploy.yml` roda em push para `master` (e à
-mão): build, `check_site.py --raiz dist`, contrato byte a byte e publicação de `dist/` no Pages
+mão): build, `check_site.py --raiz dist`, contrato byte a byte, `npm run test:convite` e publicação de `dist/` no Pages
 (modo "GitHub Actions").
 
 ## Referência rápida

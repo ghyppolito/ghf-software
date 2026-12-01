@@ -10,6 +10,7 @@
     "build": "astro build --force",
     "test:css": "node --test tools/test_sem_polyfill.mjs",
     "test:landing": "node --test tools/test_landing.mjs",
+    "test:convite": "node --test tools/test_convite.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "@tailwindcss/vite": "4.3.5",
     "html-validate": "11.16.2",
     "lighthouse": "13.5.0",
+    "pako": "2.1.0",
     "tailwindcss": "4.3.5"
   }
 }

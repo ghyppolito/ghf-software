@@ -44,7 +44,8 @@ O símbolo do nav e o `ghf-logo-v1.png` saem de `tools/logo/gerar.mjs` (`sharp`,
 As `og:image` saem de `tools/og/gerar.mjs` (modelo em `tools/og/modelo.html`, Chrome do sistema e `sharp`),
 fora do build e do CI: o JPEG commitado é o artefato, e `tools/check_site.py` §14 o confere.
 
-O convite, o `public/.well-known/assetlinks.json`, a `og:image` do convite e o `CNAME` têm hash fixo em
+O convite, o `public/.well-known/assetlinks.json`, a `og:image` do convite, o `CNAME`, os 9 ícones das
+loterias e o `lottoexpert.png` (que o convite monta por JS, D40) têm hash fixo em
 `tools/contrato.sha256` (D13): mudam só de propósito.
 
 ## 3. Rotas (`src/pages/`)
@@ -137,7 +138,8 @@ redirecionamento (o Android App Links não segue redirect):
 | `tools/regras_apps.py` + `tools/test_regras_apps.py` | leitura de `src/i18n/apps.ts` e as regras dos itens 20 (partição D12 da Home com a data de hoje, D31) e 21 (`atualizadoEm` contra a tag do repositório do app) do `check_site.py`, como funções puras; testadas sobre `tools/fixtures/apps/` |
 | `tools/test_sem_polyfill.mjs` (`npm run test:css`) | o plugin `src/styles/sem-polyfill.mjs` (ADR-008 §7) tira os polyfills sem perder seletor nem `@property`, sobre `tools/fixtures/sem-polyfill/` (CSS cru do Tailwind e saída esperada) e casos em linha |
 | `tools/test_landing.mjs` (`npm run test:landing`) | `exigeEspelho` de `src/i18n/landing.ts` (ADR-007): cada caso inválido de `tools/fixtures/landing/casos.json` falha pela mensagem dele (pergunta a menos no en, imagem sem `alt`, `pro` divergente, texto vazio, 5 destaques, chave de `imagens` sem consumidor, `icone` com `imagem`) e as 4 landings passam. Carrega o `.ts` pelo `runnerImport` do Vite, transitivo do Astro |
-| `tools/contrato.sha256` | convite, `public/.well-known/assetlinks.json`, `og:image` do convite e `CNAME` iguais ao publicado |
+| `tools/contrato.sha256` | convite, `public/.well-known/assetlinks.json`, `og:image` do convite, `CNAME`, os 9 ícones das loterias e `lottoexpert.png` iguais ao publicado |
+| `tools/test_convite.mjs` (`npm run test:convite`) | o convite de `dist/` **funciona** (WP-39, D40): abre com os tokens de `tools/fixtures/convite/vetores.json`, gerados pelo codec de cada versão do app (`regenerar.md`), e confere resumo, botão, redirecionamento, degradação, ícones e `assetlinks.json`. `node:vm` com DOM mínimo nascido do HTML publicado, sem rede (`pako` do lockfile, por sha256). Página nova do convite entra na lista `PAGINAS`. `--producao`, à mão e com rede, compara o que está no ar com `dist/` |
 | `tools/sync_legal.py` | o espelho legal está igual, atrás ou divergente do app (`--todos --check`) |
 | `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) por página, com teto de total, de imagem e de CSS (`bytes_css`, soma do `transferSize` de `Stylesheet`), e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
 | `tools/gen_estado.py`, `tools/check_plano.py` | backlog (`.claude/context/ESTADO.md` gerado dos WPs) e consistência do plano |
@@ -148,10 +150,10 @@ redirecionamento (o Android App Links não segue redirect):
 - `.github/workflows/pr.yml`, em todo PR e push para `develop`/`master`, três jobs:
   - `plano`: `gen_estado.py --check` e `tools/check_plano.py`;
   - `site`: `npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
-    i18n e da lista de apps, contrato byte a byte, html-validate e lychee sobre `dist/`;
+    i18n e da lista de apps, contrato byte a byte, `npm run test:convite`, html-validate e lychee sobre `dist/`;
   - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages), com teto de bytes total, de imagem e de CSS por página.
 - `.github/workflows/deploy.yml`, em push para `master` (e à mão): build, `tools/check_site.py`,
-  conferência do `public/.well-known/assetlinks.json` e do contrato byte a byte, e publicação de `dist/` no
+  conferência do `public/.well-known/assetlinks.json` e do contrato byte a byte, `npm run test:convite`, e publicação de `dist/` no
   GitHub Pages em modo "GitHub Actions" (variável `PAGES_VIA_ACTIONS`).
 - Fluxo git `feat → develop → master` (D5): o PR do WP mira `develop`; `develop → master` é
   deploy, feito só pelo usuário pelo `/release` (`.claude/commands/release.md`).

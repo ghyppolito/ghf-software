@@ -1,0 +1,2301 @@
+{
+  "leia": "Gerado por GeraVetores.kt (regenerar.md). Só bolão inventado, nunca link real de alguém.",
+  "aparelho": "pendente",
+  "blobs": {
+    "d0ec1ab1bfc8dc8aa6b9d7300bf9c9cd5f0b2cb2": {
+      "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
+      "refs": [
+        "47e657546fc6a45e7ef12ea9b401577e2d456f9f"
+      ]
+    },
+    "b98bac4c68d17f8c544c1874c11d5b82169d6786": {
+      "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
+      "refs": [
+        "v2.00.07",
+        "v1.17.00",
+        "v1.16.06",
+        "v1.15.01",
+        "v1.14.15"
+      ]
+    },
+    "702fca121a816c1f8e1e9988803f2bf0c01b0c60": {
+      "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
+      "refs": [
+        "v2.01.01"
+      ]
+    },
+    "51af67895920d24b654bfba1afaa6f8ee034a6b9": {
+      "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
+      "refs": [
+        "v2.05.03",
+        "v2.05.02",
+        "v2.04.02",
+        "v2.03.00",
+        "v2.02.02",
+        "v2.02.01"
+      ]
+    },
+    "bae4bf7f05168355c3493d4049b4aa544efdc098": {
+      "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
+      "refs": [
+        "v2.08.00",
+        "v2.07.00",
+        "v2.06.00",
+        "9458a18142df46e5cc20fbadbc829b15d4bafc2b",
+        "4871e29a599242805768748bfc0dda3b3e5b47a7"
+      ]
+    },
+    "a06a44482ef47ec79273c0d07156b302dbcaf570": {
+      "caminho": "app/src/test/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoderTest.kt",
+      "refs": [
+        "v2.08.00"
+      ]
+    }
+  },
+  "vetores": [
+    {
+      "id": "b98bac4c-v1-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6DMBgD4Ksgz1aF82hLzsGGmGgGJESGRF1Q7s4vJn-W7AsnEuZcWx5-ZdjK-d9bBnEgidiQvMbRUGozv4wVyVlYXa7nvYiegZFvTpSoQEXqQ31pSye6QBdX9LXfAWp0RXAAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0lFKVrIyNjQwADLyi0uAbD0gsxgoA6SA3OhqsO5oEx1jMx0TQx0TYx1TUx0zg1il2thaANPy30NaAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy1lFKBpKGBgZARn5xCZCtB2QWK1kZASkgN7oarDvaTMfQQsfIUsfYSMfEUsfUTMfMIlapNrYWAPftAChdAAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0VFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjpGJjrmBjoWBrFKtbG1APTZ1JdWAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x2OO2oDQRBEryI6fpjp6c_M7DmcCUXyBgajDVY4Ebq7G0f1CqqKeslDNvncz-d--Tou9-Px-_3cBfmRLZC7bKatFRzns_ij8JStl5S9vv7bV6WTaEM7amhSge70oCemWMcMKx7YwhXvuOOBJz7wSTRCCSOCGKSStWpkkGUXozGU4YxkTKYyO9OYzkzmYinLWbOetJu8b-8_UjydYd0AAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6AIBRE0a2QqScG5GdYhx2hUgoTIwXExrh3X6zmTHEfXEhYax9V7U1t7bqPUUGcSIHYkKzRWtD6EE_CjjTLyM3PX2fj6Ry9Y7AMgdEwekbBwkUXvOX9AL5dUaNnAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy11FKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0cY6ZjpGJjpGZjrGpjrGZrFKtbG1AIjFMf9ZAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy0FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjrmOobGOkZGOkZA0jxWqTa2FgCTxv-_WwAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy1FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0YY6hkY6RkBkoWNsqWNqEKtUG1sLABdzbElaAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUnLKzzm8OF8hGER45YPID_N7G5R0lHKUrIx0lJKVrIwNDQyAjPziEiUrMz0gsxgoA6SA3OhqsBnRhgY6hoY6RuY6xiY6pkY6phaxSrU6UDkLkJShiY4hWNbYHCgVWwsAkbs-dHwAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_y1MuwqAMBD7l8xB2uu14v2KuihuokN1Ev_dU4SQJ-TCBsNwhpDm6ZPlZSkDQKwwJWZYiiG42esBK43bChMXj_31XfSilI5JWRztiJv_0DFmSqYq2-z9eD_JCbBedQAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_02MsQrDMAxEfyVoPoJlyW7q78gWPCUeCiUebLqE_HtFKCXT3eme7qCdEs2l9TJsdVjr_nn1QqA3pSdopSTsnJnaul1Gs42SN7G4HNf3wg4s8B7CUEZwma7eGmimEz8uYgJH8ARRA_-UR7hRAlb4AHlA9T4miIbl8wuCtWhYtAAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_23Pz0rEMBAG8FdZ5vwhmcnf5uhBrx68LXsIa9BC20BbRFj2hXwNX8zZIlhBCGQG8vtmcqGJMj3XZa2Hl3Y4t-m9XyuBBsoBdKZs2Rgt2rJSZn-n9UJZ9NL-eNn4MYEN2EMEEuAcXIcQEBnJnDSsfqxz0YcPQxnr9Nroih_JEZwgfnOKBMEiJESDKHv6VIax9nNZdlZnMtiCO0iE9bcEryGsw_f2cf76HPv2V8aNMayDjXAMbzbp9vK-vPXl1yV0YLltbA2sWl1aT4R3_3_zdP0GNiOYn2EBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "5",
+        "valor": "R$ 15,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4WMQQrCQBRDr1KyDjJ_vq3t3MGdu9JFqbMQpAOdQYTS83gQL-anuBRcJSEvWTEj4BJzidU1VVOaH7cSQdwRWmJCUHHOTMoFoTuYzQjexGK_7ute2VI8RSk1rVMZ7CE-yzJafR6X9yth45cW1uwojnKkP_2Blc2Oyn6t9M0vetg-nv-dPsgAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3OOYrDUBRE0a2YF1-aP71J63AmHLkVGIwVSHRivPf-OKpTQUG95SWLXLfj3C6_--W-v_4e5ybIUxZF7rL0WsrEfpzTP5OHLG3GrOv7u161og3t6EAVNdTRQBMrWMUa1rGBKWaYY4ElXvCKN7zjA1fccMcDT6IQlWhEJwahhBFOBJFkISvZyE4OUkkjnQwymadv8rl9_gGPJYta4AAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "b98bac4c-v1-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.00.07",
+      "blob": "b98bac4c68d17f8c544c1874c11d5b82169d6786",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_zWMMQrDMBAEv2K2XoJ8d7LwvSOdceWoMASrkEhj_PfIgXTLzLAnDjieubY8vMqwleOztwziDU_EBpcUQx-lNvgoao84ERWuoePOlvN3schMDVSlJlqkpRUX_47jTBGK3YFNXa3XFwF7t6N7AAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "2",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6DMBgD4Ksgz1aF82hLzsGGmGgGJESGRF1Q7s4vJn-W7AsnEuZcWx5-ZdjK-d9bBnEgidiQvMbRUGozv4wVyVlYXa7nvYiegZFvTpSoQEXqQ31pSye6QBdX9LXfAWp0RXAAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0lFKVrIyNjQwADLyi0uAbD0gsxgoA6SA3OhqsO5oEx1jMx0TQx0TYx1TUx0zg1il2thaANPy30NaAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy1lFKBpKGBgZARn5xCZCtB2QWK1kZASkgN7oarDvaTMfQQsfIUsfYSMfEUsfUTMfMIlapNrYWAPftAChdAAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0VFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjpGJjrmBjoWBrFKtbG1APTZ1JdWAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x2OO2oDQRBEryI6fpjp6c_M7DmcCUXyBgajDVY4Ebq7G0f1CqqKeslDNvncz-d--Tou9-Px-_3cBfmRLZC7bKatFRzns_ij8JStl5S9vv7bV6WTaEM7amhSge70oCemWMcMKx7YwhXvuOOBJz7wSTRCCSOCGKSStWpkkGUXozGU4YxkTKYyO9OYzkzmYinLWbOetJu8b-8_UjydYd0AAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6AIBRE0a2QqScG5GdYhx2hUgoTIwXExrh3X6zmTHEfXEhYax9V7U1t7bqPUUGcSIHYkKzRWtD6EE_CjjTLyM3PX2fj6Ry9Y7AMgdEwekbBwkUXvOX9AL5dUaNnAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy11FKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0cY6ZjpGJjpGZjrGpjrGZrFKtbG1AIjFMf9ZAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy0FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjrmOobGOkZGOkZA0jxWqTa2FgCTxv-_WwAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy1FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0YY6hkY6RkBkoWNsqWNqEKtUG1sLABdzbElaAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUnLKzzm8OF8hGER45YPID_N7G5R0lHKUrIx0lJKVrIwNDQyAjPziEiUrMz0gsxgoA6SA3OhqsBnRhgY6hoY6RuY6xiY6pkY6phaxSrU6UDkLkJShiY4hWNbYHCgVWwsAkbs-dHwAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_y1MuwqAMBD7l8xB2uu14v2KuihuokN1Ev_dU4SQJ-TCBsNwhpDm6ZPlZSkDQKwwJWZYiiG42esBK43bChMXj_31XfSilI5JWRztiJv_0DFmSqYq2-z9eD_JCbBedQAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_02MsQrDMAxEfyVoPoJlyW7q78gWPCUeCiUebLqE_HtFKCXT3eme7qCdEs2l9TJsdVjr_nn1QqA3pSdopSTsnJnaul1Gs42SN7G4HNf3wg4s8B7CUEZwma7eGmimEz8uYgJH8ARRA_-UR7hRAlb4AHlA9T4miIbl8wuCtWhYtAAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_23Pz0rEMBAG8FdZ5vwhmcnf5uhBrx68LXsIa9BC20BbRFj2hXwNX8zZIlhBCGQG8vtmcqGJMj3XZa2Hl3Y4t-m9XyuBBsoBdKZs2Rgt2rJSZn-n9UJZ9NL-eNn4MYEN2EMEEuAcXIcQEBnJnDSsfqxz0YcPQxnr9Nroih_JEZwgfnOKBMEiJESDKHv6VIax9nNZdlZnMtiCO0iE9bcEryGsw_f2cf76HPv2V8aNMayDjXAMbzbp9vK-vPXl1yV0YLltbA2sWl1aT4R3_3_zdP0GNiOYn2EBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "5",
+        "valor": "R$ 15,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4WMQQrCQBRDr1KyDjJ_vq3t3MGdu9JFqbMQpAOdQYTS83gQL-anuBRcJSEvWTEj4BJzidU1VVOaH7cSQdwRWmJCUHHOTMoFoTuYzQjexGK_7ute2VI8RSk1rVMZ7CE-yzJafR6X9yth45cW1uwojnKkP_2Blc2Oyn6t9M0vetg-nv-dPsgAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3OOYrDUBRE0a2YF1-aP71J63AmHLkVGIwVSHRivPf-OKpTQUG95SWLXLfj3C6_--W-v_4e5ybIUxZF7rL0WsrEfpzTP5OHLG3GrOv7u161og3t6EAVNdTRQBMrWMUa1rGBKWaYY4ElXvCKN7zjA1fccMcDT6IQlWhEJwahhBFOBJFkISvZyE4OUkkjnQwymadv8rl9_gGPJYta4AAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_zWMMQrDMBAEv2K2XoJ8d7LwvSOdceWoMASrkEhj_PfIgXTLzLAnDjieubY8vMqwleOztwziDU_EBpcUQx-lNvgoao84ERWuoePOlvN3schMDVSlJlqkpRUX_47jTBGK3YFNXa3XFwF7t6N7AAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "2",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AgEABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHg7vlQH5hdoBaV8XAWeu-AD0XLYBLnecAU0a-wF4eq8Ae45pAes-MgHMyXsBVX7kAfc0cwAbu8YBP8RvAH6HUwH-9IEBEX-nAZtrHQHiH74APtl5ACP-6AGNZf0AzG7TAZq3XAH6YL0B7pMzAZ-o_AD1YXoB26x4AZnTM76UAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2OO05DQQxFz5gJshQKF0FKhSyUIsswDUqZgh3AK2hIQUT9FEUoJQugoGQZKbIw7mNmJPvOPf6Y4d_L38dFPA3v-yFfdvm8e_t43Q_cFb0yOyxhG86quiewcsjoPAiQnAWMZWVSjTz7md6nxyEaXfCPCfuywslciPbmjNIKt-CxkVOk7qfwUF6n4Ki4YZqYacbNfSTq1AUkc5XMKEv5l_a_F1fUtYCmViKbjrJRH1wYk_WoeVKdY1O114GtPMLiNG34B6YlCM8MAQAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2PPU6DQQxEx8Ygh8pIKVIhK-IgBkVRDsAN4CtoSJEotUEUHIIDcEzGFCv5Z97bXb3C6mfzu1_H83I6L_l6zJfj--XtvODeGx_AJ6wSogXJKQS6gQQ8WGdynz39Ddhcw6Uabjan0Nr1rwglYESMlEJ8hwk2GTECjGUR16qRrSjjBWlE6DogsYVQJIxHN1IaT5w-wH38MAmiKlijKU6oRs2q8EUrdojC48iM79WgKA13jeocR47RnGpJ5pSCwC3_7vgGB_kHg-wacioBAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQOw4CIRB9Q8hmtJrCwspQWHgMTIzxAB7ARLewcQuNNRoLD2GxpcfwaL4BAsPMwPtAiJh-5t_tzPb99dan05COw-V-vvVYAGIJMATIJIMlcPDAPLDExsNLPUqWwKZ3CCkFnXpCsE-OEt9th5ax4kUTSnBel7AAhUapZQeoVUHWO7-S_aRSNjqyvIV4iKtEY-ZegJ9fI38eqz7HqlouiF6HEBH9ZJm5W7ML0JEpX2B8W4OtMW32k9Qlbp0-u_YPhkcTymxHPP8Eu3x_SAEAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGiAV3-AgUADZwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHscmpsqMx1qKvjR2hA3CSYzVxWnTSzsmMucDiJ645wpGCoedok_ODwV-TtUGO-zzMY2UlgTRX5ewXxC8KR33gE4Eg3HdvkkR7sUH5VcJBO0LSgUsDoq-04benQXdk3Y-bJkvn7AI8RIA9prx6S47sJR1RAaLBcxgMCe9OrZqXDrmRA_a64qvpH2sMQPQimcCcOUjMzd6njArj0ZzCHwO8xy2YwNoVjpTpg1GAFD_dWxaa3Abj5sMe4YDvVOqV9akIMtWDCYIjcspX3e9HkXSSA7uXori40CvId0mlbADRfO1318Ify4ujQkAASwuXdSJ45rweaoVTgWh8znhE4TI_gYZbvQNkGrTzaIrsMj1H-SpCnX8u8G50Q8VRGshOgFm2whjRGA4fM8k_7QLTOWjEl7Rrz1r4hQRDXmIMMYGXhpYVXrf_AzLfBcARuRev58V8QoIyD1-qZDKQw8tknrRB6Gh-qvDupWy1yNYQgwzA6avPlNcUlctWSkMIK9nezjq3fBMkovBBGVRT4eiAQAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xVPO04DUQwce71PbyMKJwpSaNBLhMRHFCtOYCBCfBqQKCgRsAgaUhBRPyKEEFUOQJGSY6Sk5AycBG_lsT2eGXNA52vwfdTXy-Z52qS7SbqdPL08Thusg5FpDcAfUMkVMtIAZz6F7TFIS8kGfCLsIDk4RhrVECC9db0UB0CdJSNEpnitMIFhZrXOQY5s1aBDSDRwqoI8QFvp7nkGE-uhSywK7rnc2Blz_CZIMve5IcZs6QCeaIyTvKSNuESC7sNsKxqt-KpjC895DxfYVeq_tnRTqiQgInhDPdhYqSdodxe1qFud0k97--EcvKswBxKM_KdccIloztnE9lCQSrQJSCtD5jr-A42FEQBIAQAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNoU5DUQxAT0th3UBcMTG19AkSJJ_QEMCRIPgD9gSGiS3oy4KYmEIjJvkMJJ9FaVLRNOccnTD5Wnzfz9vTuNmOsVrH8_r17WU7skxDuVZDpjO4chED934H7PB5fWtmI5xyQke4FDTrMpVA46YWGrc-EGQ0kaSHqZ4LSOOhfKBnXrBhNOWTLPYYPNI-ij64ZVXy4P-5qXqZlD1c_MCvsYC9Vrpp9-ZFiZV7p10HPBlcj4XHexLJH3cExlvuAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AggABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHkAQEiYQMQYgogQDBALKIQBhAAsBRiIDAAhQIwINiIAgwAEhFAoQwQQgZAMCQHiAIBCXQAAgAVhQKIUgQEAFqAQGBAkKJhBAUBAWESCAAMNgC4oEAJAAcEjhACAGYSQACbIgJABgoIMAoUABIgYggGIAStIAsMBIAJnS_miUAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU5DQQxE3xoD_lGEfiSKpEFLl5KCA1joC1FuwQEiwS9oSEFEvSRNhFJE1BSUHIuj4HUztsczY-k4_57_3l_2j-PbZszP6_y0fn1_2YxckYalESXqM9FFgoSI-BC7upOYydsuQBYVB6NwiB3KVwj1jL7KKtOF7rbkZhUdfyXwDtsnz1OnIkwwSXYqufHVC5ZqVeUaPyZceeiD-Wj5kxP4Ibv2sGQ2babbUuMq7uwm5Hwyjy9WDBFpphcttYrk9A9Zghqc7gAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2NMQ7CMAxFX9wMQWLIUCHGdGPiDGlZEBMSGxMHQOoVzNalOwMSAzeBHqhHwKmH7__t728Rwms77-tN199_nz5dCpz6gvN7VGpcGzy4Rjya4YjzAYQpepNlNqytE1ATVQxEaERTm3zZe1XBWPcsaCVXizMzOfAlR83R2TQnOrucHksWccCfjd6k5LEisauWgGT_DwRRKdY_jtXwDMIAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "20",
+        "valor": "R$ 60,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQSwoCMQx9CXGIrrJw4UoGEfEQIhVEPIZ4kiou5hAuXHoMj-ZLW9o0Sfs-rRoW79X3spwd7sfdBmtAYgQCCpkXsARuGZgrS5wzvDyjFFE2s0NIrRg8E4JzclSb-g6vn4YXH1E1eVMiFA43aeUAeDRB1te8UvKkUXY6skxCPCRVLJilF-CX18hfPk2fY98sV1jWqgbLk23hHt0uQEfhfEHwbR12wqLbH6UtSev0OfR_CDy6UGHb8PwD0TGLZT0BAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU4DQQxFn80AM1GENiuKpEFGmiIlBQcYoRWi3IIDRIItaEhBRD2EBiEKRE1BybE4Ch43tp6_v78mOf5e_l6fdrfT026y-63dbR-fH3YTZ8iwjpBAQ1loH1YCQlbVMjReX9VJj-2T96yrSnEeGflwbgS-IplwRFc1bcxvhP5yNLyyz_yNzf-K-CZ9sXmhug8zokqKh2pNTy0jUXKtIXBOKp9CCfQ3nW9fyILODvzvD1ZC5_o1i3nzZz9Wcb2r40Xz4Z2lc9swtCwxhhPPKVRVk_wPzf5YgwwBAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWPvUoDURCFz8ydXe-KxTUoxEauQfAHi8UnGGOIf00EC0tXXc2CMWCC9VVExCoPYJFSfIqAjaXP4JN4tzucOZxvDqc8_9H87C65s3I0Lv310F8N7x-rcSm2e1cMyvvbYdYr7gZl9VCM5g4evr8G1TBpF_2qWAUj0AqAPwIyOUeAbzJOog_dZRhyiQQF3iHpNnxUh_DUyiGAf1kEC0wbyIMEg9Qy2QsHFYHiWXM3AVGUuqxwawyxCvZZKqYPVzMWe0HAxG4_Fk7JcCPWdmKIJ_j1EK8Kg0tiPM8iO0IDOjgKM6J1O4OH24Oyblqlhbhi3ug0Pn6DWCM7jpaeogklR5mksEhrJjWgHUcNI6jPp7m4eswx_dQN9BZzeHXCzCkJWjXTGE5g1QEbkK01gU_iKhDIZYrAueV__F9s04cBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w3IPUtCURjA8ed_7ungC8EpLuIkjy9Iq9_gTCJBcIcGR696B5dulEjjhQjCqa2lQV10jD6B4ebYN-ib6G_8mZKxX_VdP_b32fM802muk_xhMZtnuLv06bDNG8Ffd_E9p2xsZDHHppBKFfqtSCglbcPle6HsacZU_K9Fp5EhvJzPfwZBGSbcvGkgXOwszpYrdH1I8LUrpZDDiOrSCh_yOOBf1JF2pMyPdoTR6lVYB1o4LcbI7Z_wvR8IJ7mupTy5AAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZeCdI9HCLiIQklpckqqQkq-QnJ9XllmSysDMAAZ__oMAP24OAMiYywFDAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNIU6DYQxAX0vh7wbiE5CgSH9BguQIDQFJguAG7BcYJljQHwtiYooT7ACcgUwgOBalSUXTvPd0YPg-2_8MX9oep9fVFItlPC1f3p5XExdpKNdqyGwOVy5i4N7vgDV-Wt-a-QSHHNARLgXNukwl0LiphcatjwQZTSTpYarHAtK4Lx_okRdsGE35JIvdBQ-0j6K3blmV3Pp_bqZeJmUDJ3v4Nc5ho5Vu2r15UWLlXmvXEU9G113h8Z5E8gc3a0Qm8AAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "30",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "702fca12-v1-fronteira-lotofacil-90",
+      "caso": "fronteira-lotofacil-90",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_22POw6DQAxErxK5HkVr7wfYc6RDVIQiUgQFKA3i7jHLgkRC5Y_mecYz9RTp0Y1Td3sOt3boP6-pI9CbIoNaipaN0WYYJ92Ud-1HiqJF53pOeC1w8ChQgg3YgQO4AOtYQRgiEAvxDS3IhC5hExWUqxLnE1dCj6-EO8lXcVADlUqy8Nklqy_uH5nsCcixzNlhl29RZIe2-8cL7u-F8MNcPNEsX0YKLwxmAQAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "6",
+        "valor": "R$ 18,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-fronteira-lotofacil-105",
+      "caso": "fronteira-lotofacil-105",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZGCZI7FFQEQgJLW4JFUhJV8hOT-vLLMklYG9d_1jBr7N1xlPH9vH8Jw3lvHN50IG_cDXjGp7SxkBYFPP1DgAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "7",
+        "valor": "R$ 21,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-fronteira-timemania-100",
+      "caso": "fronteira-timemania-100",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_2WQsW7DMAxEfyXQfCgkkRQlf0e3IFPioUARDza6BPn3kqwHpwEEiRKe7sh7pHua0ue8bvPptpyuy_3na5sT0neaGtI1TVRytmJZN6vzh9Vrmqoddj8_4vtZMFAK7LUqakcdkIFWoHpJT-xUGSABdTCBGayQunM9H7nsYsVQ8g9SILaro9oPXFhxDTkBN3APT4GOV9tKgbbQ4pBr1turbUeAVFzTOzPH_jYEwfVsVg5rcdM_UuVoCkGPQMStKSZ266NW9dgYpJGFBZGhBG3_YkNDqd6Xq9gaeySNjbo8fwEyxSfuwwEAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-fronteira-timemania-101",
+      "caso": "fronteira-timemania-101",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w2JIQ7CQBBF_98MsDSIEU2oHMEBeoQJgiARHGATWIGhog16QzgGAongAHguxj7xxHthjubZfdetHvM4ZTsPdhqut8uU0Zg6FyAhL4C-AzZaWgX6ziFF7xErMoDQEpaCmenvgAop8BTfcDyg6MUVXpLtE6k11FsdzbefPwQzw5eAAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "702fca12-v2-maximo-lotomania-115",
+      "caso": "maximo-lotomania-115",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wH0BQv6AgUADZwYxI0CFBBUZXN0ZSBkbyBjb252aXRlAHMvjEugJO3pcupyia4F5MhbqUKwCyTx5zfJD65y4PdnFhPoCmMfTQF9MTlRJoYLx3H61NYIWe2jPl6IFuXk8QhFBz8-QOIVvAxGVsX16AcGw6uuISeNBXTwje8OYtMQYdj5uQGev9vEBIKBWxyRh48WHfnUbw1ConxNXfMlFeBqOncJL8kNomxl-JY5YLviCTVbIUTgy3nF2k2vQwpeuDBeX3ynRCmnAfEJn-1JX0DHTVIST4UWBxir0PenlFrQbPCnVQKnccVPNBuqVzg-C4MJXpgE0NoJNu54srcnC42m0ThrvSlYB1sVuwJxadKrjEC9-eTUTDYJJ5Gl6VmsY80sqZDJD5il1st7NcQQh_JR5gqLw0p1qJluaEtV8DYOg3XowkuntNxGYnwiD8Ww78Seqmziqg1DXAYf6yvULmzrQU6GmgQO_aSdMaLtLFXqRRA2C2VZDVweLEPUOjmPFw_iXWsfo2CDwlaooL8H7G6yN3yCzQJSlHJ5DsBz3yDvnwOZ4cQOLgNScVG9KwOm2rNz55QA-WNtcZgTG2qjWPLCBZgnawNS3Y6JvGVhkw9l48UdceZg80GI6OsJxyJjhrOwbgnVby8sBsqpgytdIYa9Myyh2w6XyiXmJI_giJLfpjwHluu36T-g4TIjFarBBOYYA9SEP_6QWaq0dA9szxCY_SJ4TbhZblsIT07O1CroxCTPMSL_AXstuhLhqdHloMPFSgss4fVyQq_qbmO5FkgI4bTv_M2qBK4kurxBAJv2dCHHoqR8g6RuzAokgaOnydPjSKp76uQMl919NTL5MHYROgkmBVleoqjFuPlRJkrQ7wYSzmglJTVcnlL8sz0F2kdOAhXzSqN6Kr4WDawlS_LLB3J7YKteSQL3A0Bv3rsO68FJSqEIc6ZH8KxZJxgr-6KQC-KqKbkrMspWCP_FrAVeELk1NUub7dkzGhYE0vXm2QotJSo8OHZJC0W3WPvAB4dWuUlNrApGnVzJkTek9A2Y7nQDkjoJIjyKW26q0x18D7gUc2n92NsQxbfBMgK4ujoHckKz1yuA-bIM2pocoMNu5GStdZoTCyGS7Yu6aHZ2E5zyjQigPZYX7Ikmt605ioMOKS3lYIS36GN4XqY-CRq0XORjIPbUuNy4Kg_jW4bgHPwmlASb5t0Gyot08Hv9TcMwacKlAJMqBrcGMbXJTb9JpQsBqJO3VBirjYznVj4P86iRlVT23hUXzGqDCLrED1iOnHMuGhUUnw-HPSrpxxZnEwq1yiYOx25jdQj1nzJBMqFjB7tqVTLiYmbBjW4rJQcCsu2Ijdg96YweWcUPgAWsMufIEevdf62HCEVjXmcRF_Ngy48_aACRAi5H6skb4a1eI-YNRL2URyXbrDXpRy8CCyJtxxaaY27xDT1YsA7YnvVeyOQSLZLO6RAHCOIEqpeX2naL4s20DYSkH7Vm6WDNrrRldAqejWGQvDbFrNWko68C4cXbAJ2deKsFDJdxD2l8yi2kGJeofU52HAXcbSIHgmWLPx3RS9gH7HnDq4XSkqmmlHILC--i0cc3T1lLG2ALhgFgwWsqeWbU6wTIq8cPji0ue8xGosKQnZ-MDhHQOyP1DZ4VXLr4ugQ69h2sssSRXKal07oAPoDfue4S4QTMfF4uCCOg3b7qa-CYoSr3WAImW-MS2NVe8DFAf2MD9uGg7HO-lCJVMegqDdIO22ycVVpTOylArQtLVxVjaM9UvphiNHYDHRIxU0V8Hv10lqsDB-qry4GyaPpI6DE7-AHTahQz_zGiauNWsQUFhL_FWS6SrDVd4bI1BEtgfY00oTqmfDTN6QNqLvuWS4FAalp2OOwOU_NmWJaFoU8HL8H6BE-V7S2EoivmvoTgfAKa5i8m1tm2B9ieXJAAU6OqUWi9YLiSfLmXBnXhuBUpkTx2Md2J3QR1tZn7E5IIIxnS6RUPaxWE0HI1r6kQJ6P9Dif-WgYIWfheL6dmGgItuK5J8FroL2FEm7wKOhS_D_QFAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "115",
+        "valor": "R$ 345,00"
+      }
+    },
+    {
+      "id": "702fca12-v1-maior-v1-lotomania-115",
+      "caso": "maior-v1-lotomania-115",
+      "ref": "v2.01.01",
+      "blob": "702fca121a816c1f8e1e9988803f2bf0c01b0c60",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4Vby64ltw38leCuhaD1bMnfkZ3hleNFgMBe2MjG8L_ntCRSxUdfr-bOAIOpoUhWscj-8-vXrx--_vXL73_88o9___aPn3_79X__-eOXr_D1368favj6-euHHK_r88Nvv__x-bnUf35-8_vXD-nzy-cPfvxz_v0frxBDDjXcoYf4-U0OsYRYQ2whxZBKSDWkz889pBFyDrmE3EO5Qsmh1FBaKHcoPdQYagq1hFpDbaGl0EpoNbQe2gj3Fe4Y7hzuFu7PP5VCb6GPMHIYNYwWxh1GD2P89PVXYGTpg6xsbCPENNG1EO8QR0gppDwB9pDThPbBFUNJE9o9EeWJ6PPzmIjyg2hjKeGuD5Z7hH6FnkOvE9TnH-sT2oXQFK7P_4sjFiliH1h9IluwZtBynBGrIbeJ7wOuzHBBrB5wESLWnqDdifB1CZHxlQlORixyzGbE6CUfUNeM2AfRNUHljSgP-ZJj4mozaJ2gZQKFoWsUvUjQOkRM4yozZmNH6YHyic9NebUwpRmrD6ybcmy9ZZn4-gR3zXctG98Gx3EbM8fqE7Qnxyo9ZJzh8nJsIRvzGRNlFzwjhutkfScgiXKswzMiopuClp64Pc-YRKZtdGmGTkJ7HrJR8i94dSN8SjPN0rxn_BbC-oRtA6vnEdtFcarmETm_4gRWJLBEBdpVzDJXwCBcnGKZusZ613pe9Mk1Dl4-r_hEDjE2wtjmQ17UL7A000uWDWhhg-KUTyM7qbYqYFB63ZRh2Mg4yeZLPsHLkP4LG6KKFLMn29xe9qCrswQWNG6wqhayiNyTeXEmH1dBptZxQRUsmIOCd5--cdCZsKWdaaudzdfcQWNkCxbX52q03PovHbQHExDAqYBVnGNiKrtnPKHjuDVVAbtplJP6uzivCRCDlmbE7vmkEfoGN40MLbc7tfo87Oq0shgeaEVDS9Q3LtM3vn_YtAlhtzdIvlO2naANippquRdRwXBTbZEmd41bVicSegJ6WplWZ7iSV53EoIfQV1NL8J6qrzXTOBa2IzUahS0Bcd6gNmZXO8-JaqNKmlrcvqJ1U3lGwjSgNpuO2dM6NpmnA-uJmXzH0zuQ1THRMgXMRsv2WyiDwwLN67egNpJpcdhvsbnRi-6uIQvgvCs3t0ukm5VFFtqqUCMdN8vje3aP3FULySA-BhXmoExbDS0KUJvZ60tbqzZuiz-vGTfCt9-TGb48yASm1dMksW9pO8HtTFvvOSQROMmWJLlf8KgcPKauRhKXUm6zwRRHD74qtcd6S4a10mxFi6WQJ9Kql2AcLpYbnVAkICRIrZP7KMuQAlDUYtcYIDqeR3WCJkJVvWlggtxVcMOs0oxqQ6rKRJzX4c4Dkl92gTSyG7sazwKDsoy7bjf9dswocoEmovUbOEDxZyEKvQgUKqMnct_NUFE-6qwBIXFRcc_q3FTQSEni0_ZDAk-_iNDQbiqDl2SjGhie4lB8WUk8ro4xiKFUuqm65JGzQhkU4KbMQ4FDUqo256tugEBO3C82IiyDCl11vRsrMtYXduTMr5NKOVOnqVExq7DW5jZRpAoaks1v6LELKCd-ktp2vaUzQ2UhOZQYWro7gu6JVJGr-SutnWjgxKcsIH0ipX2nd3wdOw8JDMNRg_idab3JyLHO6CRnGyFKUpL1M53v1l--MzYWrnYUGrR-7Bg7aPcE1KhFVKDIlfwMKwMg0x9Oer0jo4Is8IRLzOJkwvxdgSiTJzC4VeBbkrVxSiFPfMng04zeYRBmWgKPCiWGqIDszXgZ5CPMT6dgq-GACijtm3ZPZ2ShIZ8gZjMVQzSflnvJSeUi5yqBtOXAoRTKbwLykySU_xWaPzRdMeCNU6MI5gx19wRj1Wx7mYe_q4XVbPcU1YE4Vw3gPDxOR9Pt1o4oQE0PxiLtM-SAb32-86TdkLqdPxuMoMylw_OKEqRbkXUbdyx38L7zRpsn2m45GJiB6sk35XpcAt8DDspVJBsz-3lWx7ZC1V2pr6kpquyJfeltXZpYlzf0XWwd1bhoGeYBEzRN7GpcYZXbYIyqJCPJf9kFwfA66QzbMLzBeM-hemR3uV1J20Hdo0DTKNIZRV3LprJkeNQeelB5CRkS1S0L4SZTeYVLWbesa9mDL1I2Wrp6e1NnjGqvFrxboWp278AMTQyfh1bHsUv1m3IR-JJoMbwcP4uZ7crkBDSEFhj2NzrQfDFCTXlCyvJOzhhFXaPTLMA51uAts5lRaCo-HSMJD_fkGwokz1ve4FyxtpGlF1toyAdk-oyCPh2PNJGpvGwEjhbJSE1XXYki5s2T-sbiExmGczqvV7w63a_Lk0KRz4kKbjUOx4Ip6MOzcRVfhuIsjZi412XChWFoEZTvDfqNZQhtM3b4NIHS0DJ0kR6ErIwSUfxF9rKkA-FxdzKTm5QhLIjUi_oODAHrMA0opVZoLL7lA6L8wEChys1izSImv9Xf3AXeHqQSZV0jGVmpl8k006Neo8mlHOkodioKTTYuTHz1OE5HK9IbUo4tbi2SjFoBAz7D7BKJ3RvNU80INW8qWGpjnOWF8LsLVSdnvpJnvI3iWpQW3xlYcBtFVoLwrJzXzOstkaM6WI_Va7s37GULOB4zfPtFm3QWKm3V0ayNSg2ZRCuiLBuFzKq02SyEoq2Eq4D4LmAn8KZHeR2anJyGlmZhdscW3ZIWASo3jTOunyJ90KlDhPQ63m2CejUhWXUn6GXJl4wbUDbUhL0D53hG2aC33rAk-87qKJ79CKcIZ0zJL3Oy63xX2BIMnXIPSn5a1rbFs9SG1EHo3V7SIzUyTdXrpgU25rM4nFDW337hSos8UwgNKzQZ2zuaLWh0Vma758q98fOu2EiS1GtW7RqaEvx5wfmLnUTtrhFMGqSstSg7kMCatKh2ub7embg7KbsLzWboU_bMAJthyck5teCA8IBLx4c_2lsi28MdX3BUTeVPJ0PZf8laRCXb5FKgSLEdBR5HRDpRq_qgI8tDhUoyl6lqKTR2hqRxdXb_XWqzBltiNIe-tZa5CpRJqlYYl-BSoTzqUR5PYb5FsUojF7tHfHlPBLYyn0Nlp7rLmQjU2udItpsaLpoKysZaROXMxmqRra4TiuxouMhW00Axrm40W41xkvAYRNdrIawSJUvB7mYvip_cGZ_Rnb35F2Pe37UXOYJmp-MWs5b1jFLxtB0sScWlkZoaonP3GdHcKNS3uWADpIfVrRUOYQQ3IbU34qYutwVdLu9ssnkEusyEQ0-LN8tZyapjqwcS7vAoufTRSzdGaQNz-RWeIXfhXfH1RJTnHOpG55JLILlA486mBdstF7JYAs6d2o7b5a2LK1gK1bymMjuKuKg7NVrhRkctjdlc848T6mlrSm-4xlWG4Tidx9W3V00uq_gUAIOX5KTniFyyvbNRaA36v7IQCggheUEkGBVOmgSLVm9L5faOps81B01Ut4NOyNtq7O5VFskINBwMmpn0PN87IYWiHurEV2gTFXpPzDV1qrYiN4DUcWy3ywzEZgleMGmS4L4_V0b3CrTSYk8xETTYTqlz5fT9HcCNDhYfdh_HD50OnkJX51AlyQsqdXWI71rkWOWZfns_q7z4S65VFkdx12Xh0V7sInY9VmFy0JidrIT0d2Z0d6WOh7o21fTcx5c76lnZ9mP_u5hhSvYQuo83NbDzTA146igSb5a58xaQj_aO1DqQXQrH9HffEhhTgWgUe6w6fzn3CQ2UkEWEckOKW2knvN7f0v3QAjeE5ydamuEA7Su4FMXi-wZ3rZu42eLEdYHalGXZ0ujjELExYKMInT9zI-8cObG93JxluzAj8_G93ZPvRQt4CKBvvIcwSnfvSMCXeNP0LT_h8dDRHB2sBJxGley4of03SZxVX8M4-3a9AFVJRl6fONNvZn5q4Bxghg2ylLNBE83hSToZdpyrY_f97TI7G3-5QDejXNtXMbdpszd8uILJhRAVsm867UGW5QojivXKg4xH0EjbdUb2Nt8VsOftPUWFlNOZVtVitsrt1FJr3DnePqjhzt_1KZ0Q3XxzpQzvtzX7uQarILiVFV-NfTCkIaMu9ResKF2OKFeL6TujYzbZ8uKZRbm_GF6o5IWmuHCyt4coPXBBtXSue-EKBlETJ8ruglF8VtNkA-nnYE3xtxC2t1ej9tMVcdynbnTWBV3T_vtrxNhO5ukzS9MKkNFnBN99vNUd2d0g6bq3l0IzGTOuSxnJpnczO7NlKWf_dCiK_d3TxtxPQqKhAT4oVbfwl6c4lOi-tCN5JgL7tUNzNyxW46oPCsQWaKVcNq538b76MZP7Tjz_CuCGJ2VknGwX9Nl0RoEz2dlvGKeOfDDZiBWZbC93wUk4HDZUtzkEUy2XTUj8_EJtLtCQ7_JiOX13Grle9LynGtsVwrfvy4q0FDLd_NERFs96YmOGx_vR-R4pwoOCVhObPHU8FGHtiddgydvzJHN9pU5N3um9SOcqy66maB3lN2ZcNbSOnK62Ze7U7neQom-Wu9xI8SfZfDukvo1Sn37i16jZ7Fagr3mndG7_UPfL3dREl2IXv8eYEXRoHs6Fd_hmwZ6JSrnybx9AU39r8uBEzQU89eFJutrQNphDmzEk1-YAl9ve558H05APqiDhfYe7185yaC9S7FZvIuXvH7bf51KoA6qKLwS1ekS5gdSe6U5N-gavXh_mmmd6wwZDzQPrBavYwooTJvb21MgCHfbvT8G8xc-cB7IY8M6pWjW-yzJdzPnE1h0I1K1SVZ_IBl7jUJ87NPBHGyzwUHQgKHVDmuEGxth8-nbCUW3unNcB3KxM_eEi7nuku3EuJazYRmYnIfRy5-3xp1xmC-bs3v1ok5tGUCDOJ3BduLjiWE1d6ziXV1VID-us2WMi3LLbu0j8GFp9OTjMfMWFezu6I_MREczG-x7Mri9ucLztSrvCkd_QA5QQjrfpHP7pMt9OuKfB6iy-SXKy7igu9ezXSY3OJ1zX46mDn_76PxH0ZOa0RQAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "115",
+        "valor": "R$ 345,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6DMBgD4Ksgz1aF82hLzsGGmGgGJESGRF1Q7s4vJn-W7AsnEuZcWx5-ZdjK-d9bBnEgidiQvMbRUGozv4wVyVlYXa7nvYiegZFvTpSoQEXqQ31pSye6QBdX9LXfAWp0RXAAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0lFKVrIyNjQwADLyi0uAbD0gsxgoA6SA3OhqsO5oEx1jMx0TQx0TYx1TUx0zg1il2thaANPy30NaAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy1lFKBpKGBgZARn5xCZCtB2QWK1kZASkgN7oarDvaTMfQQsfIUsfYSMfEUsfUTMfMIlapNrYWAPftAChdAAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0VFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjpGJjrmBjoWBrFKtbG1APTZ1JdWAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x2OO2oDQRBEryI6fpjp6c_M7DmcCUXyBgajDVY4Ebq7G0f1CqqKeslDNvncz-d--Tou9-Px-_3cBfmRLZC7bKatFRzns_ij8JStl5S9vv7bV6WTaEM7amhSge70oCemWMcMKx7YwhXvuOOBJz7wSTRCCSOCGKSStWpkkGUXozGU4YxkTKYyO9OYzkzmYinLWbOetJu8b-8_UjydYd0AAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6AIBRE0a2QqScG5GdYhx2hUgoTIwXExrh3X6zmTHEfXEhYax9V7U1t7bqPUUGcSIHYkKzRWtD6EE_CjjTLyM3PX2fj6Ry9Y7AMgdEwekbBwkUXvOX9AL5dUaNnAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy11FKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0cY6ZjpGJjpGZjrGpjrGZrFKtbG1AIjFMf9ZAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy0FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjrmOobGOkZGOkZA0jxWqTa2FgCTxv-_WwAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy1FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0YY6hkY6RkBkoWNsqWNqEKtUG1sLABdzbElaAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUnLKzzm8OF8hGER45YPID_N7G5R0lHKUrIx0lJKVrIwNDQyAjPziEiUrMz0gsxgoA6SA3OhqsBnRhgY6hoY6RuY6xiY6pkY6phaxSrU6UDkLkJShiY4hWNbYHCgVWwsAkbs-dHwAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_y1MuwqAMBD7l8xB2uu14v2KuihuokN1Ev_dU4SQJ-TCBsNwhpDm6ZPlZSkDQKwwJWZYiiG42esBK43bChMXj_31XfSilI5JWRztiJv_0DFmSqYq2-z9eD_JCbBedQAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_02MsQrDMAxEfyVoPoJlyW7q78gWPCUeCiUebLqE_HtFKCXT3eme7qCdEs2l9TJsdVjr_nn1QqA3pSdopSTsnJnaul1Gs42SN7G4HNf3wg4s8B7CUEZwma7eGmimEz8uYgJH8ARRA_-UR7hRAlb4AHlA9T4miIbl8wuCtWhYtAAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_23Pz0rEMBAG8FdZ5vwhmcnf5uhBrx68LXsIa9BC20BbRFj2hXwNX8zZIlhBCGQG8vtmcqGJMj3XZa2Hl3Y4t-m9XyuBBsoBdKZs2Rgt2rJSZn-n9UJZ9NL-eNn4MYEN2EMEEuAcXIcQEBnJnDSsfqxz0YcPQxnr9Nroih_JEZwgfnOKBMEiJESDKHv6VIax9nNZdlZnMtiCO0iE9bcEryGsw_f2cf76HPv2V8aNMayDjXAMbzbp9vK-vPXl1yV0YLltbA2sWl1aT4R3_3_zdP0GNiOYn2EBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "5",
+        "valor": "R$ 15,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4WMQQrCQBRDr1KyDjJ_vq3t3MGdu9JFqbMQpAOdQYTS83gQL-anuBRcJSEvWTEj4BJzidU1VVOaH7cSQdwRWmJCUHHOTMoFoTuYzQjexGK_7ute2VI8RSk1rVMZ7CE-yzJafR6X9yth45cW1uwojnKkP_2Blc2Oyn6t9M0vetg-nv-dPsgAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3OOYrDUBRE0a2YF1-aP71J63AmHLkVGIwVSHRivPf-OKpTQUG95SWLXLfj3C6_--W-v_4e5ybIUxZF7rL0WsrEfpzTP5OHLG3GrOv7u161og3t6EAVNdTRQBMrWMUa1rGBKWaYY4ElXvCKN7zjA1fccMcDT6IQlWhEJwahhBFOBJFkISvZyE4OUkkjnQwymadv8rl9_gGPJYta4AAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_zWMMQrDMBAEv2K2XoJ8d7LwvSOdceWoMASrkEhj_PfIgXTLzLAnDjieubY8vMqwleOztwziDU_EBpcUQx-lNvgoao84ERWuoePOlvN3schMDVSlJlqkpRUX_47jTBGK3YFNXa3XFwF7t6N7AAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "2",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AgEABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHg7vlQH5hdoBaV8XAWeu-AD0XLYBLnecAU0a-wF4eq8Ae45pAes-MgHMyXsBVX7kAfc0cwAbu8YBP8RvAH6HUwH-9IEBEX-nAZtrHQHiH74APtl5ACP-6AGNZf0AzG7TAZq3XAH6YL0B7pMzAZ-o_AD1YXoB26x4AZnTM76UAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2OO05DQQxFz5gJshQKF0FKhSyUIsswDUqZgh3AK2hIQUT9FEUoJQugoGQZKbIw7mNmJPvOPf6Y4d_L38dFPA3v-yFfdvm8e_t43Q_cFb0yOyxhG86quiewcsjoPAiQnAWMZWVSjTz7md6nxyEaXfCPCfuywslciPbmjNIKt-CxkVOk7qfwUF6n4Ki4YZqYacbNfSTq1AUkc5XMKEv5l_a_F1fUtYCmViKbjrJRH1wYk_WoeVKdY1O114GtPMLiNG34B6YlCM8MAQAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2PPU6DQQxEx8Ygh8pIKVIhK-IgBkVRDsAN4CtoSJEotUEUHIIDcEzGFCv5Z97bXb3C6mfzu1_H83I6L_l6zJfj--XtvODeGx_AJ6wSogXJKQS6gQQ8WGdynz39Ddhcw6Uabjan0Nr1rwglYESMlEJ8hwk2GTECjGUR16qRrSjjBWlE6DogsYVQJIxHN1IaT5w-wH38MAmiKlijKU6oRs2q8EUrdojC48iM79WgKA13jeocR47RnGpJ5pSCwC3_7vgGB_kHg-wacioBAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQOw4CIRB9Q8hmtJrCwspQWHgMTIzxAB7ARLewcQuNNRoLD2GxpcfwaL4BAsPMwPtAiJh-5t_tzPb99dan05COw-V-vvVYAGIJMATIJIMlcPDAPLDExsNLPUqWwKZ3CCkFnXpCsE-OEt9th5ax4kUTSnBel7AAhUapZQeoVUHWO7-S_aRSNjqyvIV4iKtEY-ZegJ9fI38eqz7HqlouiF6HEBH9ZJm5W7ML0JEpX2B8W4OtMW32k9Qlbp0-u_YPhkcTymxHPP8Eu3x_SAEAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGiAV3-AgUADZwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHscmpsqMx1qKvjR2hA3CSYzVxWnTSzsmMucDiJ645wpGCoedok_ODwV-TtUGO-zzMY2UlgTRX5ewXxC8KR33gE4Eg3HdvkkR7sUH5VcJBO0LSgUsDoq-04benQXdk3Y-bJkvn7AI8RIA9prx6S47sJR1RAaLBcxgMCe9OrZqXDrmRA_a64qvpH2sMQPQimcCcOUjMzd6njArj0ZzCHwO8xy2YwNoVjpTpg1GAFD_dWxaa3Abj5sMe4YDvVOqV9akIMtWDCYIjcspX3e9HkXSSA7uXori40CvId0mlbADRfO1318Ify4ujQkAASwuXdSJ45rweaoVTgWh8znhE4TI_gYZbvQNkGrTzaIrsMj1H-SpCnX8u8G50Q8VRGshOgFm2whjRGA4fM8k_7QLTOWjEl7Rrz1r4hQRDXmIMMYGXhpYVXrf_AzLfBcARuRev58V8QoIyD1-qZDKQw8tknrRB6Gh-qvDupWy1yNYQgwzA6avPlNcUlctWSkMIK9nezjq3fBMkovBBGVRT4eiAQAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xVPO04DUQwce71PbyMKJwpSaNBLhMRHFCtOYCBCfBqQKCgRsAgaUhBRPyKEEFUOQJGSY6Sk5AycBG_lsT2eGXNA52vwfdTXy-Z52qS7SbqdPL08Thusg5FpDcAfUMkVMtIAZz6F7TFIS8kGfCLsIDk4RhrVECC9db0UB0CdJSNEpnitMIFhZrXOQY5s1aBDSDRwqoI8QFvp7nkGE-uhSywK7rnc2Blz_CZIMve5IcZs6QCeaIyTvKSNuESC7sNsKxqt-KpjC895DxfYVeq_tnRTqiQgInhDPdhYqSdodxe1qFud0k97--EcvKswBxKM_KdccIloztnE9lCQSrQJSCtD5jr-A42FEQBIAQAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNoU5DUQxAT0th3UBcMTG19AkSJJ_QEMCRIPgD9gSGiS3oy4KYmEIjJvkMJJ9FaVLRNOccnTD5Wnzfz9vTuNmOsVrH8_r17WU7skxDuVZDpjO4chED934H7PB5fWtmI5xyQke4FDTrMpVA46YWGrc-EGQ0kaSHqZ4LSOOhfKBnXrBhNOWTLPYYPNI-ij64ZVXy4P-5qXqZlD1c_MCvsYC9Vrpp9-ZFiZV7p10HPBlcj4XHexLJH3cExlvuAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AggABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHkAQEiYQMQYgogQDBALKIQBhAAsBRiIDAAhQIwINiIAgwAEhFAoQwQQgZAMCQHiAIBCXQAAgAVhQKIUgQEAFqAQGBAkKJhBAUBAWESCAAMNgC4oEAJAAcEjhACAGYSQACbIgJABgoIMAoUABIgYggGIAStIAsMBIAJnS_miUAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU5DQQxE3xoD_lGEfiSKpEFLl5KCA1joC1FuwQEiwS9oSEFEvSRNhFJE1BSUHIuj4HUztsczY-k4_57_3l_2j-PbZszP6_y0fn1_2YxckYalESXqM9FFgoSI-BC7upOYydsuQBYVB6NwiB3KVwj1jL7KKtOF7rbkZhUdfyXwDtsnz1OnIkwwSXYqufHVC5ZqVeUaPyZceeiD-Wj5kxP4Ibv2sGQ2babbUuMq7uwm5Hwyjy9WDBFpphcttYrk9A9Zghqc7gAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2NMQ7CMAxFX9wMQWLIUCHGdGPiDGlZEBMSGxMHQOoVzNalOwMSAzeBHqhHwKmH7__t728Rwms77-tN199_nz5dCpz6gvN7VGpcGzy4Rjya4YjzAYQpepNlNqytE1ATVQxEaERTm3zZe1XBWPcsaCVXizMzOfAlR83R2TQnOrucHksWccCfjd6k5LEisauWgGT_DwRRKdY_jtXwDMIAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "20",
+        "valor": "R$ 60,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQSwoCMQx9CXGIrrJw4UoGEfEQIhVEPIZ4kiou5hAuXHoMj-ZLW9o0Sfs-rRoW79X3spwd7sfdBmtAYgQCCpkXsARuGZgrS5wzvDyjFFE2s0NIrRg8E4JzclSb-g6vn4YXH1E1eVMiFA43aeUAeDRB1te8UvKkUXY6skxCPCRVLJilF-CX18hfPk2fY98sV1jWqgbLk23hHt0uQEfhfEHwbR12wqLbH6UtSev0OfR_CDy6UGHb8PwD0TGLZT0BAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU4DQQxFn80AM1GENiuKpEFGmiIlBQcYoRWi3IIDRIItaEhBRD2EBiEKRE1BybE4Ch43tp6_v78mOf5e_l6fdrfT026y-63dbR-fH3YTZ8iwjpBAQ1loH1YCQlbVMjReX9VJj-2T96yrSnEeGflwbgS-IplwRFc1bcxvhP5yNLyyz_yNzf-K-CZ9sXmhug8zokqKh2pNTy0jUXKtIXBOKp9CCfQ3nW9fyILODvzvD1ZC5_o1i3nzZz9Wcb2r40Xz4Z2lc9swtCwxhhPPKVRVk_wPzf5YgwwBAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWPvUoDURCFz8ydXe-KxTUoxEauQfAHi8UnGGOIf00EC0tXXc2CMWCC9VVExCoPYJFSfIqAjaXP4JN4tzucOZxvDqc8_9H87C65s3I0Lv310F8N7x-rcSm2e1cMyvvbYdYr7gZl9VCM5g4evr8G1TBpF_2qWAUj0AqAPwIyOUeAbzJOog_dZRhyiQQF3iHpNnxUh_DUyiGAf1kEC0wbyIMEg9Qy2QsHFYHiWXM3AVGUuqxwawyxCvZZKqYPVzMWe0HAxG4_Fk7JcCPWdmKIJ_j1EK8Kg0tiPM8iO0IDOjgKM6J1O4OH24Oyblqlhbhi3ug0Pn6DWCM7jpaeogklR5mksEhrJjWgHUcNI6jPp7m4eswx_dQN9BZzeHXCzCkJWjXTGE5g1QEbkK01gU_iKhDIZYrAueV__F9s04cBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w3IPUtCURjA8ed_7ungC8EpLuIkjy9Iq9_gTCJBcIcGR696B5dulEjjhQjCqa2lQV10jD6B4ebYN-ib6G_8mZKxX_VdP_b32fM802muk_xhMZtnuLv06bDNG8Ffd_E9p2xsZDHHppBKFfqtSCglbcPle6HsacZU_K9Fp5EhvJzPfwZBGSbcvGkgXOwszpYrdH1I8LUrpZDDiOrSCh_yOOBf1JF2pMyPdoTR6lVYB1o4LcbI7Z_wvR8IJ7mupTy5AAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZeCdI9HCLiIQklpckqqQkq-QnJ9XllmSysDMAAZ__oMAP24OAMiYywFDAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNIU6DYQxAX0vh7wbiE5CgSH9BguQIDQFJguAG7BcYJljQHwtiYooT7ACcgUwgOBalSUXTvPd0YPg-2_8MX9oep9fVFItlPC1f3p5XExdpKNdqyGwOVy5i4N7vgDV-Wt-a-QSHHNARLgXNukwl0LiphcatjwQZTSTpYarHAtK4Lx_okRdsGE35JIvdBQ-0j6K3blmV3Pp_bqZeJmUDJ3v4Nc5ho5Vu2r15UWLlXmvXEU9G113h8Z5E8gc3a0Qm8AAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "30",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "51af6789-v1-fronteira-lotofacil-90",
+      "caso": "fronteira-lotofacil-90",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_22POw6DQAxErxK5HkVr7wfYc6RDVIQiUgQFKA3i7jHLgkRC5Y_mecYz9RTp0Y1Td3sOt3boP6-pI9CbIoNaipaN0WYYJ92Ud-1HiqJF53pOeC1w8ChQgg3YgQO4AOtYQRgiEAvxDS3IhC5hExWUqxLnE1dCj6-EO8lXcVADlUqy8Nklqy_uH5nsCcixzNlhl29RZIe2-8cL7u-F8MNcPNEsX0YKLwxmAQAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "6",
+        "valor": "R$ 18,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-fronteira-lotofacil-105",
+      "caso": "fronteira-lotofacil-105",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZGCZI7FFQEQgJLW4JFUhJV8hOT-vLLMklYG9d_1jBr7N1xlPH9vH8Jw3lvHN50IG_cDXjGp7SxkBYFPP1DgAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "7",
+        "valor": "R$ 21,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-fronteira-timemania-100",
+      "caso": "fronteira-timemania-100",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_2WQsW7DMAxEfyXQfCgkkRQlf0e3IFPioUARDza6BPn3kqwHpwEEiRKe7sh7pHua0ue8bvPptpyuy_3na5sT0neaGtI1TVRytmJZN6vzh9Vrmqoddj8_4vtZMFAK7LUqakcdkIFWoHpJT-xUGSABdTCBGayQunM9H7nsYsVQ8g9SILaro9oPXFhxDTkBN3APT4GOV9tKgbbQ4pBr1turbUeAVFzTOzPH_jYEwfVsVg5rcdM_UuVoCkGPQMStKSZ266NW9dgYpJGFBZGhBG3_YkNDqd6Xq9gaeySNjbo8fwEyxSfuwwEAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-fronteira-timemania-101",
+      "caso": "fronteira-timemania-101",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w2JIQ7CQBBF_98MsDSIEU2oHMEBeoQJgiARHGATWIGhog16QzgGAongAHguxj7xxHthjubZfdetHvM4ZTsPdhqut8uU0Zg6FyAhL4C-AzZaWgX6ziFF7xErMoDQEpaCmenvgAop8BTfcDyg6MUVXpLtE6k11FsdzbefPwQzw5eAAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "51af6789-v2-maximo-lotomania-150",
+      "caso": "maximo-lotomania-150",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wG8B0P4AgUADZwYyN8CFBBUZXN0ZSBkbyBjb252aXRlAJYBOHTVMI8zhHtodX2pBO6k_KYktkDM_tCzxAFveLzRFWJ1mGXnM4IBm0IQK_nuF3TCri3OAZc4UVxqJh6OP7ziYQyxsrMUKfNLkoHd7pYCE1ya_AW7xd42S3JgAmNsuqfclAAu5yy3uARb7xJ0pVqR29bRGQwB5Rhh329gC_RxHGTzAssyoM3ZXO1M99aDAgKRI8ejp4NGGaHuedoKOp7mmp9My4ZpYM4pAUlTonvs09LnQrsiUAUN9euZ4TTZcUTWgg8Djl95mTHCMNVj68iDCu4Gdg5g64mvTziExA8VOX55h6JD8aOEuZUFBXynW7DjHSxUautBBzbPPBd4uJwmI7-EQA-NhyWS18uk2yJpQ-YMLJ-JOD5k_dJFxHgjDhXhEc2pUdnFsnk77AFVazvRhM3tAAo-lXsFR6ebHo3m0pK9gkUlBYzIOPzu6suqAGa47Ang_C8XScTsxHHEuZgOKZ3EO4Uxbas677CICZc1ct5dRy-zPiuAgALeCyc9NAJ8q8F0h3INHPTGYip1bDF4S75LCWEzKRrulzX0QdSbSgemH3hfpbTNAlz8YNQElbkpdS55KitqNAT_CMvnAq4Yk6-ukn-I8AA1wvzyNsWBkULXo_IDDtBqPw1xEO0cd-tYAxRFg7cl-pIO46x0bwxVYE_nFxlVFDf_IqQM3DMTi7SlU_JoZYZDD2Y_juRCj43QVQQP9QvSB_WfFbYKNaI8aocMJVG7o8RIWKWsX7qRDxFgkoy_sSPBazVnfwUgdLRieb8XylHqKlsJU3JAYMP1aFfl7PlOAs0SscYVinToosfTXwyBFT7f7xnh7OBOsCEGnMaNNiJ81r0mDBqPDfBF8_Z1SIZnBxsPiwFOsCQzqX-kT7FHRLcGaCGqjVO1xR9YB_hPDm_Ssif8bBgzJyTGVQlAwvu5oWTVvkY6dWUIiwy5s8I_JnE7cjVGBX60wVlZWw7MeTInIg2c4Dptch5qIeYuHdQNgLdYw5hOeoMRWfufBjJ7TmNORd2pwGO01Aa8qd6tylSdtzWXSBAA2sQ7i28aoug8uEyTBQRpHxmGuF4_e23QEQ67sAvUCH_JOMlyFz4FFk5VNFRdA_7V6xgvBOkKFXr-b8ADKj81gwn0zm0KhgzN-WLUbIUOEP9ZE_VqBfsEk-y2AAj7IG4u4JLV-Kj3bQQFInXTfn6ZYqZw68EBGM0ydEo98iWyjpu2BtvijwKtMyeSwlUPdAf8PR5tH0oRDGHmuGUGjAm9LFHi7_RUd1FSA92N61N8dkk79kAIGgLnpxoHjjAVzu7Ny0ICynt2Ui2lyc3WiEURC9f_xO6CQXZGMbPgYgLtICm7WHUEvd-PDkEK-6VWwrw6x8AxT9wICkHF7_yxNAyNL7pCbgF1_nwLFCoNn5EI7uIFnimts1GgP01GmkMXDQDtgebTkgo7adpzXwrwoeAAn7BJvOu-llULBkma3vhWrixNXl1RAaUdP4SmPTLL0go1HgvulU0f5j8mx-MsQhEALU1fKb7FZy89IECYB7dt1kSdmVnKN4KKqQGY61HWwJM01baF-XAKhfuE1L4-E2guTLFyA0c0mr9sJehXIs3GnAHz9wpnFuiPcaPSFAQN21oOVJ_lZ1dJSYQ2AvEAnfBaFilqjetPqQ3MmItL7tpETY38izYAqh0neSwvZl3CkVrYDFf7oMJ5RlrNYcSIbQdJ_ga3OeAjS-hDgH8H5UtkZyzwUXA2Z7JzBXD5m1Ytc7GHJjQpjwE8NkINfU75G1PSWLsAfOIjHI8Ffc-pRNJoDSMjy4pOkenPG_sIGwULiGi_qx58jJs3tA4B0i1Uhhsbk3epRhj-DCijNcP2mHLZYXRt4wjJD2mE3BCUXaxzl1cNwxjT0t-xNUI8nKWkB5uCniQ3BP--Dm-jcAA2uJuOlztawmjCZOwJTX-LRxmgsnOk0xYzA164we7Dk8avlwpiIQa28SoNDoZ1m1EhjvQPPwTOPvRD3OjOEp1YAm4NbQyTjGFxZ1K77AmcJN5FF5h5STO8by0BZj_IPRiCYnS2Ldc6CrcUojjXRYfTPsPTmASj-krT0WeGU9o1LgwCIeHG29on0TTtop6lAJT5DhSRa6ruL_PCnABUQ2uKtj55lSZJF08F358KMRsRBzclrNoFD15sWNuovSIZ9NF2ZARp6tKYTk7vFfqg8gYCmy-ybCo6Rxl7iIMND9LCPfsAcvQwUVacfwYwvOI82pO2PIxnojIHLyPhQI7E2wmq-Vx9BpWG2CgtYJ8GUf_6XwDMmiBpfRe1hfS-SlAOzefUHqcYexw-oUIsBcpxe90QfHH1imUydADpAoJe2tFrNYH9bUsE0fmEPG6X9ooysKAnDY45WWLsAdubsPB3Iwlf2zC2N53UGvQoDIgN8xF2haoQP3IcLL_FBTXqne3xC7RjHwUCmgkf5eC-93EbAg5CykcF2GzpNCXwNKn9aVJGDlCjAl1yR1PBdL_zzAbquLYxKEO-N4Cfik8KJrDY9P5BxrVmx-tQALUCtjge9vuS4Eo7oQpOBULldriULu3cxYkLWZpwYT27K09hq1MmAoXs0blSrRZMRvorbQHcYQ0CsdVfLqKPz8QM7E5RlbwHAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "150",
+        "valor": "R$ 450,00"
+      }
+    },
+    {
+      "id": "51af6789-v1-maior-v1-lotomania-150",
+      "caso": "maior-v1-lotomania-150",
+      "ref": "v2.05.03",
+      "blob": "51af67895920d24b654bfba1afaa6f8ee034a6b9",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4Vcy64lt5H8FeOuC4Pim9R3eGd45dHCgGEtJMzG8L_PqSIzGfngESBA3ULrdiKfkZHB-s_Pv39--fnrr7__8etf_ve3v_zjt3__3z__-PXn-vnXzy_l-vnHzy8p3PfnF7_9_sfPL7nc__P5ze8_v8TPvz7_4W__ef__v91Xuuo1rnBfIV4hXSFfYVwxXDFesV6xXXFcKV-pXvm-crxyuvLn1_3K4yrhKvEq6Sr5KuUq7SrjqvdVw1U_PzdftV61XXVcLVytXa1fbVz9vnq6er56vXq7-rjGfY10jXKN_vef_15s28eKj32fn_2x8fMHHzsDGdmlnf1Kn3_Ga2G-cnmNbGTnNPK1cJmXH8Meq6Y9Eez5_D3xtSdfo31MusYwVj0W9e23156Pa2Mmj92vx8LrrmnPa8zjsemu6asIjuqvo-7Xqny18npsmvexrTyGPb4KZF47uWuZxvEsr3UfPyUKaX8NTK_D7tfMGdjprZvM7OStKIMZXwNnMNOy7rFr-uyTT03Z9YSwvc762FKv0N7g3W_80uu1Ao77ZFt7wvkYVcmiSF7rZNHHcWU57nFZel1WV549XgvkuEqOyzaW6c2sx7TprNe6bVd9Lfr8sfj6qy7THsex1yDZsBZ2TKd19bUrgVGNYjodp6NZZhzT67X2BnHm-_QXhfLxWiDruAgS1MGsgArpP5OuvOn25tryV9ylubKsvIkmvfYk2RA-W7F8DVsOY2-hqzJENMuGUWQRRIrlANuK6RmmCHa_eHpFpJjOdKsQyk-WlR1Q0dxmKCOFsj5J9xgadtKxicJx077ZQKrXN9Jr22MWB7NARQZZkdg4bui2XAUUxsegQHU58yzKJtuhBD4hrcKyuoqTHVaoCOIqgpVmWApFhrU7hbqCO2t1mlghoPmx7InjbGmHdks9bZBlHM0IzQOL4RaR3R5Nuwlvs6b_GmReovbbaS6U13lPPZiA5jWaZiVgM1udrEBZcmALNNlKfZZbWn8jic1sBnOm1g0joLxp5rgsrwGgeu3sZpz_ndzCHWyGUAWvyFYWyT_Vy_ybutm07TCkGsymRsOT880mW5Zl-hr7-K-A_4JsIGTjk2_B1MM4DPa0ZlVf-VbBPhyfcYGij1nOlL9h0LMnM8z3-ET2KQNsZ5k8ps16TBpUnuk1Cj2mkg4qdLXf28SZ2xsPhXe4zzG1sn7I2izuZF-jAFttI7hRoOFmaLVhYY3HhELdDFqZKMUigeMM4zQtQqq5NUDINkgwRDYuAOk2kGn1W7wCUg7Z3SzK5cg28F037XbobrvsoQLYUeS8V2nG3TbBhGJwWyiiPErZf18BUWSwvaBtMVDNummAgzrMqVmdbFaT492itUg2eWXwBLTLcBaAa7MOCkxSzjpuvlGuBJVyLwKMjDAA2GVYpTOocoA-SO0xS-bXCqaaS40QWoFKRCAEc-BxVpKtTOHaZurUFOlEHRNIdormaXCC0zYYmpse5j3jNexojNd4JDSq03waVDzbI7mOe23x8FozS94AbFTBk7Kh7PVgjoMCqGj2ET2m8ptrHcAGOwzT3y5R2czTAN12plujROMKCLAacER5xHtu2yi3yPGpjGTHzTaCe6jCHl-wUNsTVITUptoaVrecVw1ciVOrwt6nlpj79Sa2uUa5l5cHl9cYfASYVF-6R5YmRZn_SbhMNLdBKwEPrO6VQIdWa0dVPe3tjdrZLRZQHw7h7pIp17jnNqjSN57bRB7xuBXw5m4tq9tvOEH7YYX30m5XSAF49HpyQ8y2J8LjvUIB3VyM67RBtALDtAjdI20ALiiODMOJWq5wUVl7lG65WJrZR7jvhsfpPyQ-k-BMrJzYK3ByKp4D4PdejyO0WxFOXQd5U1cuHrp3B9mJNjT3h01tMwoVco0ax6rQbgrhQKs1qNFCxRDNpEpQAAOmOm5VOFAZC01urcFKYGvAgR4V4JByVyXIgaXJ6dZEtmsqIdMMDeQxRXjQnF-F4GHwtIbADCfTRI14IU637s0oxeMWufxxq3UzToGQ2d28BaFuOMn2zSwbRESqhR3ZopluCdYoLgcGa9w2kqQVMhFYTrolXt4V_11la2swG6aZQ-yha5y-0dXzk-uVd5hMlbpJD4dUaBJOdso0XD5xAsTVWjfZ_aKN1V3tPlAIc-Q9PXeFHhdRBB5DhpSpv-ixL1XijrLB94pqke0j7KgiOFohtf12RxF3PcmxCQTpkberEngtUIcMaGx7E22EIPOB8csyw5iORzYSW9lNad9kQ8PmgeR3O0yE-mfJr7dQ3Fqq5JV5I5hDHHm-cnDWTP9GcDvJHDtD2ywPK8XARotv47ZxQYwKfTdJFnKy3siVksf-lFEITHVkWItx46wefatWlAQzMxp8BoSHYuQNijQBLew4OdkV5F4Nl9mrBPiRR1WFTTRDkjXJwxCdtikit2lkQSoEmAIEjVYhfCE6ArguGaIoiEHweA8X4xPcmGy89dkp5Qa1Xh5SePSh2kTycQURzj0ijn6XXbtAhJpMlGKKR8MU-w4yVJZlsg4DicV5ouILHxeRiifqZWN_uaXvHa5Qt0ii6as4appDnT7N1GSOIwPnbSkhRmZZUhsTcfNuiWgx7ZvKpjbsBe8-HlfYNMtCdjDTJdaw92JfixRhPMlS71iO44Q73wkScQg8NxuQkDgEJOJY6MciDnnIWFiDWA7ru10Lbqp1A7pxQXG9hZPUKAE2WcqRNgd3P-t0s62L75vxbHD9r9IkvhTTkUxPziEbrRoHtIVuZFvkGehJOMNz0FwvIJFIxmdRXlWCZK2CIZVfHLlDmqWUA9tt9bsHcFay3woqCGOaKdnUOXRABSDuaILj2Jh7jtHptNOMWkVqKnQPgOYRMMNZquZxe1-LLapV91lcQXXzyArfAvMtJhSCNVUFCbj5ezW7nXXdO0uRx_aZQJdAfCHkBto3YO0ql6ZkirITW5X3LvBEEq8odh8uxlnZEQ0lqoB8IB7HphkF2sBpkH25xEa2xUC0Kq_ZyeURFD1qbxhNxFDkFp4uCkC04t09hzzMNnBaOV5l37aGM73SKaocdC-KeIlE6U2fNZla3M2CmQXihnHAaU2efYZc7liUoI6dfUPaxb1_AR4K2zbYiV1VExwYm39ZWW2syISLBtjiZQXhB8Ju123RhRzLtCBZjUZeY-sybCxWNseaOWgW21lV7nc2lsldidO6r6-1c2b-MJIh0Ersc3_alSnav71aIHmb97nny6JSDUKbfSNDGSQj6bAKsFvgITGiVLYh3R3gXuBr6ICz5T090bwEks_RW3Voa4V4oWoWgg6so93Wz5KOJBgha2KVI73QcdEmHCgPN88xDVUgvBg5zLmtZbV6QnvjZVhf8BRhxVo1ngRqbCY4GAcD1pyu1vRZpcnrbAU5BzYQVRR4KIjSNnsr6MDcok5N71KZwqkYmCgX9mwYjyRpZWD6BDOUQD7kXrLTNz6NFHRKQBRhS789nHa_xinVcpMEqapQvGgXuYJ25bOy4okmMfQeEMYG14FshijerivA7SKhUJIXbE1dHWTBG2wks96xIkwRMMpfjIoiTfhu5JpBjtAOc8peBwrL5-S6IhY6OKc48g1US0QpmGgSbyAPw5H0WtrMM8kpH8RDe81DbVqUtxTEHEOHdW1RTSZYOd2iEoqpmwHf6pxuJYhTf2jp2yhZDxRe4SXqfPicYmrSaS6ofQOF4cqAzVh3MHeDnpYkFVMkuD2qwRLtUMljRvF6odjuIocBw0glLsF98z6D22S7rblfILfcKI5Wy4qGZSO2svKELMdANqqE07ruX4t3d-OjVPIGaNro-6hQw-GOMtLzsq6fg2AdAAJ37gNZHOwcobKd74mEQw0WYpP-UzgKgn1UIqxhHg_bgLrH3qYmgIrXO1XfI_2kOEyrnbnNTLz0UX3DZh3vUwjRMmDJKvEss3wH8AiCwwCrirx47jsxPkOi6cmkhkOoqUWqUudQutvTvQcECbZvZNg9M6Dv21x_gmT8kqHjq0TfBdRMHnEbFkRb4iqpUNtHRRM9_WBLqSSSGVEFZjpPTrEJ-OeLYvGtApJK0BHlU4wANNFN1YrRzUZuMiTx_UAO_7B-m6UYFz1LQXbqtorpmPql5FEJEYJKIu8_4YUKb-zqTU30eGXuIEleBZQePhvj5sKpsFn6er1LKAFTt2L1CqMZWjTDWgz6ksUmf0drmdzmHQh2bVrKFh_iWXTrbp62MLqcVbMq8PRfjneyKZtrstfOJMPbNRJ96vnRgGOFffDG7ynH-cD4RZzWnPVJaeHFHKhGhF7l2UdN0kAWKt0yyjS9ZDNyHNyK--HQ0_WhRxAwRfJ-_MghG_q2wCk7nTDH8CT7roLaTTUlVUbxS4ejij3Jio3AZyH5FCUZvmWX2oMVwUGaVs0jcIdV4mm53e1TlK_9asQjIODGd6j4PMSyCViiSYpgmkemBXObDT5hhVoErUz-IvKeMZ2hLEQgqKcN9H7MebyoKCtHcktCZVefCXF1MIdardSOZ4nvYLjSKrVpxdnXN4UmL9f45kLf2G8pMFQKfTs68f1F2gyueOhwFqc5r3nVcFfFUABiKM7WegxfP99wWQw-jExC0xSErkMpbjfjl8xxdshYRoM8wk47oc9EkshX3PYDvZFB1KHECFmfCLTb2iGkbaPvL0_e9g07GnpUasD4TCyAt9IaMq2QqaEx-9INL4Rc2kkE00Q003H9FEtVlG9m-TyF0olwyLYism2rbfUGKtUc7hOp-bwMYRpwCXtsHrb1bViR4kx7XtG2iT2Kw6nOZREGQZBtpJOYL8CI4ptn04I5R9f6jVWri4WshlNT4hw-aA-AbJ1etE-0UQzRJzGuOExVSf2dP5-gZH1BaBME7V080FYECMfLsWC7sbHhmwfftLi5BU_fJOqheyqdmwzDtAubX96PCdTDMiRKnWxrqIYshwptElcCStqFMCjbhtfMDB3vvM_237y9fXcypeoZr_sUNRlBNRm5gS3eoeT7AfHNhMNqEIF_RLlVks0MQri3gQZ4Q_G4UVO5-0KLNas-vHJ4isRAt-oHqYruFpdPuQsIBfUAZYL78OK2lwJ_Fe1SnqNeDRo9jLO1BEi5WztOtZJlpoK5zoUl62uZanCumK6Y-3s3dL1VS07zmieMTK5t-1EeblXwtYLttiKOn1vS4WaahbjZ02-O4ziAizZOrCHVYC6Tq8RWxdn09GRXb34wmocTaN0HIFbCqI_7BBjwRa5QLAEw39ER5dAMJ8lszDfiT55YNEk0ZLvtDgEutPJqVjVx5HOUJ96b9ixIeUz7QX7CF6coM8TmgfyG_WIT-sw-5EVE6WvCKNmyxzFbKW4zZDMiySzlHfzqU-nVBikiT2-zhTwYX5ep701Inmg9mbUerPLaqPR0TYqveKCetMHR-EgpDodZQ6W4T3Pf3Sws9SzpmIjIVe9bFkudaK2mGsVETV6BGBQlk3NZOq3BbnDIs4qrC4rC1Etj-30f9VYQdWEFRABJSlytUD6e7oyY_qfPFAwv4bhw6_5MwV6khiSIusmwgTjSE-kkiYgw1eyarg55lvTgITUOe0E0LxjPCws-R2oAszGp1P2aaWV1V0RmOXvaNCsK42XPP05N1-EDhyo5UvfNZ5H7FD5nj5KUvIEgKmBZPra0YIiYTK329KbAff0czFynB9CigXThN6OkM-WJZqkP0wji235vwhUfjq2McT5QEKXTwjeBXxBigEVgIYLkhmbvxRluoIw9DFjbH_vhxw5VKod8mCbO2vzwuUvlyTA3YzUQUKcWD_SLUrtazZqmSiUdqcCQVV65mgD7RqlJWUc2AtxmatTuUVnqTRQjY0sBylUL1ziwDI3Ye8jIK8gxDbOrinzk0Awtzw1u1qd6XTMfXySzFGTxSTX_8bqCad5HE5pW6ESyRoXPPv3kT0LehkmTM8DRqakF9DAGrMz73grhPaewdVR5mkVFQDR7p3rvYFVX7rdgnEcr-t7SvCsjWPd4sBjZlXr1WQzz12EUOP1sFWaQR2N4wLLSXiEMfOFjH4okyXEEMM19vJWchzVxo6EbnGb5SN717JMfpPui3vVwURfPo_DkGNyxTo1DfJrAfS6ovhwSxJzS3wCgzdj5zFWUk4Dpq-_fz1mD4Px-cTWOZOpUKoP3RzYtA9MF_fKN4mhSA3OSTlSPirSfcm16ld-BDXuE7qEgHuW53_bBMdA29YLKOQ037LdWuOOWw2cvvFP7Gu5rrP_9v_8PLPxQ1NRaAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "150",
+        "valor": "R$ 450,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6DMBgD4Ksgz1aF82hLzsGGmGgGJESGRF1Q7s4vJn-W7AsnEuZcWx5-ZdjK-d9bBnEgidiQvMbRUGozv4wVyVlYXa7nvYiegZFvTpSoQEXqQ31pSye6QBdX9LXfAWp0RXAAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0lFKVrIyNjQwADLyi0uAbD0gsxgoA6SA3OhqsO5oEx1jMx0TQx0TYx1TUx0zg1il2thaANPy30NaAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy1lFKBpKGBgZARn5xCZCtB2QWK1kZASkgN7oarDvaTMfQQsfIUsfYSMfEUsfUTMfMIlapNrYWAPftAChdAAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy0VFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjpGJjrmBjoWBrFKtbG1APTZ1JdWAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x2OO2oDQRBEryI6fpjp6c_M7DmcCUXyBgajDVY4Ebq7G0f1CqqKeslDNvncz-d--Tou9-Px-_3cBfmRLZC7bKatFRzns_ij8JStl5S9vv7bV6WTaEM7amhSge70oCemWMcMKx7YwhXvuOOBJz7wSTRCCSOCGKSStWpkkGUXozGU4YxkTKYyO9OYzkzmYinLWbOetJu8b-8_UjydYd0AAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3LOw6AIBRE0a2QqScG5GdYhx2hUgoTIwXExrh3X6zmTHEfXEhYax9V7U1t7bqPUUGcSIHYkKzRWtD6EE_CjjTLyM3PX2fj6Ry9Y7AMgdEwekbBwkUXvOX9AL5dUaNnAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbIy11FKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0cY6ZjpGJjpGZjrGpjrGZrFKtbG1AIjFMf9ZAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy0FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0UY6pjrmOobGOkZGOkZA0jxWqTa2FgCTxv-_WwAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUgpJLS5JVUjJV0jOzyvLLElV0lHKUbKy1FFKVrIyNjQwADLyi0uAbD0gs1jJyghIAbnR1WDd0YY6hkY6RkBkoWNsqWNqEKtUG1sLABdzbElaAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_6tWylOyUnLKzzm8OF8hGER45YPID_N7G5R0lHKUrIx0lJKVrIwNDQyAjPziEiUrMz0gsxgoA6SA3OhqsBnRhgY6hoY6RuY6xiY6pkY6phaxSrU6UDkLkJShiY4hWNbYHCgVWwsAkbs-dHwAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_y1MuwqAMBD7l8xB2uu14v2KuihuokN1Ev_dU4SQJ-TCBsNwhpDm6ZPlZSkDQKwwJWZYiiG42esBK43bChMXj_31XfSilI5JWRztiJv_0DFmSqYq2-z9eD_JCbBedQAAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_02MsQrDMAxEfyVoPoJlyW7q78gWPCUeCiUebLqE_HtFKCXT3eme7qCdEs2l9TJsdVjr_nn1QqA3pSdopSTsnJnaul1Gs42SN7G4HNf3wg4s8B7CUEZwma7eGmimEz8uYgJH8ARRA_-UR7hRAlb4AHlA9T4miIbl8wuCtWhYtAAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_23Pz0rEMBAG8FdZ5vwhmcnf5uhBrx68LXsIa9BC20BbRFj2hXwNX8zZIlhBCGQG8vtmcqGJMj3XZa2Hl3Y4t-m9XyuBBsoBdKZs2Rgt2rJSZn-n9UJZ9NL-eNn4MYEN2EMEEuAcXIcQEBnJnDSsfqxz0YcPQxnr9Nroih_JEZwgfnOKBMEiJESDKHv6VIax9nNZdlZnMtiCO0iE9bcEryGsw_f2cf76HPv2V8aNMayDjXAMbzbp9vK-vPXl1yV0YLltbA2sWl1aT4R3_3_zdP0GNiOYn2EBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "5",
+        "valor": "R$ 15,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4WMQQrCQBRDr1KyDjJ_vq3t3MGdu9JFqbMQpAOdQYTS83gQL-anuBRcJSEvWTEj4BJzidU1VVOaH7cSQdwRWmJCUHHOTMoFoTuYzQjexGK_7ute2VI8RSk1rVMZ7CE-yzJafR6X9yth45cW1uwojnKkP_2Blc2Oyn6t9M0vetg-nv-dPsgAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x3OOYrDUBRE0a2YF1-aP71J63AmHLkVGIwVSHRivPf-OKpTQUG95SWLXLfj3C6_--W-v_4e5ybIUxZF7rL0WsrEfpzTP5OHLG3GrOv7u161og3t6EAVNdTRQBMrWMUa1rGBKWaYY4ElXvCKN7zjA1fccMcDT6IQlWhEJwahhBFOBJFkISvZyE4OUkkjnQwymadv8rl9_gGPJYta4AAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "1",
+        "valor": "R$ 3,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_zWMMQrDMBAEv2K2XoJ8d7LwvSOdceWoMASrkEhj_PfIgXTLzLAnDjieubY8vMqwleOztwziDU_EBpcUQx-lNvgoao84ERWuoePOlvN3schMDVSlJlqkpRUX_47jTBGK3YFNXa3XFwF7t6N7AAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "2",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-1",
+      "caso": "loteria-1",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AgEABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHg7vlQH5hdoBaV8XAWeu-AD0XLYBLnecAU0a-wF4eq8Ae45pAes-MgHMyXsBVX7kAfc0cwAbu8YBP8RvAH6HUwH-9IEBEX-nAZtrHQHiH74APtl5ACP-6AGNZf0AzG7TAZq3XAH6YL0B7pMzAZ-o_AD1YXoB26x4AZnTM76UAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-2",
+      "caso": "loteria-2",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2OO05DQQxFz5gJshQKF0FKhSyUIsswDUqZgh3AK2hIQUT9FEUoJQugoGQZKbIw7mNmJPvOPf6Y4d_L38dFPA3v-yFfdvm8e_t43Q_cFb0yOyxhG86quiewcsjoPAiQnAWMZWVSjTz7md6nxyEaXfCPCfuywslciPbmjNIKt-CxkVOk7qfwUF6n4Ki4YZqYacbNfSTq1AUkc5XMKEv5l_a_F1fUtYCmViKbjrJRH1wYk_WoeVKdY1O114GtPMLiNG34B6YlCM8MAQAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-3",
+      "caso": "loteria-3",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2PPU6DQQxEx8Ygh8pIKVIhK-IgBkVRDsAN4CtoSJEotUEUHIIDcEzGFCv5Z97bXb3C6mfzu1_H83I6L_l6zJfj--XtvODeGx_AJ6wSogXJKQS6gQQ8WGdynz39Ddhcw6Uabjan0Nr1rwglYESMlEJ8hwk2GTECjGUR16qRrSjjBWlE6DogsYVQJIxHN1IaT5w-wH38MAmiKlijKU6oRs2q8EUrdojC48iM79WgKA13jeocR47RnGpJ5pSCwC3_7vgGB_kHg-wacioBAAA",
+      "esperado": {
+        "l": 3,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-4",
+      "caso": "loteria-4",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQOw4CIRB9Q8hmtJrCwspQWHgMTIzxAB7ARLewcQuNNRoLD2GxpcfwaL4BAsPMwPtAiJh-5t_tzPb99dan05COw-V-vvVYAGIJMATIJIMlcPDAPLDExsNLPUqWwKZ3CCkFnXpCsE-OEt9th5ax4kUTSnBel7AAhUapZQeoVUHWO7-S_aRSNjqyvIV4iKtEY-ZegJ9fI38eqz7HqlouiF6HEBH9ZJm5W7ML0JEpX2B8W4OtMW32k9Qlbp0-u_YPhkcTymxHPP8Eu3x_SAEAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-5",
+      "caso": "loteria-5",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGiAV3-AgUADZwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHscmpsqMx1qKvjR2hA3CSYzVxWnTSzsmMucDiJ645wpGCoedok_ODwV-TtUGO-zzMY2UlgTRX5ewXxC8KR33gE4Eg3HdvkkR7sUH5VcJBO0LSgUsDoq-04benQXdk3Y-bJkvn7AI8RIA9prx6S47sJR1RAaLBcxgMCe9OrZqXDrmRA_a64qvpH2sMQPQimcCcOUjMzd6njArj0ZzCHwO8xy2YwNoVjpTpg1GAFD_dWxaa3Abj5sMe4YDvVOqV9akIMtWDCYIjcspX3e9HkXSSA7uXori40CvId0mlbADRfO1318Ify4ujQkAASwuXdSJ45rweaoVTgWh8znhE4TI_gYZbvQNkGrTzaIrsMj1H-SpCnX8u8G50Q8VRGshOgFm2whjRGA4fM8k_7QLTOWjEl7Rrz1r4hQRDXmIMMYGXhpYVXrf_AzLfBcARuRev58V8QoIyD1-qZDKQw8tknrRB6Gh-qvDupWy1yNYQgwzA6avPlNcUlctWSkMIK9nezjq3fBMkovBBGVRT4eiAQAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-6",
+      "caso": "loteria-6",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xVPO04DUQwce71PbyMKJwpSaNBLhMRHFCtOYCBCfBqQKCgRsAgaUhBRPyKEEFUOQJGSY6Sk5AycBG_lsT2eGXNA52vwfdTXy-Z52qS7SbqdPL08Thusg5FpDcAfUMkVMtIAZz6F7TFIS8kGfCLsIDk4RhrVECC9db0UB0CdJSNEpnitMIFhZrXOQY5s1aBDSDRwqoI8QFvp7nkGE-uhSywK7rnc2Blz_CZIMve5IcZs6QCeaIyTvKSNuESC7sNsKxqt-KpjC895DxfYVeq_tnRTqiQgInhDPdhYqSdodxe1qFud0k97--EcvKswBxKM_KdccIloztnE9lCQSrQJSCtD5jr-A42FEQBIAQAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-7",
+      "caso": "loteria-7",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNoU5DUQxAT0th3UBcMTG19AkSJJ_QEMCRIPgD9gSGiS3oy4KYmEIjJvkMJJ9FaVLRNOccnTD5Wnzfz9vTuNmOsVrH8_r17WU7skxDuVZDpjO4chED934H7PB5fWtmI5xyQke4FDTrMpVA46YWGrc-EGQ0kaSHqZ4LSOOhfKBnXrBhNOWTLPYYPNI-ij64ZVXy4P-5qXqZlD1c_MCvsYC9Vrpp9-ZFiZV7p10HPBlcj4XHexLJH3cExlvuAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-8",
+      "caso": "loteria-8",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wGUAGv_AggABJwYqEYUEFRlc3RlIGRvIGNvbnZpdGUAHkAQEiYQMQYgogQDBALKIQBhAAsBRiIDAAhQIwINiIAgwAEhFAoQwQQgZAMCQHiAIBCXQAAgAVhQKIUgQEAFqAQGBAkKJhBAUBAWESCAAMNgC4oEAJAAcEjhACAGYSQACbIgJABgoIMAoUABIgYggGIAStIAsMBIAJnS_miUAAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-loteria-9",
+      "caso": "loteria-9",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU5DQQxE3xoD_lGEfiSKpEFLl5KCA1joC1FuwQEiwS9oSEFEvSRNhFJE1BSUHIuj4HUztsczY-k4_57_3l_2j-PbZszP6_y0fn1_2YxckYalESXqM9FFgoSI-BC7upOYydsuQBYVB6NwiB3KVwj1jL7KKtOF7rbkZhUdfyXwDtsnz1OnIkwwSXYqufHVC5ZqVeUaPyZceeiD-Wj5kxP4Ibv2sGQ2babbUuMq7uwm5Hwyjy9WDBFpphcttYrk9A9Zghqc7gAAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-nome-acento-emoji",
+      "caso": "nome-acento-emoji",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_x2NMQ7CMAxFX9wMQWLIUCHGdGPiDGlZEBMSGxMHQOoVzNalOwMSAzeBHqhHwKmH7__t728Rwms77-tN199_nz5dCpz6gvN7VGpcGzy4Rjya4YjzAYQpepNlNqytE1ATVQxEaERTm3zZe1XBWPcsaCVXizMzOfAlR83R2TQnOrucHksWccCfjd6k5LEisauWgGT_DwRRKdY_jtXwDMIAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Bolão São João 🍀",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "20",
+        "valor": "R$ 60,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-nome-html",
+      "caso": "nome-html",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_yVQSwoCMQx9CXGIrrJw4UoGEfEQIhVEPIZ4kiou5hAuXHoMj-ZLW9o0Sfs-rRoW79X3spwd7sfdBmtAYgQCCpkXsARuGZgrS5wzvDyjFFE2s0NIrRg8E4JzclSb-g6vn4YXH1E1eVMiFA43aeUAeDRB1te8UvKkUXY6skxCPCRVLJilF-CX18hfPk2fY98sV1jWqgbLk23hHt0uQEfhfEHwbR12wqLbH6UtSev0OfR_CDy6UGHb8PwD0TGLZT0BAAA",
+      "esperado": {
+        "l": 4,
+        "nome": "<b>&\"",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-milionaria-trevos",
+      "caso": "milionaria-trevos",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWOMU4DQQxFn80AM1GENiuKpEFGmiIlBQcYoRWi3IIDRIItaEhBRD2EBiEKRE1BybE4Ch43tp6_v78mOf5e_l6fdrfT026y-63dbR-fH3YTZ8iwjpBAQ1loH1YCQlbVMjReX9VJj-2T96yrSnEeGflwbgS-IplwRFc1bcxvhP5yNLyyz_yNzf-K-CZ9sXmhug8zokqKh2pNTy0jUXKtIXBOKp9CCfQ3nW9fyILODvzvD1ZC5_o1i3nzZz9Wcb2r40Xz4Z2lc9swtCwxhhPPKVRVk_wPzf5YgwwBAAA",
+      "esperado": {
+        "l": 9,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-timemania-times",
+      "caso": "timemania-times",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWPvUoDURCFz8ydXe-KxTUoxEauQfAHi8UnGGOIf00EC0tXXc2CMWCC9VVExCoPYJFSfIqAjaXP4JN4tzucOZxvDqc8_9H87C65s3I0Lv310F8N7x-rcSm2e1cMyvvbYdYr7gZl9VCM5g4evr8G1TBpF_2qWAUj0AqAPwIyOUeAbzJOog_dZRhyiQQF3iHpNnxUh_DUyiGAf1kEC0wbyIMEg9Qy2QsHFYHiWXM3AVGUuqxwawyxCvZZKqYPVzMWe0HAxG4_Fk7JcCPWdmKIJ_j1EK8Kg0tiPM8iO0IDOjgKM6J1O4OH24Oyblqlhbhi3ug0Pn6DWCM7jpaeogklR5mksEhrJjWgHUcNI6jPp7m4eswx_dQN9BZzeHXCzCkJWjXTGE5g1QEbkK01gU_iKhDIZYrAueV__F9s04cBAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-dia-de-sorte-marco",
+      "caso": "dia-de-sorte-marco",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w3IPUtCURjA8ed_7ungC8EpLuIkjy9Iq9_gTCJBcIcGR696B5dulEjjhQjCqa2lQV10jD6B4ebYN-ib6G_8mZKxX_VdP_b32fM802muk_xhMZtnuLv06bDNG8Ffd_E9p2xsZDHHppBKFfqtSCglbcPle6HsacZU_K9Fp5EhvJzPfwZBGSbcvGkgXOwszpYrdH1I8LUrpZDDiOrSCh_yOOBf1JF2pMyPdoTR6lVYB1o4LcbI7Z_wvR8IJ7mupTy5AAAA",
+      "esperado": {
+        "l": 8,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "30",
+        "valor": "R$ 90,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-lotomania-dezena-100",
+      "caso": "lotomania-dezena-100",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZeCdI9HCLiIQklpckqqQkq-QnJ9XllmSysDMAAZ__oMAP24OAMiYywFDAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "3",
+        "valor": "R$ 9,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-centavos-e-varint-de-2-bytes",
+      "caso": "centavos-e-varint-de-2-bytes",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_xWNIU6DYQxAX0vh7wbiE5CgSH9BguQIDQFJguAG7BcYJljQHwtiYooT7ACcgUwgOBalSUXTvPd0YPg-2_8MX9oep9fVFItlPC1f3p5XExdpKNdqyGwOVy5i4N7vgDV-Wt-a-QSHHNARLgXNukwl0LiphcatjwQZTSTpYarHAtK4Lx_okRdsGE35JIvdBQ-0j6K3blmV3Pp_bqZeJmUDJ3v4Nc5ho5Vu2r15UWLlXmvXEU9G113h8Z5E8gc3a0Qm8AAAAA",
+      "esperado": {
+        "l": 7,
+        "nome": "Teste do convite",
+        "concurso": "2750",
+        "cotas": "300",
+        "jogos": "30",
+        "valor": "R$ 1.234,56"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-fronteira-lotofacil-90",
+      "caso": "fronteira-lotofacil-90",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_22POw6DQAxErxK5HkVr7wfYc6RDVIQiUgQFKA3i7jHLgkRC5Y_mecYz9RTp0Y1Td3sOt3boP6-pI9CbIoNaipaN0WYYJ92Ud-1HiqJF53pOeC1w8ChQgg3YgQO4AOtYQRgiEAvxDS3IhC5hExWUqxLnE1dCj6-EO8lXcVADlUqy8Nklqy_uH5nsCcixzNlhl29RZIe2-8cL7u-F8MNcPNEsX0YKLwxmAQAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "6",
+        "valor": "R$ 18,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-fronteira-lotofacil-105",
+      "caso": "fronteira-lotofacil-105",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_2NiZGCZI7FFQEQgJLW4JFUhJV8hOT-vLLMklYG9d_1jBr7N1xlPH9vH8Jw3lvHN50IG_cDXjGp7SxkBYFPP1DgAAAA",
+      "esperado": {
+        "l": 1,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "7",
+        "valor": "R$ 21,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-fronteira-timemania-100",
+      "caso": "fronteira-timemania-100",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_2WQsW7DMAxEfyXQfCgkkRQlf0e3IFPioUARDza6BPn3kqwHpwEEiRKe7sh7pHua0ue8bvPptpyuy_3na5sT0neaGtI1TVRytmJZN6vzh9Vrmqoddj8_4vtZMFAK7LUqakcdkIFWoHpJT-xUGSABdTCBGayQunM9H7nsYsVQ8g9SILaro9oPXFhxDTkBN3APT4GOV9tKgbbQ4pBr1turbUeAVFzTOzPH_jYEwfVsVg5rcdM_UuVoCkGPQMStKSZ266NW9dgYpJGFBZGhBG3_YkNDqd6Xq9gaeySNjbo8fwEyxSfuwwEAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-fronteira-timemania-101",
+      "caso": "fronteira-timemania-101",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_w2JIQ7CQBBF_98MsDSIEU2oHMEBeoQJgiARHGATWIGhog16QzgGAongAHguxj7xxHthjubZfdetHvM4ZTsPdhqut8uU0Zg6FyAhL4C-AzZaWgX6ziFF7xErMoDQEpaCmenvgAop8BTfcDyg6MUVXpLtE6k11FsdzbefPwQzw5eAAAAA",
+      "esperado": {
+        "l": 6,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "10",
+        "valor": "R$ 30,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-maximo-lotomania-150",
+      "caso": "maximo-lotomania-150",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v2",
+      "origem": "jvm",
+      "token": "2.H4sIAAAAAAAA_wG8B0P4AgUADZwYyN8CFBBUZXN0ZSBkbyBjb252aXRlAJYBOHTVMI8zhHtodX2pBO6k_KYktkDM_tCzxAFveLzRFWJ1mGXnM4IBm0IQK_nuF3TCri3OAZc4UVxqJh6OP7ziYQyxsrMUKfNLkoHd7pYCE1ya_AW7xd42S3JgAmNsuqfclAAu5yy3uARb7xJ0pVqR29bRGQwB5Rhh329gC_RxHGTzAssyoM3ZXO1M99aDAgKRI8ejp4NGGaHuedoKOp7mmp9My4ZpYM4pAUlTonvs09LnQrsiUAUN9euZ4TTZcUTWgg8Djl95mTHCMNVj68iDCu4Gdg5g64mvTziExA8VOX55h6JD8aOEuZUFBXynW7DjHSxUautBBzbPPBd4uJwmI7-EQA-NhyWS18uk2yJpQ-YMLJ-JOD5k_dJFxHgjDhXhEc2pUdnFsnk77AFVazvRhM3tAAo-lXsFR6ebHo3m0pK9gkUlBYzIOPzu6suqAGa47Ang_C8XScTsxHHEuZgOKZ3EO4Uxbas677CICZc1ct5dRy-zPiuAgALeCyc9NAJ8q8F0h3INHPTGYip1bDF4S75LCWEzKRrulzX0QdSbSgemH3hfpbTNAlz8YNQElbkpdS55KitqNAT_CMvnAq4Yk6-ukn-I8AA1wvzyNsWBkULXo_IDDtBqPw1xEO0cd-tYAxRFg7cl-pIO46x0bwxVYE_nFxlVFDf_IqQM3DMTi7SlU_JoZYZDD2Y_juRCj43QVQQP9QvSB_WfFbYKNaI8aocMJVG7o8RIWKWsX7qRDxFgkoy_sSPBazVnfwUgdLRieb8XylHqKlsJU3JAYMP1aFfl7PlOAs0SscYVinToosfTXwyBFT7f7xnh7OBOsCEGnMaNNiJ81r0mDBqPDfBF8_Z1SIZnBxsPiwFOsCQzqX-kT7FHRLcGaCGqjVO1xR9YB_hPDm_Ssif8bBgzJyTGVQlAwvu5oWTVvkY6dWUIiwy5s8I_JnE7cjVGBX60wVlZWw7MeTInIg2c4Dptch5qIeYuHdQNgLdYw5hOeoMRWfufBjJ7TmNORd2pwGO01Aa8qd6tylSdtzWXSBAA2sQ7i28aoug8uEyTBQRpHxmGuF4_e23QEQ67sAvUCH_JOMlyFz4FFk5VNFRdA_7V6xgvBOkKFXr-b8ADKj81gwn0zm0KhgzN-WLUbIUOEP9ZE_VqBfsEk-y2AAj7IG4u4JLV-Kj3bQQFInXTfn6ZYqZw68EBGM0ydEo98iWyjpu2BtvijwKtMyeSwlUPdAf8PR5tH0oRDGHmuGUGjAm9LFHi7_RUd1FSA92N61N8dkk79kAIGgLnpxoHjjAVzu7Ny0ICynt2Ui2lyc3WiEURC9f_xO6CQXZGMbPgYgLtICm7WHUEvd-PDkEK-6VWwrw6x8AxT9wICkHF7_yxNAyNL7pCbgF1_nwLFCoNn5EI7uIFnimts1GgP01GmkMXDQDtgebTkgo7adpzXwrwoeAAn7BJvOu-llULBkma3vhWrixNXl1RAaUdP4SmPTLL0go1HgvulU0f5j8mx-MsQhEALU1fKb7FZy89IECYB7dt1kSdmVnKN4KKqQGY61HWwJM01baF-XAKhfuE1L4-E2guTLFyA0c0mr9sJehXIs3GnAHz9wpnFuiPcaPSFAQN21oOVJ_lZ1dJSYQ2AvEAnfBaFilqjetPqQ3MmItL7tpETY38izYAqh0neSwvZl3CkVrYDFf7oMJ5RlrNYcSIbQdJ_ga3OeAjS-hDgH8H5UtkZyzwUXA2Z7JzBXD5m1Ytc7GHJjQpjwE8NkINfU75G1PSWLsAfOIjHI8Ffc-pRNJoDSMjy4pOkenPG_sIGwULiGi_qx58jJs3tA4B0i1Uhhsbk3epRhj-DCijNcP2mHLZYXRt4wjJD2mE3BCUXaxzl1cNwxjT0t-xNUI8nKWkB5uCniQ3BP--Dm-jcAA2uJuOlztawmjCZOwJTX-LRxmgsnOk0xYzA164we7Dk8avlwpiIQa28SoNDoZ1m1EhjvQPPwTOPvRD3OjOEp1YAm4NbQyTjGFxZ1K77AmcJN5FF5h5STO8by0BZj_IPRiCYnS2Ldc6CrcUojjXRYfTPsPTmASj-krT0WeGU9o1LgwCIeHG29on0TTtop6lAJT5DhSRa6ruL_PCnABUQ2uKtj55lSZJF08F358KMRsRBzclrNoFD15sWNuovSIZ9NF2ZARp6tKYTk7vFfqg8gYCmy-ybCo6Rxl7iIMND9LCPfsAcvQwUVacfwYwvOI82pO2PIxnojIHLyPhQI7E2wmq-Vx9BpWG2CgtYJ8GUf_6XwDMmiBpfRe1hfS-SlAOzefUHqcYexw-oUIsBcpxe90QfHH1imUydADpAoJe2tFrNYH9bUsE0fmEPG6X9ooysKAnDY45WWLsAdubsPB3Iwlf2zC2N53UGvQoDIgN8xF2haoQP3IcLL_FBTXqne3xC7RjHwUCmgkf5eC-93EbAg5CykcF2GzpNCXwNKn9aVJGDlCjAl1yR1PBdL_zzAbquLYxKEO-N4Cfik8KJrDY9P5BxrVmx-tQALUCtjge9vuS4Eo7oQpOBULldriULu3cxYkLWZpwYT27K09hq1MmAoXs0blSrRZMRvorbQHcYQ0CsdVfLqKPz8QM7E5RlbwHAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "150",
+        "valor": "R$ 450,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-maior-v1-lotomania-150",
+      "caso": "maior-v1-lotomania-150",
+      "ref": "v2.08.00",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_4Vcy64lt5H8FeOuC4Pim9R3eGd45dHCgGEtJMzG8L_PqSIzGfngESBA3ULrdiKfkZHB-s_Pv39--fnrr7__8etf_ve3v_zjt3__3z__-PXn-vnXzy_l-vnHzy8p3PfnF7_9_sfPL7nc__P5ze8_v8TPvz7_4W__ef__v91Xuuo1rnBfIV4hXSFfYVwxXDFesV6xXXFcKV-pXvm-crxyuvLn1_3K4yrhKvEq6Sr5KuUq7SrjqvdVw1U_PzdftV61XXVcLVytXa1fbVz9vnq6er56vXq7-rjGfY10jXKN_vef_15s28eKj32fn_2x8fMHHzsDGdmlnf1Kn3_Ga2G-cnmNbGTnNPK1cJmXH8Meq6Y9Eez5_D3xtSdfo31MusYwVj0W9e23156Pa2Mmj92vx8LrrmnPa8zjsemu6asIjuqvo-7Xqny18npsmvexrTyGPb4KZF47uWuZxvEsr3UfPyUKaX8NTK_D7tfMGdjprZvM7OStKIMZXwNnMNOy7rFr-uyTT03Z9YSwvc762FKv0N7g3W_80uu1Ao77ZFt7wvkYVcmiSF7rZNHHcWU57nFZel1WV549XgvkuEqOyzaW6c2sx7TprNe6bVd9Lfr8sfj6qy7THsex1yDZsBZ2TKd19bUrgVGNYjodp6NZZhzT67X2BnHm-_QXhfLxWiDruAgS1MGsgArpP5OuvOn25tryV9ylubKsvIkmvfYk2RA-W7F8DVsOY2-hqzJENMuGUWQRRIrlANuK6RmmCHa_eHpFpJjOdKsQyk-WlR1Q0dxmKCOFsj5J9xgadtKxicJx077ZQKrXN9Jr22MWB7NARQZZkdg4bui2XAUUxsegQHU58yzKJtuhBD4hrcKyuoqTHVaoCOIqgpVmWApFhrU7hbqCO2t1mlghoPmx7InjbGmHdks9bZBlHM0IzQOL4RaR3R5Nuwlvs6b_GmReovbbaS6U13lPPZiA5jWaZiVgM1udrEBZcmALNNlKfZZbWn8jic1sBnOm1g0joLxp5rgsrwGgeu3sZpz_ndzCHWyGUAWvyFYWyT_Vy_ybutm07TCkGsymRsOT880mW5Zl-hr7-K-A_4JsIGTjk2_B1MM4DPa0ZlVf-VbBPhyfcYGij1nOlL9h0LMnM8z3-ET2KQNsZ5k8ps16TBpUnuk1Cj2mkg4qdLXf28SZ2xsPhXe4zzG1sn7I2izuZF-jAFttI7hRoOFmaLVhYY3HhELdDFqZKMUigeMM4zQtQqq5NUDINkgwRDYuAOk2kGn1W7wCUg7Z3SzK5cg28F037XbobrvsoQLYUeS8V2nG3TbBhGJwWyiiPErZf18BUWSwvaBtMVDNummAgzrMqVmdbFaT492itUg2eWXwBLTLcBaAa7MOCkxSzjpuvlGuBJVyLwKMjDAA2GVYpTOocoA-SO0xS-bXCqaaS40QWoFKRCAEc-BxVpKtTOHaZurUFOlEHRNIdormaXCC0zYYmpse5j3jNexojNd4JDSq03waVDzbI7mOe23x8FozS94AbFTBk7Kh7PVgjoMCqGj2ET2m8ptrHcAGOwzT3y5R2czTAN12plujROMKCLAacER5xHtu2yi3yPGpjGTHzTaCe6jCHl-wUNsTVITUptoaVrecVw1ciVOrwt6nlpj79Sa2uUa5l5cHl9cYfASYVF-6R5YmRZn_SbhMNLdBKwEPrO6VQIdWa0dVPe3tjdrZLRZQHw7h7pIp17jnNqjSN57bRB7xuBXw5m4tq9tvOEH7YYX30m5XSAF49HpyQ8y2J8LjvUIB3VyM67RBtALDtAjdI20ALiiODMOJWq5wUVl7lG65WJrZR7jvhsfpPyQ-k-BMrJzYK3ByKp4D4PdejyO0WxFOXQd5U1cuHrp3B9mJNjT3h01tMwoVco0ax6rQbgrhQKs1qNFCxRDNpEpQAAOmOm5VOFAZC01urcFKYGvAgR4V4JByVyXIgaXJ6dZEtmsqIdMMDeQxRXjQnF-F4GHwtIbADCfTRI14IU637s0oxeMWufxxq3UzToGQ2d28BaFuOMn2zSwbRESqhR3ZopluCdYoLgcGa9w2kqQVMhFYTrolXt4V_11la2swG6aZQ-yha5y-0dXzk-uVd5hMlbpJD4dUaBJOdso0XD5xAsTVWjfZ_aKN1V3tPlAIc-Q9PXeFHhdRBB5DhpSpv-ixL1XijrLB94pqke0j7KgiOFohtf12RxF3PcmxCQTpkberEngtUIcMaGx7E22EIPOB8csyw5iORzYSW9lNad9kQ8PmgeR3O0yE-mfJr7dQ3Fqq5JV5I5hDHHm-cnDWTP9GcDvJHDtD2ywPK8XARotv47ZxQYwKfTdJFnKy3siVksf-lFEITHVkWItx46wefatWlAQzMxp8BoSHYuQNijQBLew4OdkV5F4Nl9mrBPiRR1WFTTRDkjXJwxCdtikit2lkQSoEmAIEjVYhfCE6ArguGaIoiEHweA8X4xPcmGy89dkp5Qa1Xh5SePSh2kTycQURzj0ijn6XXbtAhJpMlGKKR8MU-w4yVJZlsg4DicV5ouILHxeRiifqZWN_uaXvHa5Qt0ii6as4appDnT7N1GSOIwPnbSkhRmZZUhsTcfNuiWgx7ZvKpjbsBe8-HlfYNMtCdjDTJdaw92JfixRhPMlS71iO44Q73wkScQg8NxuQkDgEJOJY6MciDnnIWFiDWA7ru10Lbqp1A7pxQXG9hZPUKAE2WcqRNgd3P-t0s62L75vxbHD9r9IkvhTTkUxPziEbrRoHtIVuZFvkGehJOMNz0FwvIJFIxmdRXlWCZK2CIZVfHLlDmqWUA9tt9bsHcFay3woqCGOaKdnUOXRABSDuaILj2Jh7jtHptNOMWkVqKnQPgOYRMMNZquZxe1-LLapV91lcQXXzyArfAvMtJhSCNVUFCbj5ezW7nXXdO0uRx_aZQJdAfCHkBto3YO0ql6ZkirITW5X3LvBEEq8odh8uxlnZEQ0lqoB8IB7HphkF2sBpkH25xEa2xUC0Kq_ZyeURFD1qbxhNxFDkFp4uCkC04t09hzzMNnBaOV5l37aGM73SKaocdC-KeIlE6U2fNZla3M2CmQXihnHAaU2efYZc7liUoI6dfUPaxb1_AR4K2zbYiV1VExwYm39ZWW2syISLBtjiZQXhB8Ju123RhRzLtCBZjUZeY-sybCxWNseaOWgW21lV7nc2lsldidO6r6-1c2b-MJIh0Ersc3_alSnav71aIHmb97nny6JSDUKbfSNDGSQj6bAKsFvgITGiVLYh3R3gXuBr6ICz5T090bwEks_RW3Voa4V4oWoWgg6so93Wz5KOJBgha2KVI73QcdEmHCgPN88xDVUgvBg5zLmtZbV6QnvjZVhf8BRhxVo1ngRqbCY4GAcD1pyu1vRZpcnrbAU5BzYQVRR4KIjSNnsr6MDcok5N71KZwqkYmCgX9mwYjyRpZWD6BDOUQD7kXrLTNz6NFHRKQBRhS789nHa_xinVcpMEqapQvGgXuYJ25bOy4okmMfQeEMYG14FshijerivA7SKhUJIXbE1dHWTBG2wks96xIkwRMMpfjIoiTfhu5JpBjtAOc8peBwrL5-S6IhY6OKc48g1US0QpmGgSbyAPw5H0WtrMM8kpH8RDe81DbVqUtxTEHEOHdW1RTSZYOd2iEoqpmwHf6pxuJYhTf2jp2yhZDxRe4SXqfPicYmrSaS6ofQOF4cqAzVh3MHeDnpYkFVMkuD2qwRLtUMljRvF6odjuIocBw0glLsF98z6D22S7rblfILfcKI5Wy4qGZSO2svKELMdANqqE07ruX4t3d-OjVPIGaNro-6hQw-GOMtLzsq6fg2AdAAJ37gNZHOwcobKd74mEQw0WYpP-UzgKgn1UIqxhHg_bgLrH3qYmgIrXO1XfI_2kOEyrnbnNTLz0UX3DZh3vUwjRMmDJKvEss3wH8AiCwwCrirx47jsxPkOi6cmkhkOoqUWqUudQutvTvQcECbZvZNg9M6Dv21x_gmT8kqHjq0TfBdRMHnEbFkRb4iqpUNtHRRM9_WBLqSSSGVEFZjpPTrEJ-OeLYvGtApJK0BHlU4wANNFN1YrRzUZuMiTx_UAO_7B-m6UYFz1LQXbqtorpmPql5FEJEYJKIu8_4YUKb-zqTU30eGXuIEleBZQePhvj5sKpsFn6er1LKAFTt2L1CqMZWjTDWgz6ksUmf0drmdzmHQh2bVrKFh_iWXTrbp62MLqcVbMq8PRfjneyKZtrstfOJMPbNRJ96vnRgGOFffDG7ynH-cD4RZzWnPVJaeHFHKhGhF7l2UdN0kAWKt0yyjS9ZDNyHNyK--HQ0_WhRxAwRfJ-_MghG_q2wCk7nTDH8CT7roLaTTUlVUbxS4ejij3Jio3AZyH5FCUZvmWX2oMVwUGaVs0jcIdV4mm53e1TlK_9asQjIODGd6j4PMSyCViiSYpgmkemBXObDT5hhVoErUz-IvKeMZ2hLEQgqKcN9H7MebyoKCtHcktCZVefCXF1MIdardSOZ4nvYLjSKrVpxdnXN4UmL9f45kLf2G8pMFQKfTs68f1F2gyueOhwFqc5r3nVcFfFUABiKM7WegxfP99wWQw-jExC0xSErkMpbjfjl8xxdshYRoM8wk47oc9EkshX3PYDvZFB1KHECFmfCLTb2iGkbaPvL0_e9g07GnpUasD4TCyAt9IaMq2QqaEx-9INL4Rc2kkE00Q003H9FEtVlG9m-TyF0olwyLYism2rbfUGKtUc7hOp-bwMYRpwCXtsHrb1bViR4kx7XtG2iT2Kw6nOZREGQZBtpJOYL8CI4ptn04I5R9f6jVWri4WshlNT4hw-aA-AbJ1etE-0UQzRJzGuOExVSf2dP5-gZH1BaBME7V080FYECMfLsWC7sbHhmwfftLi5BU_fJOqheyqdmwzDtAubX96PCdTDMiRKnWxrqIYshwptElcCStqFMCjbhtfMDB3vvM_237y9fXcypeoZr_sUNRlBNRm5gS3eoeT7AfHNhMNqEIF_RLlVks0MQri3gQZ4Q_G4UVO5-0KLNas-vHJ4isRAt-oHqYruFpdPuQsIBfUAZYL78OK2lwJ_Fe1SnqNeDRo9jLO1BEi5WztOtZJlpoK5zoUl62uZanCumK6Y-3s3dL1VS07zmieMTK5t-1EeblXwtYLttiKOn1vS4WaahbjZ02-O4ziAizZOrCHVYC6Tq8RWxdn09GRXb34wmocTaN0HIFbCqI_7BBjwRa5QLAEw39ER5dAMJ8lszDfiT55YNEk0ZLvtDgEutPJqVjVx5HOUJ96b9ixIeUz7QX7CF6coM8TmgfyG_WIT-sw-5EVE6WvCKNmyxzFbKW4zZDMiySzlHfzqU-nVBikiT2-zhTwYX5ep701Inmg9mbUerPLaqPR0TYqveKCetMHR-EgpDodZQ6W4T3Pf3Sws9SzpmIjIVe9bFkudaK2mGsVETV6BGBQlk3NZOq3BbnDIs4qrC4rC1Etj-30f9VYQdWEFRABJSlytUD6e7oyY_qfPFAwv4bhw6_5MwV6khiSIusmwgTjSE-kkiYgw1eyarg55lvTgITUOe0E0LxjPCws-R2oAszGp1P2aaWV1V0RmOXvaNCsK42XPP05N1-EDhyo5UvfNZ5H7FD5nj5KUvIEgKmBZPra0YIiYTK329KbAff0czFynB9CigXThN6OkM-WJZqkP0wji235vwhUfjq2McT5QEKXTwjeBXxBigEVgIYLkhmbvxRluoIw9DFjbH_vhxw5VKod8mCbO2vzwuUvlyTA3YzUQUKcWD_SLUrtazZqmSiUdqcCQVV65mgD7RqlJWUc2AtxmatTuUVnqTRQjY0sBylUL1ziwDI3Ye8jIK8gxDbOrinzk0Awtzw1u1qd6XTMfXySzFGTxSTX_8bqCad5HE5pW6ESyRoXPPv3kT0LehkmTM8DRqakF9DAGrMz73grhPaewdVR5mkVFQDR7p3rvYFVX7rdgnEcr-t7SvCsjWPd4sBjZlXr1WQzz12EUOP1sFWaQR2N4wLLSXiEMfOFjH4okyXEEMM19vJWchzVxo6EbnGb5SN717JMfpPui3vVwURfPo_DkGNyxTo1DfJrAfS6ovhwSxJzS3wCgzdj5zFWUk4Dpq-_fz1mD4Px-cTWOZOpUKoP3RzYtA9MF_fKN4mhSA3OSTlSPirSfcm16ld-BDXuE7qEgHuW53_bBMdA29YLKOQ037LdWuOOWw2cvvFP7Gu5rrP_9v_8PLPxQ1NRaAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "150",
+        "valor": "R$ 450,00"
+      }
+    },
+    {
+      "id": "d0ec1ab1-v1-lista-de-texto",
+      "caso": "lista-de-texto",
+      "ref": "47e657546fc6a45e7ef12ea9b401577e2d456f9f",
+      "blob": "d0ec1ab1bfc8dc8aa6b9d7300bf9c9cd5f0b2cb2",
+      "formato": "v1",
+      "origem": "jvm",
+      "token": "H4sIAAAAAAAA_x2LOw6AIBBEr0Km3hgW_JA9hx2hQgoTIwXExnh3V6t58yZz44RgLa0Xs1WT63ntvYBwQBwhQzxbq1Bbh8yDYtNFQ2tEZEvM5BbyI02OppD0G8MneST-vV8S0vMCRWHB7WoAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3100",
+        "cotas": "20",
+        "jogos": "2",
+        "valor": "R$ 6,00"
+      }
+    },
+    {
+      "id": "artesanal-v1-teste-do-app",
+      "caso": "teste-do-app",
+      "ref": "v2.08.00",
+      "blob": "a06a44482ef47ec79273c0d07156b302dbcaf570",
+      "formato": "v1",
+      "origem": "artesanal",
+      "token": "H4sIAAAAAAAC_6tWylOyUnLMzUzPL1bSUcpRsjLSUUoGkuamBkBGfnGJkpWhhR6QXQxkACkgP7oarCnaUMdIx1jHRMdUxyxWqTa2FgCHAWAVTAAAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Amigos",
+        "concurso": "2750",
+        "cotas": "10",
+        "jogos": "1",
+        "valor": "R$ 18,00"
+      }
+    }
+  ]
+}

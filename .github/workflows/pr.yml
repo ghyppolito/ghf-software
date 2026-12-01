@@ -87,9 +87,15 @@ jobs:
         run: python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py
 
       - name: Contrato do bolão byte a byte (D13)
-        # Convite, assetlinks, og:image do convite e CNAME saem iguais ao publicado. Mudar um deles é
-        # decisão do usuário: atualiza tools/contrato.sha256 no mesmo PR, com teste de link real.
+        # Convite, assetlinks, og:image do convite, CNAME e os ícones das loterias (D40) saem iguais ao
+        # publicado. Mudar um deles é decisão do usuário: atualiza tools/contrato.sha256 no mesmo PR,
+        # com teste de link real.
         run: cd dist && sha256sum --quiet -c ../tools/contrato.sha256
+
+      - name: Link do convite do bolão (WP-39, D40)
+        # O convite de dist/ abre com os tokens que cada versão do app emitiu: resumo, botão,
+        # redirecionamento, ícones e assetlinks. Sem rede; o pako vem do lockfile.
+        run: npm run test:convite
 
       - name: Validação de HTML
         # Versão do lockfile. Regras em `.htmlvalidate.json` da raiz (vale para dist/); as
