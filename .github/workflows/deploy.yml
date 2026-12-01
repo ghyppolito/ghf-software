@@ -58,6 +58,10 @@ jobs:
         # O mesmo do pr.yml: divergência aqui não vai ao ar.
         run: cd dist && sha256sum --quiet -c ../tools/contrato.sha256
 
+      - name: Link do convite do bolão (WP-39, D40)
+        # O mesmo do pr.yml, antes do upload: convite que não abre não vai ao ar.
+        run: npm run test:convite
+
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

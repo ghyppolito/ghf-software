@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**41 WPs** · 28 concluídos · 0 em andamento
+**41 WPs** · 28 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -24,7 +24,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | # | WP | Status | Nota |
 |---|---|---|---|
-| 1 | [WP-39 — O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert](wps/WP-39-teste-automatico-do-link-do-convite.md) | `todo` | teste automático do link do convite do bolão (D40): tokens do código do app, 1.x à 2.08.00, sobre `dist/` sem rede, no `pr.yml` e no `deploy.yml`; 9 ícones em `contrato.sha256`; roteiro no aparelho. M, risco alto (URL contratual, deploy), visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico` |
+| 1 | [WP-39 — O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert](wps/WP-39-teste-automatico-do-link-do-convite.md) | `doing` | teste automático do link do convite do bolão (D40): tokens do código do app, 1.x à 2.08.00, sobre `dist/` sem rede, no `pr.yml` e no `deploy.yml`; 9 ícones em `contrato.sha256`; roteiro no aparelho. M, risco alto (URL contratual, deploy), visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico` |
 | 2 | [WP-41 — A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | `todo` | imagem nova na prévia do convite atual (D42, D43): só os bytes do mockup, 1024×1024, tela do bolão da 2.08.00 em tema claro; o agente compõe, o usuário aprova. M, risco alto (URL fixa, contrato), visual · no deploy único se pronta, sem travá-lo; senão `/release` próprio · ⏳ aguarda WP-39 |
 | 3 | [WP-38 — O plano pago do LottoExpert tem na landing o nome decidido na D38](wps/WP-38-nome-do-plano-pago-do-lottoexpert.md) | `todo` | nome do plano pago do LottoExpert na landing, pt e en (D38, em aberto: o /wp para no pré-voo): Premium ou Pro. S, visual; antes do WP-37 para não mexer duas vezes na mesma copy |
 | 4 | [WP-37 — A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00](wps/WP-37-scanner-livre-na-landing-do-lottoexpert.md) | `todo` | scanner livre na Mega-Sena e na Lotofácil na landing do LottoExpert, pt e en (D39): textos do WP-225 do app, aprovados no passo 2. M, visual · ⏳ WP-38 e app 2.08.00 na Play a 100% do rollout; no deploy único, que espera o app em produção (D44) · ⏳ aguarda WP-38 |
@@ -79,7 +79,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-36](wps/WP-36-original-sem-consumidor-nao-vai-ao-ar.md) | Arquivo de dist/_astro sem consumidor não vai ao ar | infra | S | baixo |  | WP-35 | ADR-002, ADR-006 | `done` |
 | [WP-37](wps/WP-37-scanner-livre-na-landing-do-lottoexpert.md) | A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00 | landing | M | medio | 🖥️ | WP-38 | ADR-006, ADR-007 | `todo` |
 | [WP-38](wps/WP-38-nome-do-plano-pago-do-lottoexpert.md) | O plano pago do LottoExpert tem na landing o nome decidido na D38 | landing | S | medio | 🖥️ | — | ADR-007 | `todo` |
-| [WP-39](wps/WP-39-teste-automatico-do-link-do-convite.md) | O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `todo` |
+| [WP-39](wps/WP-39-teste-automatico-do-link-do-convite.md) | O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `doing` |
 | [WP-40](wps/WP-40-convite-com-o-d-no-fragmento.md) | A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-005, ADR-006 | `todo` |
 | [WP-41](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-006 | `todo` |
 

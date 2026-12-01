@@ -2,7 +2,7 @@
 id: WP-39
 titulo: O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert
 area: infra
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
@@ -108,6 +108,15 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
 
 Sem ADR novo: nada disto muda o ADR-001 nem o ADR-006.
 
+**Condições do arquiteto (2026-12-01, pré-código; veredito aprovado):** a tag `v2.08.00` (`9f5b67fe`, blob `bae4bf7f`) é a ref principal
+desse blob e prevalece sobre `4871e29a` no texto acima (15 tags, não 14); `refs` é lista por blob. `vetores.json` tem
+`"aparelho": "pendente" | "presente"`: `pendente` exige zero vetores `aparelho`, `presente` exige ao menos um v1 e um v2, outro valor
+reprova (asserção sempre executada, sem `skip`). Nenhum hash, dimensão ou assinatura do mockup no teste (WP-41); `--producao` lê a lista
+de `contrato.sha256`, sem número fixo de linhas. `assetlinks.json`: a lista inteira das **duas** relações (`handle_all_urls` e
+`get_login_creds`). `pako` e o script inline no mesmo contexto `vm`. Diretório do teste por `CONVITE_DIST`. O PR para a integração não
+dispara o `pr.yml`: "CI verde" é o do #37 depois do merge; antes, prova local com saída. `kotlinc` e `gson` com versão e sha256 em
+`regenerar.md`; `java.util.Base64` nos blobs que já o usam.
+
 **Ler antes:** ADR-001; `invariantes.md`; a linha da D13 e da D40; `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html:289-429`;
 `../lotto-expert` ADR-006, ADR-053 e ADR-060 (só leitura) e `SweepstakeCoder.kt`; `tools/test_landing.mjs` (molde).
 
@@ -186,6 +195,7 @@ Sem ADR novo: nada disto muda o ADR-001 nem o ADR-006.
 - **Chrome uma vez (site-qa, local):** com o `pako` real do cdnjs, os vetores (no mínimo um por blob, formato e
   borda) abertos no Chrome headless dão os mesmos textos e o mesmo `href` que o `vm`; saída no relato. Diferença =
   o DOM mínimo está errado, e o WP não fecha.
+- `"aparelho": "presente"` em `vetores.json` (depois do roteiro A) antes do `done`.
 - `npm audit` sem aviso novo; `node --test` sem `skip` nem `todo`.
 - `deploy.yml` roda o teste entre o contrato e o upload; a prova é
   `gh workflow run deploy.yml --ref <branch>` só até o job `build` **se o usuário o disparar** (o ambiente
