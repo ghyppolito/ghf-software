@@ -40,7 +40,9 @@ Detalhe de cada parte em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 │   ├── markdown/legal.mjs     # Plugins do texto legal
 │   ├── assets/                # Imagens exibidas (otimizadas pelo build) e a fonte Inter
 │   ├── icons/fa/              # Ícones SVG inline
-│   └── styles/global.css      # Temas e tipografia do texto legal
+│   └── styles/                # tokens.css (cor, fonte e acento por app, no @theme do Tailwind 4),
+│                              #   global.css (entrada do Tailwind, CSS próprio e texto legal) e
+│                              #   sem-polyfill.mjs (plugin do Vite)
 ├── public/                    # Copiado byte a byte para dist/ (lista fechada)
 │   ├── assets/                # Arquivos de URL fixa: og:image, imagens do convite
 │   ├── .well-known/           # assetlinks.json (App Links do LottoExpert)
@@ -49,8 +51,7 @@ Detalhe de cada parte em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 ├── tools/                     # Verificações em Python (check_site.py, check_plano.py, sync_legal.py, …)
 ├── docs/                      # ARQUITETURA.md, AVALIACAO.md e o README técnico de cada app
 ├── design/                    # Brief e handoff do sistema visual
-├── astro.config.mjs           # Configuração do Astro
-└── tailwind.config.mjs        # Tokens de cor e fonte da marca
+└── astro.config.mjs           # Configuração do Astro e do Tailwind 4 (plugin do Vite)
 ```
 
 Cada arquivo de `src/content/legal/` vira uma URL: `src/content/legal/lottoexpert-privacy.pt.md` →
