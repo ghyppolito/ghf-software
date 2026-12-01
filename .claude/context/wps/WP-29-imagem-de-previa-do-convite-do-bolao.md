@@ -3,10 +3,10 @@ id: WP-29
 titulo: A prévia do convite do bolão mostra o LottoExpert 2.06.00 em 1200×630
 area: infra
 status: todo
-depende_de: []
+depende_de: [WP-40]
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
-decisoes: [D13, D16, D26, D32]
+decisoes: [D13, D16, D26, D32, D41]
 tamanho: M
 risco: alto
 visual: true
@@ -15,8 +15,18 @@ branch: feat/wp-29-previa-do-convite
 
 # WP-29 — A prévia do convite do bolão mostra o LottoExpert 2.06.00 em 1200×630
 
-**Depende de:** o **deploy único** (D13), que não é WP — mesmo raciocínio do WP-23: `depende_de`
-fica vazio e o pré-voo prova o fato com
+**Emenda (2026-12-01, D41 (b1), usuário; prevalece sobre o texto abaixo):** o alvo é **só `convite.html`** (WP-40). A D32 não é reaberta:
+caminho novo ao lado do convite, formato, conteúdo e ordem (WP-23 antes) ficam. Deixa de valer:
+- a página antiga trocar `og:image`: ela mantém `assets/lottoexpert_app_mockup.png` e os bytes (nenhuma linha dela muda);
+- o veredito (2) e o passo 7, na parte em que o mockup **sai** de `tools/contrato.sha256`: ele **fica** (a página antiga usa), e a linha da
+  imagem nova **entra a mais**. Em `contrato.sha256` mudam só a linha de `convite.html` e a da imagem nova;
+- as linhas `:13-15` e `:289-429` são da página antiga: valem as equivalentes de `convite.html`, e a guarda do veredito (4) vale só para `convite.html`
+  (a antiga declara só width e height, e a imagem dela tem 542 KB);
+- o link novo do roteiro é `…/convite.html#d=`; mensagem com o link antigo segue com o mockup, e é o esperado. O item 5 (App Link) só vale com versão
+  do app que intercepta `convite.html` (WP-209 do app). A prévia é genérica: o crawler não vê o fragmento. `npm run test:convite` verde é critério.
+
+**Depende de:** WP-40 (a `convite.html` no ar e relatada) e o **deploy único** (D13), que não é WP — mesmo raciocínio do WP-23: ele não entra
+em `depende_de` e o pré-voo prova o fato com
 `git fetch origin && git merge-base --is-ancestor origin/feat/wp-08-layout-unico origin/master`
 (sai 0) **e** o relato do teste com link real do D13 (4). Antes disso o WP não começa.
 
@@ -31,7 +41,7 @@ mira `develop`.
 **Achados roteados:** nenhum novo. Toca a parte do convite de `OG-MOCKUP-JPEG-PESADO-01` (JPEG
 com extensão `.png`, 542 KB), que segue no WP-20 para as landings.
 
-**Objetivo:** o convite (`/lotto-expert/sweepstake-invite/lottoexpert-invite.html`, ADR-001)
+**Objetivo:** o convite (`/lotto-expert/sweepstake-invite/convite.html`, ADR-001)
 aponta `og:image` para uma imagem 1200×630, ≤ 300 KB, feita a partir de captura real do
 LottoExpert 2.06.00, com `og:image:width`/`height`/`type`/`alt` iguais ao arquivo — com o mesmo
 caminho do convite, o mesmo parse de `?d=` e o mesmo comportamento de abrir o app.
@@ -135,9 +145,9 @@ rollback, roteiro de navegador); o `<head>` do convite (`:1-20`); `tools/check_s
 **Arquivos-alvo:**
 
 - `public/lotto-expert/sweepstake-invite/og-convite-2-06-00.jpg` (novo; nome final conforme D32 (1))
-- `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html` (só `:13-15` e as linhas novas
+- `public/lotto-expert/sweepstake-invite/convite.html` (só as linhas de `og:image*` e as novas
   de `og:image:type` e `og:image:alt`)
-- `tools/contrato.sha256` (linha do convite trocada; linha do mockup trocada pela da imagem nova)
+- `tools/contrato.sha256` (linha de `convite.html` trocada; linha da imagem nova acrescentada; mockup fica)
 - `tools/check_site.py` (guarda do passo 5 e docstring)
 - `design/handoff/<data>/` (export da arte, se for do Claude Design)
 
@@ -156,8 +166,8 @@ rollback, roteiro de navegador); o `<head>` do convite (`:1-20`); `tools/check_s
    para arquivo inexistente.
 6. Convite: `:13` aponta para a URL nova; `:14-15` 1200 e 630; duas linhas novas
    `og:image:type` e `og:image:alt`. Nada mais muda.
-7. `tools/contrato.sha256`: hash novo do convite; linha `assets/lottoexpert_app_mockup.png` trocada
-   pela da imagem nova; `assetlinks.json` e `CNAME` iguais.
+7. `tools/contrato.sha256`: hash novo do convite; linha da imagem nova acrescentada; mockup, página antiga,
+   `assetlinks.json` e `CNAME` iguais.
 8. `/verify`; auditoria `site-qa` + `site-seo-perf`.
 9. Rollback preparado antes do `/release`: tag `pre-wp-29` no `master` publicado e acrescentada à
    política do ambiente `github-pages` (mesmo comando do D13 (5), com `name=pre-wp-29`).
@@ -166,13 +176,13 @@ rollback, roteiro de navegador); o `<head>` do convite (`:1-20`); `tools/check_s
 
 - `file dist/lotto-expert/sweepstake-invite/og-convite-2-06-00.jpg` mostra `JPEG` e `1200x630`;
   `stat -c %s` ≤ 307200.
-- `grep -n 'og:image' dist/lotto-expert/sweepstake-invite/lottoexpert-invite.html`: `og:image` =
+- `grep -n 'og:image' dist/lotto-expert/sweepstake-invite/convite.html`: `og:image` =
   `https://ghfsoftware.com/lotto-expert/sweepstake-invite/og-convite-2-06-00.jpg`, width 1200,
   height 630, type `image/jpeg`, `alt` não vazio.
 - Bloco `<script>` (do `<script>` sem `src` ao `</script>`) do convite antes e depois: `diff` vazio.
   `git diff` do convite: só linhas `og:image*` no `<head>`.
-- `git diff tools/contrato.sha256`: linha do convite trocada, linha do mockup trocada pela da
-  imagem nova, `assetlinks.json` e `CNAME` iguais; `(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)` sai 0.
+- `git diff tools/contrato.sha256`: linha de `convite.html` trocada, linha da imagem nova acrescentada; mockup, página antiga,
+  `assetlinks.json` e `CNAME` iguais; `(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)` sai 0.
 - `sha256sum public/assets/lottoexpert_app_mockup.png` = `b358331990e6c60d8900888b789f252665267edfa35d6471dd2347b9a6f1c550`
   (o arquivo antigo continua no ar, igual).
 - `python3 tools/check_site.py --raiz dist` verde, URLs contratuais presentes, as 5 mutações do

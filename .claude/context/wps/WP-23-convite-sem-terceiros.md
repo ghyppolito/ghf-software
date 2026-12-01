@@ -3,10 +3,10 @@ id: WP-23
 titulo: O convite do bolão abre sem terceiros (pako e Inter servidos pelo site, com `<main>`)
 area: infra
 status: todo
-depende_de: []
+depende_de: [WP-40]
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
-decisoes: []
+decisoes: [D13, D41]
 tamanho: M
 risco: alto
 visual: true
@@ -15,8 +15,16 @@ branch: feat/wp-23-convite-sem-terceiros
 
 # WP-23 — O convite do bolão abre sem terceiros
 
-**Depende de:** o **deploy único** (D13), que não é WP: é o `/release` da integração
-`feat/wp-08-layout-unico` → `develop` → `master`. Por isso `depende_de` fica vazio: listar os WPs
+**Emenda (2026-12-01, D41 (a1) e (b1), usuário; prevalece sobre o texto abaixo):** este WP é a **única** mudança na página
+antiga (`lottoexpert-invite.html`) e vem **depois do WP-40**, em `/release` próprio. O WP-40 já publica `pako-2.1.0.min.js` e
+`inter-latin-wght.woff2` ao lado do convite, com hash em `tools/contrato.sha256`, e já aplica §15 (a)/(b) e §17 a `convite.html`.
+Então, aqui: os passos 2 e 3 só **conferem** o sha256 dos dois arquivos; os passos 5 e 7 estendem à página antiga o que falta, e em
+`contrato.sha256` muda **só a linha do convite antigo** (o critério das "6 linhas" e "2 linhas novas" não vale: o
+arquivo já tem as do WP-39, D40 (c), e as do WP-40). `convite.html` não muda. `npm run test:convite` (WP-39) verde nas duas páginas é critério:
+o teste aceita `pako` local sem reescrita. `assets/lottoexpert_app_mockup.png` fica no contrato.
+
+**Depende de:** WP-40 e o **deploy único** (D13), que não é WP: é o `/release` da integração
+`feat/wp-08-layout-unico` → `develop` → `master`. Por isso ele não entra em `depende_de`: listar os WPs
 que ainda faltam no escopo do D13 (WP-10, 13, 16 a 20) seria um substituto que envelhece se o
 usuário tirar um deles do escopo, e "WP `done`" não é "no ar". O pré-voo prova o fato:
 `git fetch origin && git merge-base --is-ancestor origin/feat/wp-08-layout-unico origin/master`
