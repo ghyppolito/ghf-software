@@ -1,9 +1,9 @@
 ---
-lastUpdated: "2026-10-12"
+lastUpdated: "2026-11-24"
 ---
 # Terms of Use — LottoExpert
 
-**Last updated:** October 12, 2026
+**Last updated:** November 24, 2026
 
 Welcome to **LottoExpert**. By downloading, installing, or using the application, you agree to the terms below. If you do not agree, do not use the application.
 
@@ -71,10 +71,10 @@ Premium users can enable, **optionally and with explicit consent**, a backup of 
 ## 6. User Generated Content (Sweepstakes)
 
 - When creating a **Sweepstake**, you are responsible for the accuracy of participant names and other entered information.
-- Invite links and QR codes generated to share sweepstakes contain the encoded data directly in the URL, without passing through the developer's servers. You are responsible for controlling who you share these links with.
+- Invite links generated to share sweepstakes contain the sweepstake data, including the numbers of the games and without the participants' names, encoded directly in the URL. When the link is opened in a browser, it leads to an invite page hosted by the developer, and this data reaches the server of that page (see Privacy Policy, Section 4.8). You are responsible for controlling who you share these links with.
 - The sweepstake's **settlement statement** (division of the prize among participants) is an informational calculation performed on the device based on the shares recorded by the organizer. The actual division of the prize is the responsibility of the organizer and the participants.
 - The settlement statement image is generated on the device and shows, by default, the participants' names. When sharing it, the organizer is responsible for having the participants' consent or for turning off the display of names before sending.
-- The developer does not moderate, access, or store the sweepstake content created by users on its own servers.
+- The developer does not moderate the content of sweepstakes created by users, nor does it record that content in a database of its own.
 
 ---
 
@@ -89,6 +89,8 @@ Premium users can enable, **optionally and with explicit consent**, a backup of 
 This application uses the following open-source libraries, all under the **Apache License 2.0**: Jetpack Compose, Jetpack Navigation Compose, Room, DataStore Preferences, WorkManager, Jetpack Glance (home screen widget), CameraX, Hilt (Dagger), Retrofit, OkHttp, Gson, Kotlin Coroutines, ML Kit Text Recognition (Google), ZXing (QR code generation), and Timber.
 
 Additionally, the application integrates the following Google SDKs and services, subject to the **Google Terms of Service** and specific product terms (not Apache License 2.0): Firebase Analytics, Firebase Crashlytics, Firebase Remote Config, Firebase App Check, Google Play Billing, Google Play In-App Review, Google Play Services (Identity Authorization API, used for Drive backup authorization).
+
+The Bricolage Grotesque and Figtree typefaces are distributed under the SIL Open Font License 1.1, the text of which accompanies the application.
 
 ---
 
