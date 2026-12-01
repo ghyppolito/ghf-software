@@ -2,7 +2,7 @@
 id: WP-41
 titulo: A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup
 area: infra
-status: doing
+status: done
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
@@ -137,3 +137,8 @@ tela que ainda não tem: aceito pelo usuário (D43 (b)); (e) a arte não ficar p
   depois: largura da captura numa variável só, campo `fixa` no gerador, docs. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado, D47).
 - **Só no navegador, parte A (usuário, 2026-12-01):** "ficou otimo", depois de o agente abrir no navegador do PC a imagem e os dois convites de teste (Mega-Sena e
   Lotomania) de `dist/` local. Não disse navegador nem viewport; o Firefox e os 360 px não foram relatados.
+- **Firefox (agente, sem janela, 1280 px, `dist/` local):** a imagem abre. O card do convite saiu transparente no print, provavelmente no início da animação de entrada:
+  **não provado** no Firefox. O HTML do convite é igual ao de `origin/master`, que este WP não muda. Os 360 px do card também não foram relatados.
+
+**Fechado (2026-12-01):** PR #89 mesclado pelo usuário (`5c066d7`); CI do #37 verde (run 46731468281: `plano`, `site` com lychee, `lighthouse`). A parte B (depois do
+`/release`, com link nunca enviado) é do usuário e está no `handoff.md`.

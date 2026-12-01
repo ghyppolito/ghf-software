@@ -7,8 +7,8 @@
 
 ## 1. Onde parei
 
-**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único. **WP-41 `doing`** (D47, arte aprovada): branch atualizada, aguarda PR e CI do #37.
-Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13). WP-41 não trava.
+**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único. **WP-41 `done`** (#89, D47; CI do #37 verde em `5c066d7`). Pós-deploy do WP-41 (usuário): link nunca enviado no WhatsApp mostra a imagem nova.
+Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13).
 Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos da master local no `check_site.py`).
 
 ## 2. Quebrado ou pela metade agora
@@ -32,7 +32,7 @@ Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zer
 
 ## 4. Próxima ação
 
-**Do agente:** fechar o WP-41 depois do merge e do CI do #37. Depois do roteiro A: `"aparelho": "presente"` em `vetores.json` e fechar o WP-39.
+**Do agente:** nada antes do roteiro A. Depois dele: `"aparelho": "presente"` em `vetores.json` e fechar o WP-39.
 
 **Do usuário, em ordem de impacto no prazo:**
 1. roteiro A do WP-39 (dois links do app): libera o WP-39;
