@@ -2,7 +2,7 @@
 id: WP-39
 titulo: O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert
 area: infra
-status: doing
+status: blocked
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
@@ -259,3 +259,7 @@ Emenda datada; os critérios acima não mudaram. O WP segue `doing`: faltam o ro
   vale só pelo formato do token, não pelo caminho.
 - **gson:** 9 versões geram vetores byte a byte iguais.
 - **Resíduo roteado:** `CONVITE-LINK-PRE-TAG-404-01` (`triagem`) e `TEST-CONVITE-LEITOR-BAIXOS-01` (WP-40), em `achados-novos.md`.
+
+**Emenda 2026-12-01 (escrituração):** o status passou a `blocked`, por troca confirmada pelo usuário no mesmo dia: falta só o roteiro A
+(dois links do app, v1 e v2, e o passo 5 contra o site atual). O CI do #37 ficou verde em `8a951f4` (run 46655945028, 173 casos), com lychee;
+isso cobre o item "CI do #37" acima, e o `"aparelho": "presente"` em `vetores.json` segue depois do roteiro A. O texto acima ("segue `doing`") descreve o momento anterior.

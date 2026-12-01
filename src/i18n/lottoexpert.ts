@@ -15,9 +15,10 @@
 //   ASO:35 (mais o limite do plano gratuito de FC/LT e LC:49: o teste vale na Lotofácil e na Mega-Sena), ASO:37 (8 modalidades; a frase X/Y é LC:15 e "a garantia é sobre pontos, não sobre lucro" é
 //   ../lotto-expert/docs/SPEC_desdobramento_fechamento_volante.md:91 — a ASO:37 diz "garanta uma
 //   premiação mínima", que a landing não usa), ASO:41 (mais os
-//   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Pro na landing (o texto legal não muda).
+//   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Premium na landing (D38, WP-38), como no
+//   app, na ficha e no texto legal; tools/check_site.py §5 (NOME_PLANO_PROIBIDO) barra o nome antigo.
 // - `todas`: LT `feat16_*` e FC:43-44 (Teimosinha), LC:82-87 e APP:102@c6ed3e9b (conferência:
-//   "Vincule cada jogo a um concurso." de LC:82-87 + P2, "Premium" trocado por "Pro"; WP-33, D36 a1),
+//   "Vincule cada jogo a um concurso." de LC:82-87 + P2, com o "Premium" de origem, D38; WP-33, D36 a1),
 //   ASO:45 (resultados), APP:117@c6ed3e9b (Meu Desempenho, com "inclusive dos seus bolões" e a amostra
 //   desfocada que já estavam aqui; WP-33), LT `feat12_*` (backup). APP = ../lotto-expert,
 //   app/src/main/java/br/com/ghfsoftware/lottoexpert/ui/components/PaywallBottomSheet.kt.
@@ -26,7 +27,7 @@
 //   (LOTTO-ASO-DESATUALIZADO-2-07-01, no repositório do app). A origem é o código do app.
 // - `prova`: ASO:62 e LC:36; LC:47; ASO:63 e ASO:72.
 // - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; preços e textos de ASO:68-72; a nota
-//   de idade de TERMOS (pt:34, en:33); a tabela é a `price_*` de LT, "Premium" trocado por "Pro",
+//   de idade de TERMOS (pt:34, en:33); a tabela é a `price_*` de LT, com a coluna paga "Premium" (D38),
 //   com a linha do fechamento (8 modalidades) e a da Teimosinha (FC:43-44; TEIMOSINHA-FORA-DA-TABELA-01).
 //   Conferência e resumo (WP-33): a conferência é de todos (LottoExpertContent.md:17 @7826e93e); a
 //   linha usa o nome do item de `todas` ("Conferência dos Jogos" / "Ticket Checking"). "Resumo do
@@ -34,8 +35,10 @@
 //   domain/journey/PremiumJourney.kt:61@c6ed3e9b; "Meu Desempenho (Gastos, Prêmios e Evolução)" é
 //   APP:158@c6ed3e9b. As três em Title Case, como as outras linhas (decisão do usuário, 2026-11-29).
 //   `principais` acompanha a linha nova (índice 5).
-// - `privacidade`: LC:35, "Premium" trocado por "Pro".
-// - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais com "Premium" trocado por "Pro".
+//   "Filtros Avançados" (D38) é o nome em PaywallBottomSheet.kt:156@v2.08.00; "Advanced Filters" é texto
+//   aprovado pelo usuário em 2026-12-01, sem origem no app.
+// - `privacidade`: LC:35 (com o "Premium" de origem, D38).
+// - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais (com o "Premium" de origem, D38).
 // - `aviso`: ASO:74.
 //
 // Jogo responsável: tools/check_site.py §5 (COPY_PROIBIDA) lê este arquivo (FONTES_LOTTO). A regra
@@ -60,7 +63,7 @@ export const lottoexpert = {
     hero: {
       titulo: 'LottoExpert: Loterias e Bolão',
       lead: 'Scanner de bilhetes, fechamentos, bolão e resultados oficiais da Caixa. Com análise estatística avançada, conferência automática e processamento local no seu celular, você tem o controle total das suas apostas — do jogo ao resultado.',
-      meta: 'Grátis, com plano Pro opcional · Android 8.0 ou superior',
+      meta: 'Grátis, com plano Premium opcional · Android 8.0 ou superior',
       alt: 'Tela inicial do LottoExpert: as loterias da Caixa, cada uma com a data do próximo sorteio e a estimativa de prêmio.',
     },
     funcionalidades: [
@@ -68,21 +71,21 @@ export const lottoexpert = {
         titulo: 'Fechamento com garantia matemática',
         descricao:
           'Matrizes provadas matematicamente para as 8 modalidades de dezenas: Lotofácil, Mega-Sena, Quina, Lotomania, Timemania, Dupla Sena, Dia de Sorte e +Milionária. Se X das suas dezenas saírem, algum jogo faz ao menos Y pontos. A garantia é sobre pontos, não sobre lucro.',
-        etiqueta: { texto: 'Pro', pro: true },
+        etiqueta: { texto: 'Premium', pro: true },
         imagem: 'fechamento',
         alt: 'Tela de fechamento da Lotofácil no LottoExpert: a explicação da garantia de pontos e as matrizes para escolher, cada uma com o número de dezenas, os pontos garantidos, a quantidade de jogos e o custo.',
       },
       {
         titulo: 'Gerador de bolões',
         descricao:
-          'Organize grupos de apostas, importe jogos via link direto, compartilhe o PDF profissional com os participantes e configure renovação automática para o próximo concurso (Pro). O plano gratuito tem 1 bolão ativo, com até 10 participantes.',
+          'Organize grupos de apostas, importe jogos via link direto, compartilhe o PDF profissional com os participantes e configure renovação automática para o próximo concurso (Premium). O plano gratuito tem 1 bolão ativo, com até 10 participantes.',
         imagem: 'bolao',
         alt: 'Tela de um bolão lacrado no LottoExpert: valor da cota, cotas arrecadadas, botão de compartilhar, opção de bolão recorrente e a lista de participantes com a situação do pagamento.',
       },
       {
         titulo: 'Scanner de bilhetes',
         descricao:
-          'Aponte a câmera e confira seus jogos na hora. O app identifica números, concursos e calcula seus prêmios automaticamente, tudo no seu celular, sem enviar foto para nenhum servidor. O plano gratuito tem 3 capturas de teste, na Lotofácil e na Mega-Sena; no Pro, ilimitado.',
+          'Aponte a câmera e confira seus jogos na hora. O app identifica números, concursos e calcula seus prêmios automaticamente, tudo no seu celular, sem enviar foto para nenhum servidor. O plano gratuito tem 3 capturas de teste, na Lotofácil e na Mega-Sena; no Premium, ilimitado.',
         imagem: 'scanner',
         alt: 'Scanner do LottoExpert na Lotofácil: a câmera enquadra um jogo de 15 dezenas, com o aviso de 1 jogo capturado e o botão Ver Resultados.',
       },
@@ -101,12 +104,12 @@ export const lottoexpert = {
           {
             nome: 'Teimosinha',
             descricao:
-              'Registre o mesmo jogo em vários concursos seguidos e acompanhe a conferência de cada um. No plano gratuito, um concurso por vez; no Pro, até 12 de uma vez.',
+              'Registre o mesmo jogo em vários concursos seguidos e acompanhe a conferência de cada um. No plano gratuito, um concurso por vez; no Premium, até 12 de uma vez.',
           },
           {
             nome: 'Conferência dos jogos',
             descricao:
-              'Vincule cada jogo a um concurso. O app já confere seus jogos sozinho, também na versão gratuita. No Pro, após cada sorteio chega uma notificação por loteria com os acertos e o valor do prêmio das suas participações, sem precisar abrir o app.',
+              'Vincule cada jogo a um concurso. O app já confere seus jogos sozinho, também na versão gratuita. No Premium, após cada sorteio chega uma notificação por loteria com os acertos e o valor do prêmio das suas participações, sem precisar abrir o app.',
           },
           {
             nome: 'Resultados oficiais',
@@ -122,13 +125,13 @@ export const lottoexpert = {
             nome: 'Meu Desempenho',
             descricao:
               'Quanto você gastou e recebeu: evolução mensal e desempenho por loteria, inclusive dos seus bolões — cresce a cada concurso registrado. O plano gratuito mostra uma amostra desfocada.',
-            etiqueta: { texto: 'Pro', pro: true },
+            etiqueta: { texto: 'Premium', pro: true },
           },
           {
             nome: 'Backup no Google Drive',
             descricao:
               'Backup manual e automático (diário) na pasta oculta do app em sua conta Google Drive. A restauração não sobrescreve jogos nem bolões existentes.',
-            etiqueta: { texto: 'Pro', pro: true },
+            etiqueta: { texto: 'Premium', pro: true },
           },
         ],
       },
@@ -176,7 +179,7 @@ export const lottoexpert = {
       comparacao: {
         colRecurso: 'Funcionalidade',
         colGratis: 'Grátis',
-        colPago: 'Pro',
+        colPago: 'Premium',
         colPagoSub: 'Mensal · Anual · Vitalício',
         principais: [0, 1, 2, 3, 4, 5, 6, 15, 19],
         linhas: [
@@ -190,7 +193,7 @@ export const lottoexpert = {
           ['Estratégias Salvas (Presets)', '1 Preset', 'Ilimitados'],
           ['Alertas Inteligentes (Limiar & Dezenas)', 'Não incluído', 'Incluído'],
           ['Backtesting Histórico', 'Não incluído', 'Incluído'],
-          ['Filtros Pro no Gerador', 'Não incluído', 'Incluído'],
+          ['Filtros Avançados no Gerador', 'Não incluído', 'Incluído'],
           ['Jogos Salvos (Carteira)', 'Até 10', 'Ilimitado'],
           ['Jogos por Concurso', 'Até 5 por concurso', 'Ilimitado'],
           ['Teimosinha (mesmo jogo em vários concursos)', '1 concurso por vez', 'Até 12 concursos'],
@@ -205,7 +208,7 @@ export const lottoexpert = {
       },
     },
     privacidade:
-      'Seus jogos, estratégias e histórico de apostas ficam no seu celular (ou no Google Drive da sua própria conta, se você ativar o backup Pro) e nunca são enviados para servidores do desenvolvedor.',
+      'Seus jogos, estratégias e histórico de apostas ficam no seu celular (ou no Google Drive da sua própria conta, se você ativar o backup Premium) e nunca são enviados para servidores do desenvolvedor.',
     faq: [
       {
         pergunta: 'O app garante ganhos na loteria?',
@@ -215,7 +218,7 @@ export const lottoexpert = {
       {
         pergunta: 'Meus jogos ficam seguros no app?',
         resposta:
-          'Sim. Tickets, bolões e histórico de apostas ficam no seu celular (ou na sua própria conta do Google Drive, se você ativar o backup Pro). O app nunca envia esses dados para servidores do desenvolvedor.',
+          'Sim. Tickets, bolões e histórico de apostas ficam no seu celular (ou na sua própria conta do Google Drive, se você ativar o backup Premium). O app nunca envia esses dados para servidores do desenvolvedor.',
       },
       {
         pergunta: 'Posso usar o app sem internet?',
@@ -229,7 +232,7 @@ export const lottoexpert = {
       {
         pergunta: 'O plano vitalício é realmente para sempre?',
         resposta:
-          'Sim. É uma compra única sem renovação automática. Após a compra, o acesso Pro é permanente naquele dispositivo (e em qualquer dispositivo associado à mesma conta Google Play, conforme política do Google).',
+          'Sim. É uma compra única sem renovação automática. Após a compra, o acesso Premium é permanente naquele dispositivo (e em qualquer dispositivo associado à mesma conta Google Play, conforme política do Google).',
       },
     ],
     aviso:
@@ -249,7 +252,7 @@ export const lottoexpert = {
     hero: {
       titulo: 'LottoExpert: Lotteries & Sweepstakes',
       lead: 'Ticket scanner, wheels, sweepstakes and official Caixa lottery results. With advanced statistical analysis, automatic result checking and processing on your own phone, you stay in full control of your bets — from the game to the result.',
-      meta: 'Free, with an optional Pro plan · Android 8.0 or later',
+      meta: 'Free, with an optional Premium plan · Android 8.0 or later',
       alt: 'LottoExpert home screen: the Caixa lotteries, each with the next draw date and its prize estimate (app interface in Portuguese).',
     },
     funcionalidades: [
@@ -257,21 +260,21 @@ export const lottoexpert = {
         titulo: 'Wheeling with a mathematical guarantee',
         descricao:
           'Mathematically proven matrices for the 8 number-based modalities: Lotofácil, Mega-Sena, Quina, Lotomania, Timemania, Dupla Sena, Dia de Sorte and +Milionária. If X of your numbers are drawn, at least one ticket scores at least Y points. The guarantee is about points, not profit.',
-        etiqueta: { texto: 'Pro', pro: true },
+        etiqueta: { texto: 'Premium', pro: true },
         imagem: 'fechamento',
         alt: 'LottoExpert Lotofácil wheeling screen: the explanation of the points guarantee and the matrices to choose from, each showing the number of numbers, the guaranteed points, the number of tickets and the cost (app interface in Portuguese).',
       },
       {
         titulo: 'Sweepstake generator',
         descricao:
-          'Organize betting groups, import tickets from a direct link, share the professional PDF with participants and set up automatic renewal for the next draw (Pro). The free plan includes 1 active sweepstake with up to 10 participants.',
+          'Organize betting groups, import tickets from a direct link, share the professional PDF with participants and set up automatic renewal for the next draw (Premium). The free plan includes 1 active sweepstake with up to 10 participants.',
         imagem: 'bolao',
         alt: 'LottoExpert screen of a sealed sweepstake: share value, shares collected, share button, recurring sweepstake option and the participant list with payment status (app interface in Portuguese).',
       },
       {
         titulo: 'Ticket scanner',
         descricao:
-          'Point the camera and check your tickets on the spot. The app reads the numbers and draws and calculates your prizes automatically, all on your phone, without sending any photo to a server. The free plan includes 3 test captures, for Lotofácil and Mega-Sena; Pro is unlimited.',
+          'Point the camera and check your tickets on the spot. The app reads the numbers and draws and calculates your prizes automatically, all on your phone, without sending any photo to a server. The free plan includes 3 test captures, for Lotofácil and Mega-Sena; Premium is unlimited.',
         imagem: 'scanner',
         alt: 'LottoExpert scanner on Lotofácil: the camera frames a 15-number game, with the notice of 1 game captured and the Ver Resultados button (app interface in Portuguese).',
       },
@@ -290,12 +293,12 @@ export const lottoexpert = {
           {
             nome: 'Repeat entries (Teimosinha)',
             descricao:
-              'Register the same ticket across several consecutive draws and follow the result check for each one. On the free plan, one draw at a time; on Pro, up to 12 at once.',
+              'Register the same ticket across several consecutive draws and follow the result check for each one. On the free plan, one draw at a time; on Premium, up to 12 at once.',
           },
           {
             nome: 'Ticket checking',
             descricao:
-              'Link each ticket to a draw. The app already checks your tickets on its own, on the free version too. On Pro, after each draw a notification arrives for each lottery with the matched numbers and the prize amount of your entries, without having to open the app.',
+              'Link each ticket to a draw. The app already checks your tickets on its own, on the free version too. On Premium, after each draw a notification arrives for each lottery with the matched numbers and the prize amount of your entries, without having to open the app.',
           },
           {
             nome: 'Official results',
@@ -311,13 +314,13 @@ export const lottoexpert = {
             nome: 'My Performance',
             descricao:
               'How much you spent and received: monthly evolution and performance by lottery, including your sweepstakes — it grows with each draw you record. The free plan shows a blurred sample.',
-            etiqueta: { texto: 'Pro', pro: true },
+            etiqueta: { texto: 'Premium', pro: true },
           },
           {
             nome: 'Google Drive backup',
             descricao:
               "Manual and automatic daily backups to the app's hidden folder in your Google Drive. Restoring never overwrites existing tickets or sweepstakes.",
-            etiqueta: { texto: 'Pro', pro: true },
+            etiqueta: { texto: 'Premium', pro: true },
           },
         ],
       },
@@ -365,7 +368,7 @@ export const lottoexpert = {
       comparacao: {
         colRecurso: 'Feature',
         colGratis: 'Free',
-        colPago: 'Pro',
+        colPago: 'Premium',
         colPagoSub: 'Monthly · Annual · Lifetime',
         principais: [0, 1, 2, 3, 4, 5, 6, 15, 19],
         linhas: [
@@ -379,7 +382,7 @@ export const lottoexpert = {
           ['Saved Strategies (Presets)', '1 Preset', 'Unlimited'],
           ['Smart Alerts (Threshold & Numbers)', 'Not included', 'Included'],
           ['Historical Backtesting', 'Not included', 'Included'],
-          ['Pro Filters in Generator', 'Not included', 'Included'],
+          ['Advanced Filters in Generator', 'Not included', 'Included'],
           ['Saved Games (Wallet)', 'Up to 10', 'Unlimited'],
           ['Draw-Based Tickets', 'Up to 5 per draw', 'Unlimited'],
           ['Repeat entries (Teimosinha)', '1 draw at a time', 'Up to 12 draws'],
@@ -394,7 +397,7 @@ export const lottoexpert = {
       },
     },
     privacidade:
-      "Your tickets, strategies and bet history stay on your phone (or in your own Google Drive account, if you turn on Pro backup) and are never sent to the developer's servers.",
+      "Your tickets, strategies and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup) and are never sent to the developer's servers.",
     faq: [
       {
         pergunta: 'Does the app guarantee gains?',
@@ -404,7 +407,7 @@ export const lottoexpert = {
       {
         pergunta: 'Are my tickets safe in the app?',
         resposta:
-          "Yes. Tickets, sweepstakes and bet history stay on your phone (or in your own Google Drive account, if you turn on Pro backup). The app never sends this data to the developer's servers.",
+          "Yes. Tickets, sweepstakes and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup). The app never sends this data to the developer's servers.",
       },
       {
         pergunta: 'Can I use the app without internet?',
@@ -418,7 +421,7 @@ export const lottoexpert = {
       {
         pergunta: 'Is the lifetime plan really forever?',
         resposta:
-          "Yes. It is a one-time purchase with no automatic renewal. After purchase, Pro access is permanent on that device (and on any device linked to the same Google Play account, according to Google's policy).",
+          "Yes. It is a one-time purchase with no automatic renewal. After purchase, Premium access is permanent on that device (and on any device linked to the same Google Play account, according to Google's policy).",
       },
     ],
     aviso:

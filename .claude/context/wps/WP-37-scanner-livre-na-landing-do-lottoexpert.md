@@ -75,6 +75,10 @@ scanner é livre na Mega-Sena e na Lotofácil e exclusivo do plano pago nas outr
     `public/assets/og/lottoexpert-v1.jpg` (tela do bolão): nenhuma toca tela que o WP-225 muda. O WP-29
     (prévia do convite) é tela do bolão e não é afetado.
   - Ordem das funcionalidades, hero e og ficam (D39 (b1), 2026-12-01).
+- **Emenda (2026-12-01, arquiteto; a D39 não muda):** (1) `hero.png` entra nos alvos: a 2.08.00 tirou o selo PRO dos cartões da Home (D77 do
+  app) e a imagem mostra 7; captura nova da Home pela D26 e D35, com o usuário (achado `LOTTO-HERO-SELO-PRO-01`). Isso vale sobre "`hero.png` ... nenhuma toca tela que
+  o WP-225 muda" acima. (2) Com o WP-38, as linhas de `lottoexpert.ts` desceram 3: `:85` é `:88` e `:274` é `:277`; reconferir as demais antes de editar.
+  (3) Ficam também aqui `LOTTO-README-FILTROS-PRO-01` e `PLANOSNIVEIS-COMENTARIO-PRO-01`.
 - **Emenda (2026-12-01, D44, usuário; prevalece sobre a data abaixo):** não há data-limite; este WP sobe no deploy único, que espera a 2.08.00 em produção.
 - **Quando vai ao ar (D39 (a1), data revogada pela D44):** se a 2.08.00 chegar a 100% do rollout na Play até 2026-12-15 e este WP
   fechar, ele sobe no deploy único, pela integração `feat/wp-08-layout-unico`. Passada a data, o deploy
