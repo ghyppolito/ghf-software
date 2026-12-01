@@ -11,6 +11,13 @@ em produção aponta. Por isso o merge é do usuário; o agente prepara e confer
 1. **Agente:** `git fetch` e `git log --oneline master..develop`. Liste o que vai ao ar, e
    marque o que é texto legal (urgente) e o que é landing. Se há WP `doing` cujo código está
    em `develop`, diga — vai ao ar pela metade?
+   **Portões do deploy único (D13), com parada** — só valem para ele; depois dele, apague este bloco:
+   - **D45/D44 (usuário):** a 2.08.00 do LottoExpert está em produção na Play com **100% do rollout**, dito pelo
+     usuário nesta sessão. A página pública da Play não mostra rollout parcial: o agente não infere. Sem isso, o
+     deploy único não sobe com o WP-37 (a landing diria "livre" antes do aparelho).
+   - **D46:** WP-42 `done`, e `python3 tools/sync_legal.py lottoexpert --check --ref v2.08.00` diz "nada a fazer" nos
+     dois documentos. A conferência na ref padrão não serve (`SYNC-LEGAL-REF-LOCAL-01`); nunca `--forca`.
+   - **D40:** WP-39 `done`, com o roteiro A relatado.
 2. **Agente:** na `develop`: `npm ci && npm run build && python3 tools/check_site.py` (confere o
    publicado, `dist/`) e `python3 tools/check_plano.py` verdes.
    Erro aqui **para** o release.
