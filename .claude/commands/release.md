@@ -27,7 +27,10 @@ em produção aponta. Por isso o merge é do usuário; o agente prepara e confer
    Depois disso, apague este passo.
 7. **Agente, depois do merge:** confira no ar — `curl -sI https://ghfsoftware.com/<página>`
    com 200 e, para texto legal, `curl -s https://ghfsoftware.com/lottoexpert-privacy.html | grep -o "Última atualização: [^<]*"`
-   com a data nova. Registre "Publicado em AAAA-MM-DD" nos WPs e atualize o `handoff.md` §6.
+   com a data nova. Com `dist/` do commit publicado (`git switch master && git pull && npm ci && npm run build`), rode
+   `node tools/test_convite.mjs --producao`: o convite, o `assetlinks.json` e os ícones no ar têm de ser iguais a `dist/`
+   (WP-39). Se acusar diferença, repita em 10 min (cache do Pages); se persistir, **avise o usuário na hora**: o rollback
+   é dele (D13 (5)). O roteiro B do WP-39, no aparelho, é do usuário. Registre "Publicado em AAAA-MM-DD" nos WPs e atualize o `handoff.md` §6.
 
 Ao fim, relate o que foi publicado e o que ficou com o usuário, dizendo explicitamente se o
 checklist do navegador foi **reportado** ou se ficou devendo.
