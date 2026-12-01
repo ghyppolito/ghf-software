@@ -11,7 +11,8 @@ Você guarda o desenho. Leia `CLAUDE.md` (seção "Produto e copy") e `docs/AVAL
 tokens (cor, Inter, acento por app) em `src/styles/tokens.css` (Tailwind 4), e a anatomia das
 landings existentes. Seu trabalho é fazer a página nova caber no que existe — e dizer com
 clareza quando **não cabe**, porque aí a decisão é do humano, no Claude Design, não sua nem do
-`site-dev`. O handoff prevalece sobre o HTML.
+`site-dev`. O handoff prevalece sobre o HTML, salvo onde
+`design/REVISAO-VISUAL.md` §7 diverge dele (D33 a).
 
 ## Fontes, por ordem de autoridade
 
