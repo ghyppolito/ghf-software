@@ -62,13 +62,15 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
   | `702fca12` | v2.01.01 | v1 até 100 dezenas, senão v2; máximo 115 jogos |
   | `51af6789` | v2.02.01, v2.02.02, v2.03.00, v2.04.02, v2.05.02, v2.05.03 | idem; máximo 150 jogos |
   | `14c2528e` | commit `39e4b4e2`, nenhuma tag | idem (muda só o `decode`) |
-  | `bae4bf7f` | v2.06.00, v2.07.00, 2.07.02 (`9458a181`) e `4871e29a` | idem (teto de 64 KB no `decode`, ADR-053 do app) |
+  | `bae4bf7f` | v2.06.00, v2.07.00, 2.07.02 (`9458a181`) e v2.08.00 | idem (teto de 64 KB no `decode`, ADR-053 do app) |
 
-  O WP-225 (2.08.00, `4871e29a`, worktree limpo) **não toca no coder**, e `git grep 'convite\.html'` em
-  `app/src/main` de todas as branches sai vazio. O link é o mesmo literal em todas as 14 tags e em `4871e29a`
+  O WP-225 (v2.08.00, antes `4871e29a`, worktree limpo) **não toca no coder**, e `git grep 'convite\.html'` em
+  `app/src/main` de todas as branches sai vazio. O link é o mesmo literal em todas as 14 tags e em v2.08.00
   (hoje `SweepstakeViewModel.kt:1006`). O app de release usa R8, e o
   `proguard-rules.pro` mantém `domain.model.**` nas tags conferidas (v1.14.15, v1.17.00, v2.00.07, v2.02.01,
-  v2.06.00, v2.07.00) e em `4871e29a`: as chaves JSON do v1 não são renomeadas.
+  v2.06.00, v2.07.00) e em v2.08.00: as chaves JSON do v1 não são renomeadas.
+
+  *(Emenda 2026-12-01: a tag `v2.08.00` existe e aponta o que esta tabela chamava de `4871e29a`; os dois nomes são o mesmo blob `bae4bf7f`. Tag e hash de commit não se misturam mais no texto.)*
 - **O token legado do teste do app não é emissão de aparelho.** O de `SweepstakeCoderTest.kt:121-122` tem o
   cabeçalho gzip `1f8b08 00 00000000 02 ff` (XFL=2, OS=255); o `GZIPOutputStream` do Java escreve XFL=0. Foi
   feito à mão. Serve como vetor extra, **não** como prova da versão antiga.
@@ -239,3 +241,21 @@ falhar sem defeito real: PR pequeno que o remove, decisão do usuário, nunca `c
 app, com o blob conferido; (b) DOM mínimo diferente do navegador — fechado pelo Chrome da auditoria e pelos passos 3 e 7; (c) falso
 vermelho no deploy — teste sem rede, sem relógio e sem aleatoriedade; (d) dado pessoal em repositório público — só bolões
 inventados; (e) a versão nova mudar o link (ADR-060 do app) entre este WP e a Play — o pré-voo e o passo 8 pegam.
+
+## Estado da implementação (2026-12-01)
+
+Emenda datada; os critérios acima não mudaram. O WP segue `doing`: faltam o roteiro A do usuário, `"aparelho": "presente"` em
+`vetores.json` e o CI do #37 (o `pr.yml` só dispara em PR ou push para `develop`/`master`).
+
+- **Código** (`022d500`, `fcd5122`): 132 vetores, 173 casos verdes sem rede em cerca de 0,9 s; 14 linhas no contrato; as mutações
+  originais e as da auditoria do `site-qa` reprovam.
+- **Chrome 157 local:** 173 de 177 casos iguais em `022d500`. As 4 diferenças são tokens fora do alfabeto do app. Os 4 casos v2
+  cortados, novos, não foram ao Chrome.
+- **`site-seo-perf`:** `dist/` idêntico (131 arquivos). `--producao` contra o site atual passou, rodado pelos agentes; isso **não
+  substitui** o passo 5 do roteiro A, que é do usuário.
+- **Rede cortada** provada com `bwrap --unshare-net`, porque `unshare -rn` é bloqueado nesta máquina. O `site-qa` aceitou a
+  equivalência; o usuário não a confirmou.
+- **`d0ec1ab1` nunca apontou para o convite atual:** seu link era `ghyppolito.github.io/ghf-software/lottoexpert.html?d=`. O vetor
+  vale só pelo formato do token, não pelo caminho.
+- **gson:** 9 versões geram vetores byte a byte iguais.
+- **Resíduo roteado:** `CONVITE-LINK-PRE-TAG-404-01` (`triagem`) e `TEST-CONVITE-LEITOR-BAIXOS-01` (WP-40), em `achados-novos.md`.

@@ -61,7 +61,7 @@ proposta, e escreve o ADR antes do `site-dev`. Sem ADR, o WP não passa do passo
 
 **Arquivos-alvo:** `public/lotto-expert/sweepstake-invite/convite.html` (só o CSS e o
 markup do card), `tools/contrato.sha256` (só a linha de `convite.html`), e o que o ADR do pré-voo listar
-(nenhum caminho novo em `public/` sem ele). **Fora:** `lottoexpert-invite.html` (D41 (b1)), o JS de `#d=` e `?d=`, os `og:*` e o `og:image`, `.well-known/assetlinks.json`, `CNAME`.
+(nenhum caminho novo em `public/` sem ele). Se o redesenho mudar o que o leitor de CSS/HTML do `tools/test_convite.mjs` entende (esconder, `<head>`, imagens), ajusta-se **o leitor**, nunca a página para agradar o teste *(achado `TEST-CONVITE-LEITOR-REDESENHO-01`)*. **Fora:** `lottoexpert-invite.html` (D41 (b1)), o JS de `#d=` e `?d=`, os `og:*` e o `og:image`, `.well-known/assetlinks.json`, `CNAME`.
 
 **Passos:**
 
