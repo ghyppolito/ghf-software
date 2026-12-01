@@ -3,51 +3,51 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2026-11-30 a 2026-12-01.** Branch `chore/handoff-2026-12-01` sobre `72cf7e7` (integração, PR #80 mesclado), só `.claude/context`, sem commit; escrituração do WP-38 feita em `feat/wp-38-nome-do-plano-lottoexpert`, sem commit. O PR #37 (integração → `develop`) segue aberto e **não se mescla antes do deploy único** (D13).
+**Sessão de 2026-12-01.** Branch `chore/fecha-wp-41` sobre `0a4abb3` (PR #90 aberto para `feat/wp-08-layout-unico`, só docs). Este handoff está em commit local por cima, sem push: o #90 não o tem até o usuário pedir o push. O PR #37 (integração → `develop`) **nunca se mescla antes do deploy único** (D13).
 
 ## 1. Onde parei
 
-**WP-37 e WP-42 `done`** (#85, #86; CI do #37 verde em `d4849c3`, run 46719279110): landing com o scanner livre e legal do LottoExpert na v2.08.00, na integração. Vão ao ar só no deploy único. **WP-41 `done`** (#89, D47; CI do #37 verde em `5c066d7`). Pós-deploy do WP-41 (usuário): link nunca enviado no WhatsApp mostra a imagem nova.
-Faltam para o deploy único: **WP-39** (roteiro A do usuário), **2.08.00 a 100%** e o ritual do `/release` (D13).
-Pendência do usuário: `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos da master local no `check_site.py`).
+O usuário mesclou na integração os PRs #81 a #89 (WP-39 código, WP-38, WP-37, WP-42, `release.md` #88, WP-41 #89). Integração em `5c066d7`, CI do #37 verde (run 46731468281). 32 de 42 WPs `done`; na rota do deploy só o **WP-39 está `blocked`**. Decisões novas: D42 a D47, todas em `decisoes.md`.
 
 ## 2. Quebrado ou pela metade agora
 
-- Nada quebrado no site. Pendências de ordem:
-  - WP-41 antes do WP-39 (D47); `test_convite.mjs --producao` acusa só o mockup até o deploy. WP-40 vem depois do deploy único e antes do WP-209 do app.
-  - WP-16/17/18 (línguas) esperam a cláusula de prevalência do pt nos apps (`PREVALENCIA-PT-NOS-APPS-01`); uma busca simples nas políticas dos checkouts locais não a achou. **Lacuna:** nenhum WP traduz os termos de uso de TopoWalk e Pole Position nas outras línguas; dita ao usuário, sem resposta.
-- **Sem resposta do usuário:** (1) a D13 "2.06.00" vale como "2.06.00 ou posterior"? (a D44 amarra o deploy à 2.08.00, mas não responde isto); (2) o WP-24 segue fora da `SEQUENCIA`?; (3) quem faz a arte da prévia do convite (WP-29, D32 (3)), agora só para `convite.html`; (4) termos nas outras línguas; (5) `CONVITE-LINK-PRE-TAG-404-01`: algum build anterior à v1.14.15 circulou?; (6) os dois links do roteiro A (bolão v1 e v2 do passo 1). Respondida: a antiga (5), `verify.md` e `release.md` rodarem o `test_convite.mjs`, está na branch `chore/verify-e-release-convite`.
-- **Ambiente:** servidor da 8080 parado. O emulador 5580 aparece ligado (outra sessão: não mexer). No `lotto-api34` ficaram Premium de debug e `sysui_demo_allowed` 1. `lychee` não está instalado localmente (o CI cobre). Node local 22.23.4 (projeto 22.23.5). O worktree `../lotto-expert-wp225` é de outra sessão.
-- **Cuidados:** merge só do usuário, no GitHub; PR direto para a integração, sem branches empilhadas; o hook `rtk` reescreve comandos e o modo automático pode recusar lote com Agent e Bash juntos (mandar o Agent sozinho). Decisões ao usuário em questionário, recomendação primeiro.
+- Nada quebrado no site. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado).
+- **WP-39 `blocked`** no front-matter, mas o motivo e a data **não estão em `BLOQUEIOS`** do `gen_estado.py` (fora do meu escopo; o usuário não respondeu). Proposta: `("WP-39", "roteiro A do usuário: link real do convite, v1 e v2, no aparelho, e o passo 5 contra o site atual", "2026-12-01")`.
+- Os links do emulador (build debug, sem R8) **não valem** para o roteiro A (D47).
+- `lychee` não está instalado localmente (o CI cobre). Servidores 8080/8081 parados; emulador 5590 desligado. Outros emuladores e o worktree `../lotto-expert-wp225` são de outras sessões.
+- **Sem resposta do usuário:** `OVERFLOW-LANDING-1PX` (nota ou WP); `CONVITE-LINK-PRE-TAG-404-01`; trocar `unshare -rn` por `bwrap`; D13 "2.06.00" valer como "ou posterior"; WP-24 fora da `SEQUENCIA`; arte do WP-29; termos de TopoWalk e Pole Position nas outras línguas (nenhum WP cobre).
+- Onboarding do app escondeu o convite recebido na 1ª abertura: `LOTTO-ONBOARDING-ESCONDE-CONVITE-01` (repositório do app).
+- Cuidado: `git merge` do agente foi negado; o usuário atualizou a branch com `!`. Não contornar.
 
 ## 3. O que só o navegador prova (pendente)
 
-`npm run build && python3 -m http.server 8080 -d dist`. Aceite A a E do WP-10 aprovado em 2026-11-30: não repetir. Pendente, nada visto:
-
-- **WP-39, roteiro A (antes do `/release`), depois o B:** link real do convite, v1 e v2, no aparelho. O passo 5 (`--producao` contra o site atual) é do usuário; o que os agentes rodaram não o substitui.
-- **Grupo F:** Safari no iPhone e Firefox (abrir pelo IP da máquina e parar o servidor depois): Home, uma landing, uma legal; sem `animation-timeline` o conteúdo continua visível.
-- **Seletor com 3+ línguas** (WP-16).
-- **Não medido no aceite final do WP-10:** contraste a 768, hover de links e do `summary` a 768, foco além das 70 primeiras paradas das legais, impressão, `prefers-contrast`.
-- **Só depois do deploy único (D13):** resultados avançados do Google (`Organization`, `MobileApplication`); prévias do WhatsApp, X e LinkedIn; 404 em subcaminho no Pages; Search Console e cards (WP-11, WP-21); URLs dos termos na ficha da Play (WP-26 a 28).
+- **WP-39, roteiro A**, no celular com a 2.08.00 do teste interno ou da Play: um link Mega-Sena (2 jogos) e um Lotomania (3 jogos) de "Teste do convite", com concurso, cotas, dezenas e valor (bolão lacrado, cotas pagas); `adb shell pm get-app-links br.com.ghfsoftware.lottoexpert`; 2 fingerprints no Play Console; versão antiga; PC. Depois o B (WhatsApp com link nunca enviado, também do WP-41).
+- **WP-37:** landing no aparelho com a 2.08.00 grátis.
+- **Card do convite no Firefox:** não provado (print saiu transparente, provável animação; HTML igual ao `master`). **360 px do card** e os viewports não detalhados nos avais do usuário: não provados.
+- Grupo F (Safari no iPhone, Firefox), seletor com 3+ línguas (WP-16), itens não medidos do WP-10 (contraste a 768, hover, impressão, `prefers-contrast`): seguem pendentes.
+- **Só depois do deploy único:** resultados avançados do Google, prévias do WhatsApp/X/LinkedIn, 404 em subcaminho, Search Console (WP-11, WP-21), URLs dos termos na Play (WP-26 a 28).
 
 ## 4. Próxima ação
 
-**Do agente:** nada antes do roteiro A. Depois dele: `"aparelho": "presente"` em `vetores.json` e fechar o WP-39.
+**Do agente:** nada antes do roteiro A. Depois: `"aparelho": "presente"` em `vetores.json` e fechar o WP-39.
 
-**Do usuário, em ordem de impacto no prazo:**
-1. roteiro A do WP-39 (dois links do app): libera o WP-39;
-2. avisar quando a 2.08.00 for à produção da Play (D44: o deploy único sobe junto, sem data-limite);
-3. responder as perguntas da §2;
-4. correções nos apps (achados `nota`) e apagar branches remotas já mescladas (cerca de 33 em `git branch -r --merged`; apagar é dele).
+**Do usuário, para o deploy único (intenção: soltar o app nesta semana, sem data-limite):**
+1. roteiro A do WP-39 (dois links do app);
+2. dizer quando a 2.08.00 estiver a 100% na produção (D44/D45);
+3. `/release` com os portões novos de `release.md`, tag `pre-modernizacao`, política de tag, ensaio do rollback e checklist de navegador (D13);
+4. `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos do `check_site.py`);
+5. responder a §2. Recusado por ele: WP-31 antes do deploy.
 
 ## 5. Decisões não registradas
 
-Conferido em `decisoes.md`: nenhuma decisão nova desta sessão ficou sem registro (D37 a D41 constam). Ficam só nos WPs, por serem parâmetros locais: q88 fixo no gerador das imagens (WP-20), `bytes_css` medido + 20% e o recorte A (orçamento e WPs). Se virarem regra para código futuro, viram D ou ADR.
+Nenhuma. D42 a D47 estão em `decisoes.md`. Fica só no WP o que é parâmetro local.
 
 ## 6. Esperando publicação
 
-`origin/master..origin/develop`: 8 commits (`aac3710` #44, `46e6fb7` #42, `04f8639`, `be34eca` #41, `400d254`, `721eb84` #40, `09967ab`, `44e95af`), todos documentação e merges; `src/content/legal` vazio nesse intervalo. A integração `feat/wp-08-layout-unico` tem 339 commits (com merges) sobre `origin/develop`, com o texto legal dos WPs 26 a 28 e o bootstrap das outras legais. **Urgência:** os termos de uso ficam fora do ar até o deploy único (prazo do usuário: antes do fim de 2026). Deploy só pelo usuário via `/release` (`lighthouse` obrigatório em `master`, D22; rollback por tag). O deploy único espera: **WP-39 pronto** (D40) e a **2.08.00 na produção da Play** (D44, sem data-limite; a de 2026-12-15 da D39 foi revogada). **Pendência (D45):** com o WP-37 na integração, o `/release` precisa exigir do usuário a confirmação da 2.08.00 a 100% do rollout; `release.md` ainda não pede isso e o `done` do WP não avisa. Sem a confirmação: não sobe, ou reverte-se o merge do WP-37. Depois do deploy, o usuário confere no aparelho (2.08.00 da Play, plano grátis) o que a landing promete. Observação: a D13 pede a 2.06.00, que o app diz não ir à Play; leitura "ou posterior" a confirmar (§2, pergunta 1).
+Não há `develop` local. Contagens contra a origem:
+- `origin/master..origin/develop`: **8 commits**, só docs; sem texto legal.
+- `origin/master..origin/feat/wp-08-layout-unico`: **377 commits** (com merges).
 
-## 7. Escrituração
+**Texto legal na integração:** o diff de `src/content/legal` contra `origin/master` traz 16 arquivos (8 documentos em pt e en: política e termos de LottoExpert, TopoWalk, Pole Position e EclipseGo). `lastUpdated` pt: eclipsego-privacy 2026-07-13; eclipsego-terms 2026-11-24; lottoexpert-privacy 2026-11-24; lottoexpert-terms 2026-11-24; poleposition-privacy 2026-10; poleposition-terms 2026-11; topowalk-privacy 2026-11; topowalk-terms 2026-11. **Política e termos do LottoExpert de 24/11/2026 esperam o deploy por descreverem a 2.08.00.** Conferido com o diff, não com `sync_legal.py --check`.
 
-Triagem de `achados-novos.md` (2026-12-01): 1 em `triagem` (`CONVITE-LINK-PRE-TAG-404-01`, aguarda o usuário); os novos da sessão (WP-38 e WP-39, escrita) já têm destino. Nada a tachar.
+Deploy só pelo usuário, via `/release`. Espera o WP-39 `done` (D40) e a 2.08.00 a 100% (D44).
