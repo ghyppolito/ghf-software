@@ -53,7 +53,7 @@ export const apps = {
   lottoexpert: {
     nome: 'LottoExpert', id: 'br.com.ghfsoftware.lottoexpert', categoria: 'UtilitiesApplication', play: `${PLAY}br.com.ghfsoftware.lottoexpert`,
     pagina: 'lottoexpert.html', privacidade: 'lottoexpert-privacy.html', termos: 'lottoexpert-terms.html',
-    icone: '/assets/lottoexpert_favicon_v3.png', tag: 'v2.07.00', atualizadoEm: '2026-11-26',
+    icone: '/assets/lottoexpert_favicon_v3.png', tag: 'v2.08.00', atualizadoEm: '2026-12-01',
   },
   // Play: TOOLS
   topowalk: {

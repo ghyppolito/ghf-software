@@ -10,7 +10,7 @@
 - **Motor Combinatório:** Implementação de C(n,k) via `Sequence` lazy para evitar estouro de memória em desdobramentos grandes.
 - **Seleção por Volante:** O usuário escolhe quantas dezenas jogar por volante dentro do range oficial de cada loteria. O custo total é calculado automaticamente em tempo real (`custo_base × C(n, drawSize)`).
 - **Filtros Base:** Paridade par/ímpar, somatória da combinação, moldura/borda e dezenas repetidas de sorteios anteriores.
-- **Filtros Pro (premium):** Distribuição por quadrantes, gap médio entre dezenas e priorização de dezenas em ciclo de atraso.
+- **Filtros Avançados (premium):** Distribuição por quadrantes, gap médio entre dezenas e priorização de dezenas em ciclo de atraso.
 - **Probabilidade Real:** Exibição da chance matemática exata de acerto para o pool selecionado via distribuição hipergeométrica.
 - **Limite de Budget:** O usuário define o valor máximo a gastar (até R$ 1.000); o gerador produz exatamente o número de jogos cabível nesse budget.
 - **Exportação Direta:** Os jogos gerados podem ser exportados como PDF ou salvos na carteira com um toque.
@@ -173,11 +173,11 @@ O paywall abre com o plano Anual pré-selecionado. Compradores legados do `exper
 |---|---|---|
 | Loterias disponíveis (Mega-Sena e Lotofácil) | ✓ | ✓ |
 | Loterias avançadas (7 loterias) | — | ✓ |
-| Filtros Pro no Gerador | — | ✓ |
+| Filtros Avançados no Gerador | — | ✓ |
 | Desdobramento simples (minhas dezenas) | Até 10 jogos | Ilimitado (teto técnico de 150 jogos para todos) |
 | Desdobramentos com garantia | — | ✓ |
 | Estratégias salvas (presets) | 1 preset | Ilimitados |
-| OCR de bilhetes | 3 capturas de teste | Ilimitado |
+| OCR de bilhetes | Livre na Mega-Sena e na Lotofácil | Todas as 9 loterias |
 | Backtesting histórico | — | ✓ |
 | Jogos salvos | Até 10 | Ilimitado |
 | Jogos acompanhados por concurso | Até 5 por concurso | Ilimitado |

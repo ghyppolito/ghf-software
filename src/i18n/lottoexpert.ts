@@ -12,7 +12,8 @@
 //   valores e sem falar em ganho.
 // - `funcionalidades` (ordem: fechamento, bolão, scanner, prestação de contas — decisão do usuário em
 //   2026-11-24, WP-30 fatia 2; as quatro com captura, em zigzag):
-//   ASO:35 (mais o limite do plano gratuito de FC/LT e LC:49: o teste vale na Lotofácil e na Mega-Sena), ASO:37 (8 modalidades; a frase X/Y é LC:15 e "a garantia é sobre pontos, não sobre lucro" é
+//   ASO:35@v2.08.00 (o scanner livre na Mega-Sena e na Lotofácil; WP-37) mais a frase do limite de 10
+//   salvos, de HelpScreen.kt:178@v2.08.00 (aprovadas pelo usuário em 2026-12-01), ASO:37 (8 modalidades; a frase X/Y é LC:15 e "a garantia é sobre pontos, não sobre lucro" é
 //   ../lotto-expert/docs/SPEC_desdobramento_fechamento_volante.md:91 — a ASO:37 diz "garanta uma
 //   premiação mínima", que a landing não usa), ASO:41 (mais os
 //   limites de FC/LT) e LT `feat17_*`. O plano pago se chama Premium na landing (D38, WP-38), como no
@@ -37,6 +38,8 @@
 //   `principais` acompanha a linha nova (índice 5).
 //   "Filtros Avançados" (D38) é o nome em PaywallBottomSheet.kt:156@v2.08.00; "Advanced Filters" é texto
 //   aprovado pelo usuário em 2026-12-01, sem origem no app.
+//   Scanner (WP-37, textos aprovados pelo usuário em 2026-12-01): ASO:67@v2.08.00 no grátis e
+//   README.md:180@v2.08.00 no pago; "por loteria" nos jogos salvos é HelpScreen.kt:178@v2.08.00.
 // - `privacidade`: LC:35 (com o "Premium" de origem, D38).
 // - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais (com o "Premium" de origem, D38).
 // - `aviso`: ASO:74.
@@ -85,7 +88,7 @@ export const lottoexpert = {
       {
         titulo: 'Scanner de bilhetes',
         descricao:
-          'Aponte a câmera e confira seus jogos na hora. O app identifica números, concursos e calcula seus prêmios automaticamente, tudo no seu celular, sem enviar foto para nenhum servidor. O plano gratuito tem 3 capturas de teste, na Lotofácil e na Mega-Sena; no Premium, ilimitado.',
+          'Aponte a câmera e confira seus jogos na hora. O app identifica números, concursos e calcula seus prêmios automaticamente, tudo no seu celular, sem enviar foto para nenhum servidor. Grátis na Mega-Sena e na Lotofácil; nas outras 7 loterias, exclusivo Premium. Conferir não exige salvar; para salvar os jogos lidos, vale o limite de 10 jogos salvos por loteria da versão gratuita.',
         imagem: 'scanner',
         alt: 'Scanner do LottoExpert na Lotofácil: a câmera enquadra um jogo de 15 dezenas, com o aviso de 1 jogo capturado e o botão Ver Resultados.',
       },
@@ -186,7 +189,7 @@ export const lottoexpert = {
           ['Loterias Básicas (Mega-Sena/Lotofácil)', 'Incluído', 'Incluído'],
           ['Gerador para todas as loterias (9 modalidades)', 'Não incluído', 'Incluído'],
           ['Fechamento com garantia (8 modalidades)', 'Não incluído', 'Incluído'],
-          ['Scanner de Bilhetes (OCR)', '3 capturas de teste', 'Ilimitado'],
+          ['Scanner de Bilhetes (OCR)', 'Livre na Mega-Sena e na Lotofácil', 'Todas as 9 loterias'],
           ['Conferência dos Jogos', 'Automática', 'Automática'],
           ['Resumo do Sorteio por Notificação', 'Não incluído', 'Incluído'],
           ['Meu Desempenho (Gastos, Prêmios e Evolução)', 'Amostra desfocada', 'Análise Completa'],
@@ -194,7 +197,7 @@ export const lottoexpert = {
           ['Alertas Inteligentes (Limiar & Dezenas)', 'Não incluído', 'Incluído'],
           ['Backtesting Histórico', 'Não incluído', 'Incluído'],
           ['Filtros Avançados no Gerador', 'Não incluído', 'Incluído'],
-          ['Jogos Salvos (Carteira)', 'Até 10', 'Ilimitado'],
+          ['Jogos Salvos (Carteira)', 'Até 10 por loteria', 'Ilimitado'],
           ['Jogos por Concurso', 'Até 5 por concurso', 'Ilimitado'],
           ['Teimosinha (mesmo jogo em vários concursos)', '1 concurso por vez', 'Até 12 concursos'],
           ["PDF Limpo (Sem marca d'água)", 'Não incluído', 'Incluído'],
@@ -274,7 +277,7 @@ export const lottoexpert = {
       {
         titulo: 'Ticket scanner',
         descricao:
-          'Point the camera and check your tickets on the spot. The app reads the numbers and draws and calculates your prizes automatically, all on your phone, without sending any photo to a server. The free plan includes 3 test captures, for Lotofácil and Mega-Sena; Premium is unlimited.',
+          'Point the camera and check your tickets on the spot. The app reads the numbers and draws and calculates your prizes automatically, all on your phone, without sending any photo to a server. Free for Mega-Sena and Lotofácil; for the other 7 lotteries, exclusive to Premium. Checking does not require saving; to save the scanned games, the free version\'s limit of 10 saved games per lottery applies.',
         imagem: 'scanner',
         alt: 'LottoExpert scanner on Lotofácil: the camera frames a 15-number game, with the notice of 1 game captured and the Ver Resultados button (app interface in Portuguese).',
       },
@@ -375,7 +378,7 @@ export const lottoexpert = {
           ['Basic Lotteries (Mega-Sena/Lotofácil)', 'Included', 'Included'],
           ['Generator for all lotteries (9 modalities)', 'Not included', 'Included'],
           ['Wheeling with guarantee (8 modalities)', 'Not included', 'Included'],
-          ['Ticket Scanner (OCR)', '3 test captures', 'Unlimited'],
+          ['Ticket Scanner (OCR)', 'Free for Mega-Sena and Lotofácil', 'All 9 lotteries'],
           ['Ticket Checking', 'Automatic', 'Automatic'],
           ['Draw Summary by Notification', 'Not included', 'Included'],
           ['My Performance (Spending, Prizes and Evolution)', 'Blurred sample', 'Full Analysis'],
@@ -383,7 +386,7 @@ export const lottoexpert = {
           ['Smart Alerts (Threshold & Numbers)', 'Not included', 'Included'],
           ['Historical Backtesting', 'Not included', 'Included'],
           ['Advanced Filters in Generator', 'Not included', 'Included'],
-          ['Saved Games (Wallet)', 'Up to 10', 'Unlimited'],
+          ['Saved Games (Wallet)', 'Up to 10 per lottery', 'Unlimited'],
           ['Draw-Based Tickets', 'Up to 5 per draw', 'Unlimited'],
           ['Repeat entries (Teimosinha)', '1 draw at a time', 'Up to 12 draws'],
           ['Clean PDF (No watermark)', 'Not included', 'Included'],
