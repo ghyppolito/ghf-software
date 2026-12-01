@@ -21,7 +21,7 @@ caminho novo ao lado do convite, formato, conteúdo e ordem (WP-23 antes) ficam.
 - o veredito (2) e o passo 7, na parte em que o mockup **sai** de `tools/contrato.sha256`: ele **fica** (a página antiga usa), e a linha da
   imagem nova **entra a mais**. Em `contrato.sha256` mudam só a linha de `convite.html` e a da imagem nova;
 - as linhas `:13-15` e `:289-429` são da página antiga: valem as equivalentes de `convite.html`, e a guarda do veredito (4) vale só para `convite.html`
-  (a antiga declara só width e height, e a imagem dela tem 542 KB);
+  (a antiga declara só width e height, e a imagem dela tem 542 KB *(emenda 2026-12-01, D42: os bytes mudam no WP-41)*);
 - o link novo do roteiro é `…/convite.html#d=`; mensagem com o link antigo segue com o mockup, e é o esperado. O item 5 (App Link) só vale com versão
   do app que intercepta `convite.html` (WP-209 do app). A prévia é genérica: o crawler não vê o fragmento. `npm run test:convite` verde é critério.
 
@@ -32,7 +32,7 @@ em `depende_de` e o pré-voo prova o fato com
 
 **Decisão do usuário (2026-11-24), registrada como resposta:** "release própria depois do deploy
 único (como o WP-23)". A D13 fica intacta: o deploy único sobe com `assets/lottoexpert_app_mockup.png`
-e o convite iguais ao `master` (`tools/contrato.sha256`). Este WP roda **depois**, em branch de
+e o convite iguais ao `master` (`tools/contrato.sha256`) *(emenda 2026-12-01, D42: o mockup não; o WP-41 troca os bytes no mesmo caminho; o convite segue igual)*. Este WP roda **depois**, em branch de
 `develop`, com `/release` próprio, sem outro WP no mesmo deploy. Nota na D13 em `decisoes.md`.
 
 **Branch:** `feat/wp-29-previa-do-convite`, de `develop` atualizado **depois** do deploy único; PR
@@ -56,13 +56,13 @@ caminho do convite, o mesmo parse de `?d=` e o mesmo comportamento de abrir o ap
   Não há `og:image:type` nem `og:image:alt`. É a imagem da prévia no WhatsApp.
 - `file public/assets/lottoexpert_app_mockup.png`: **JPEG** 1024×1024 com extensão `.png`, 542,4 KB
   (o Pages serve `image/png`). O achado `OG-MOCKUP-JPEG-PESADO-01` registra que o WhatsApp
-  costuma omitir prévia acima de ~300 KB (no teste do WP-03 ela saiu mesmo assim).
+  costuma omitir prévia acima de ~300 KB (no teste do WP-03 ela saiu mesmo assim). *(emenda 2026-12-01, D42: medido em 2026-11-24; formato, peso e hash mudam no WP-41)*
 - O mesmo arquivo é o `og:image` da landing do LottoExpert
   (`src/components/paginas/PaginaLottoExpert.astro:25`), e o `Base.astro:9,131-133` lê
   width/height do cabeçalho do arquivo. Trocar os bytes no mesmo caminho troca também a prévia da
-  landing, que é do WP-20 (D16).
+  landing, que é do WP-20 (D16). *(emenda 2026-12-01, D42: desde o WP-20 a landing usa `assets/og/`; em `src/` e `public/` só o convite usa o mockup)*
 - **Contrato byte a byte.** `tools/contrato.sha256:1` (convite, `27925c02…0af1`) e `:3`
-  (`assets/lottoexpert_app_mockup.png`, `b3583319…c550`). Conferido por
+  (`assets/lottoexpert_app_mockup.png`, `b3583319…c550` *(emenda 2026-12-01, D42: hash novo depois do WP-41)*). Conferido por
   `cd dist && sha256sum --quiet -c ../tools/contrato.sha256` no `pr.yml:85-89` e no
   `deploy.yml:57-59`: o deploy falha se divergir. A comparação é contra o arquivo
   `tools/contrato.sha256`, não contra `origin/master` por `git`: ele foi escrito com os bytes
@@ -93,7 +93,7 @@ caminho do convite, o mesmo parse de `?d=` e o mesmo comportamento de abrir o ap
    Ao lado do convite, e não em `public/assets/`, pelo mesmo motivo do WP-23 §1: os arquivos de que
    o convite depende ficam juntos e no contrato. Prova de que a URL não é contratual nova: nenhum
    app nem a Play aponta para ela; só o `<meta>` do convite.
-2. **`assets/lottoexpert_app_mockup.png` fica no ar, sem mudança de bytes**: a landing do LottoExpert
+2. **`assets/lottoexpert_app_mockup.png` fica no ar, sem mudança de bytes** *(emenda 2026-12-01, D42: sem mudança por **este** WP; o WP-41 os troca antes)*: a landing do LottoExpert
    ainda o usa até o WP-20, e mensagens antigas não dependem dele (ver "Irreversível"). Ele **sai** de
    `tools/contrato.sha256`, porque deixa de ser a imagem do convite; a linha da imagem nova entra no
    lugar. Assim o WP-20 pode trocar a imagem da landing sem tocar no contrato.
@@ -183,7 +183,7 @@ rollback, roteiro de navegador); o `<head>` do convite (`:1-20`); `tools/check_s
   `git diff` do convite: só linhas `og:image*` no `<head>`.
 - `git diff tools/contrato.sha256`: linha de `convite.html` trocada, linha da imagem nova acrescentada; mockup, página antiga,
   `assetlinks.json` e `CNAME` iguais; `(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)` sai 0.
-- `sha256sum public/assets/lottoexpert_app_mockup.png` = `b358331990e6c60d8900888b789f252665267edfa35d6471dd2347b9a6f1c550`
+- `sha256sum public/assets/lottoexpert_app_mockup.png` igual ao da base do WP *(emenda 2026-12-01, D42: antes, o hash literal `b3583319…c550`)*
   (o arquivo antigo continua no ar, igual).
 - `python3 tools/check_site.py --raiz dist` verde, URLs contratuais presentes, as 5 mutações do
   passo 5 acusam (saída no commit).

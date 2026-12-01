@@ -18,6 +18,8 @@ branch: feat/wp-39-teste-do-convite
 **Depende de:** nada em código. A branch sai de `feat/wp-08-layout-unico` (integração da D13) e o PR mira essa
 integração. Roda **antes** do deploy único. Pela D40 (2026-12-01, usuário) ele **bloqueia** o
 deploy único, o passo entra no `deploy.yml` e os 9 ícones mais `lottoexpert.png` entram em `tools/contrato.sha256`.
+**Ordem (emenda 2026-12-01, D42):** o roteiro A roda **antes** do WP-41, que troca os bytes do mockup: com eles trocados, o `--producao` do passo 5 do
+roteiro falharia nessa linha contra o site atual sem defeito real. O WP-41 depende deste WP e vai em PR separado.
 
 **Achados roteados:** `CONVITE-ICONES-SEM-REGRA-01`. **Não entra:** `INVITE-PAKO-CDNJS-01` (WP-23),
 `CONVITE-HTML-FRAGMENTO-SEM-WP-01` (WP-40).
@@ -31,7 +33,7 @@ bolão do app". Conferido em 2026-12-01, site `02b4353`, `origin/master` `15fca2
 
 - **O que já prende os bytes.** `tools/contrato.sha256` (4 linhas: convite, `assetlinks.json`,
   `lottoexpert_app_mockup.png`, `CNAME`) roda no `pr.yml` e no `deploy.yml`; os quatro são iguais a
-  `origin/master`. Isso prova que a página não mudou. **Não prova que ela funciona**, e deixa de proteger no
+  `origin/master` *(emenda 2026-12-01, D42: o mockup deixa de ser depois do WP-41; os outros três seguem)*. Isso prova que a página não mudou. **Não prova que ela funciona**, e deixa de proteger no
   dia em que um WP (23, 24, 29) muda o hash de propósito.
 - **Lacuna: os ícones das loterias.** A página monta `../../assets/lottoexpert/<Loteria>.png` por JS
   (`lottoexpert-invite.html:290-300` e `:407`); só o `MegaSena.png` está no HTML (`:247`). Os 9 PNG são iguais por
@@ -210,7 +212,7 @@ segura o `done` (senão a D40 (a) travaria o `/release` que ele espera): é o te
 
 6. `node tools/test_convite.mjs --producao` verde.
 7. Os dois links do passo 1 pelo WhatsApp: com o app, abrem direto o app e importam; em aparelho sem o
-   app e no PC, abrem a página com o card e o botão "Baixar na Google Play"; a prévia sai com o mockup.
+   app e no PC, abrem a página com o card e o botão "Baixar na Google Play"; a prévia sai com o mockup *(emenda 2026-12-01, D42: a imagem nova, se o WP-41 estiver no deploy; a antiga por cache do WhatsApp não é defeito)*.
 8. Um convite **novo** gerado pela versão da Play depois do deploy, um pela versão antiga, e um aparelho com
    **instalação nova** do app (a verificação do App Link acontece na instalação): `pm get-app-links` em `verified`.
 

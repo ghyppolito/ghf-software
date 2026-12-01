@@ -100,7 +100,7 @@ WP-209 (Contexto e Fixado) e H74, por `git show` (sem checkout).
    - **nada sai:** nenhum `fetch`, `XMLHttpRequest`, `sendBeacon`, `gtag`, `localStorage` ou imagem com o token; `<meta name="referrer" content="no-referrer">`;
      nenhum recurso de outra origem;
    - `pako`, Inter e `<main>` como no veredito do WP-23; os ícones continuam em `../../assets/lottoexpert/`.
-   - **prévia:** o crawler não vê o fragmento, então `og:*` é genérico e **igual** ao de hoje (mesmos títulos e o mesmo mockup); o texto novo, se
+   - **prévia:** o crawler não vê o fragmento, então `og:*` é genérico e **igual** ao de hoje (mesmos títulos e o mesmo mockup, na URL de sempre; *(emenda 2026-12-01, D42: os bytes são os do WP-41 se ele já tiver subido)*); o texto novo, se
      houver, é do usuário.
 4. `check_site.py`, contrato, teste e docs. Mutações (critérios). 5. Roteiro do usuário. 6. `/release` próprio (D41 (a1)).
    Depois da página no ar, o usuário fecha o H74 e o portão do WP-209 no repositório do app.
