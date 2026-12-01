@@ -1,6 +1,6 @@
 /*
- * Tokens do sistema visual (ADR-008 §2, WP-10 fatia 1). Único arquivo de src/ com cor literal
- * depois da fatia 10; até lá, src/styles/legado.css também tem (ADR-008 §5).
+ * Tokens do sistema visual (ADR-008 §2, WP-10 fatia 1). Único arquivo de src/ com cor
+ * literal.
  *
  * Origem (handoff da rodada 3, design/handoff/2026-10-13-rodada-3/):
  *   K3 = GHF Kit v3.dc.html · LJ = content/landings.js · LG = Legal LottoExpert.dc.html
@@ -39,6 +39,8 @@
   --color-paper-ink: #15181c;
   --color-paper-text-2: #4a5059;
   --color-paper-border: #d9d7d1; /* divisória (1,34: decorativa) */
+  /* Controle no papel (o "voltar" da legal): o mesmo valor da casca, 4,45 sobre o papel (≥ 3:1). */
+  --color-paper-border-strong: var(--color-border-strong);
   --color-paper-link: #0a6e75; /* link e foco no papel (LG:53) */
   --color-paper-link-hover: #07565c;
   /* Sem token no handoff (LITERAIS-SEM-TOKEN-LEGAL-01, resposta 8 do usuário, 2026-11-22): nome

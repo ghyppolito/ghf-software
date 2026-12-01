@@ -1,0 +1,788 @@
+[
+  {
+    "nome": "planos grátis e Pro, válido",
+    "mudancas": [
+      {
+        "em": "pt.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "erros": []
+  },
+  {
+    "nome": "blocos opcionais ausentes nas duas línguas, válido",
+    "mudancas": [
+      {
+        "em": "pt.todas",
+        "apaga": true
+      },
+      {
+        "em": "pt.prova",
+        "apaga": true
+      },
+      {
+        "em": "pt.planos",
+        "apaga": true
+      },
+      {
+        "em": "pt.aviso",
+        "apaga": true
+      },
+      {
+        "em": "en.todas",
+        "apaga": true
+      },
+      {
+        "em": "en.prova",
+        "apaga": true
+      },
+      {
+        "em": "en.planos",
+        "apaga": true
+      },
+      {
+        "em": "en.aviso",
+        "apaga": true
+      }
+    ],
+    "erros": []
+  },
+  {
+    "nome": "pergunta a menos no en",
+    "mudancas": [
+      {
+        "em": "en.faq.1",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "imagem sem alt",
+    "mudancas": [
+      {
+        "em": "en.funcionalidades.0.alt",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] funcionalidades[0]: imagem `tela` sem alt"
+    ]
+  },
+  {
+    "nome": "pro divergente no destaque",
+    "mudancas": [
+      {
+        "em": "en.funcionalidades.1.etiqueta.pro",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "pro divergente em \"ver todas\"",
+    "mudancas": [
+      {
+        "em": "en.todas.0.itens.0.etiqueta.pro",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "texto vazio",
+    "mudancas": [
+      {
+        "em": "en.hero.lead",
+        "valor": " "
+      }
+    ],
+    "erros": [
+      "[en] hero.lead: texto vazio"
+    ]
+  },
+  {
+    "nome": "5 destaques",
+    "mudancas": [
+      {
+        "em": "pt.funcionalidades.3",
+        "valor": {
+          "titulo": "x",
+          "descricao": "y"
+        }
+      },
+      {
+        "em": "pt.funcionalidades.4",
+        "valor": {
+          "titulo": "x",
+          "descricao": "y"
+        }
+      },
+      {
+        "em": "en.funcionalidades.3",
+        "valor": {
+          "titulo": "x",
+          "descricao": "y"
+        }
+      },
+      {
+        "em": "en.funcionalidades.4",
+        "valor": {
+          "titulo": "x",
+          "descricao": "y"
+        }
+      }
+    ],
+    "erros": [
+      "[pt] funcionalidades: 5 (1 a 4)",
+      "[en] funcionalidades: 5 (1 a 4)"
+    ]
+  },
+  {
+    "nome": "nenhum destaque",
+    "imagens": [],
+    "mudancas": [
+      {
+        "em": "pt.funcionalidades",
+        "valor": []
+      },
+      {
+        "em": "en.funcionalidades",
+        "valor": []
+      }
+    ],
+    "erros": [
+      "[pt] funcionalidades: 0 (1 a 4)",
+      "[en] funcionalidades: 0 (1 a 4)"
+    ]
+  },
+  {
+    "nome": "imagem passada sem consumidor",
+    "imagens": [
+      "tela",
+      "laudo",
+      "sobra"
+    ],
+    "mudancas": [],
+    "erros": [
+      "[pt] imagens.funcionalidades.sobra: sem destaque que a use",
+      "[en] imagens.funcionalidades.sobra: sem destaque que a use"
+    ]
+  },
+  {
+    "nome": "imagem não passada ao Landing",
+    "imagens": [
+      "tela"
+    ],
+    "mudancas": [],
+    "erros": [
+      "[pt] funcionalidades[1]: imagem `laudo` não passada ao Landing",
+      "[en] funcionalidades[1]: imagem `laudo` não passada ao Landing"
+    ]
+  },
+  {
+    "nome": "icone e imagem juntos",
+    "mudancas": [
+      {
+        "em": "pt.funcionalidades.0.icone",
+        "valor": "receipt"
+      },
+      {
+        "em": "en.funcionalidades.0.icone",
+        "valor": "receipt"
+      }
+    ],
+    "erros": [
+      "[pt] funcionalidades[0]: `icone` e `imagem` juntos",
+      "[en] funcionalidades[0]: `icone` e `imagem` juntos"
+    ]
+  },
+  {
+    "nome": "imagemTipo sem imagem",
+    "mudancas": [
+      {
+        "em": "pt.funcionalidades.2.imagemTipo",
+        "valor": "documento"
+      },
+      {
+        "em": "en.funcionalidades.2.imagemTipo",
+        "valor": "documento"
+      }
+    ],
+    "erros": [
+      "[pt] funcionalidades[2]: `imagemTipo` sem imagem",
+      "[en] funcionalidades[2]: `imagemTipo` sem imagem"
+    ]
+  },
+  {
+    "nome": "uma prova só",
+    "mudancas": [
+      {
+        "em": "pt.prova.1",
+        "apaga": true
+      },
+      {
+        "em": "en.prova.1",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[pt] prova: 1 (2 a 4)",
+      "[en] prova: 1 (2 a 4)"
+    ]
+  },
+  {
+    "nome": "linha principal fora da tabela",
+    "mudancas": [
+      {
+        "em": "pt.planos.comparacao.principais",
+        "valor": [
+          2
+        ]
+      },
+      {
+        "em": "en.planos.comparacao.principais",
+        "valor": [
+          2
+        ]
+      }
+    ],
+    "erros": [
+      "[pt] planos.comparacao.principais: índice repetido ou fora de 0..1",
+      "[en] planos.comparacao.principais: índice repetido ou fora de 0..1"
+    ]
+  },
+  {
+    "nome": "linha principal repetida",
+    "mudancas": [
+      {
+        "em": "pt.planos.comparacao.principais",
+        "valor": [
+          0,
+          0
+        ]
+      },
+      {
+        "em": "en.planos.comparacao.principais",
+        "valor": [
+          0,
+          0
+        ]
+      }
+    ],
+    "erros": [
+      "[pt] planos.comparacao.principais: índice repetido ou fora de 0..1",
+      "[en] planos.comparacao.principais: índice repetido ou fora de 0..1"
+    ]
+  },
+  {
+    "nome": "bloco só no pt",
+    "mudancas": [
+      {
+        "em": "en.aviso",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "icone divergente",
+    "mudancas": [
+      {
+        "em": "en.funcionalidades.2.icone",
+        "valor": "cloud"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "hero.kicker só no pt",
+    "mudancas": [
+      {
+        "em": "en.hero.kicker",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "hero.meta só no en",
+    "mudancas": [
+      {
+        "em": "en.hero.meta",
+        "valor": "x"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "imagem divergente (chaves trocadas no en)",
+    "mudancas": [
+      {
+        "em": "en.funcionalidades.0.imagem",
+        "valor": "laudo"
+      },
+      {
+        "em": "en.funcionalidades.1.imagem",
+        "valor": "tela"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "imagemTipo divergente",
+    "mudancas": [
+      {
+        "em": "en.funcionalidades.1.imagemTipo",
+        "valor": "imagem"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "prova a mais no en",
+    "mudancas": [
+      {
+        "em": "en.prova.2",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "5 provas",
+    "mudancas": [
+      {
+        "em": "pt.prova.2",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      },
+      {
+        "em": "pt.prova.3",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      },
+      {
+        "em": "pt.prova.4",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      },
+      {
+        "em": "en.prova.2",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      },
+      {
+        "em": "en.prova.3",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      },
+      {
+        "em": "en.prova.4",
+        "valor": {
+          "titulo": "x",
+          "texto": "y"
+        }
+      }
+    ],
+    "erros": [
+      "[pt] prova: 5 (2 a 4)",
+      "[en] prova: 5 (2 a 4)"
+    ]
+  },
+  {
+    "nome": "planos.tipo divergente",
+    "mudancas": [
+      {
+        "em": "en.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          },
+          "nota": {
+            "texto": "Note",
+            "selo": "18",
+            "termos": "lottoexpert-terms.html"
+          }
+        }
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "planos.nota.selo só no pt",
+    "mudancas": [
+      {
+        "em": "en.planos.nota.selo",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "niveis.destaque divergente",
+    "mudancas": [
+      {
+        "em": "en.planos.niveis.1.destaque",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "comparacao.linhas a mais no en",
+    "mudancas": [
+      {
+        "em": "en.planos.comparacao.linhas.2",
+        "valor": [
+          "x",
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "planos grátis: item a mais no en",
+    "mudancas": [
+      {
+        "em": "pt.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos.gratis.itens.1",
+        "valor": "x"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "planos Pro: item a mais no en",
+    "mudancas": [
+      {
+        "em": "pt.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos.pro.itens.1",
+        "valor": {
+          "nome": "x",
+          "descricao": "y"
+        }
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "planos Pro: nota só no en",
+    "mudancas": [
+      {
+        "em": "pt.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos",
+        "valor": {
+          "lead": "x",
+          "tipo": "gratis-pro",
+          "gratis": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              "c"
+            ]
+          },
+          "pro": {
+            "titulo": "a",
+            "sub": "b",
+            "itens": [
+              {
+                "nome": "a",
+                "descricao": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "em": "en.planos.pro.nota",
+        "valor": "x"
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  },
+  {
+    "nome": "linha principal negativa",
+    "mudancas": [
+      {
+        "em": "pt.planos.comparacao.principais",
+        "valor": [
+          -1
+        ]
+      },
+      {
+        "em": "en.planos.comparacao.principais",
+        "valor": [
+          -1
+        ]
+      }
+    ],
+    "erros": [
+      "[pt] planos.comparacao.principais: índice repetido ou fora de 0..1",
+      "[en] planos.comparacao.principais: índice repetido ou fora de 0..1"
+    ]
+  },
+  {
+    "nome": "linha principal não inteira",
+    "mudancas": [
+      {
+        "em": "pt.planos.comparacao.principais",
+        "valor": [
+          0.5
+        ]
+      },
+      {
+        "em": "en.planos.comparacao.principais",
+        "valor": [
+          0.5
+        ]
+      }
+    ],
+    "erros": [
+      "[pt] planos.comparacao.principais: índice repetido ou fora de 0..1",
+      "[en] planos.comparacao.principais: índice repetido ou fora de 0..1"
+    ]
+  },
+  {
+    "nome": "en antes de pt: a base do espelho é pt",
+    "ordem": [
+      "en",
+      "pt"
+    ],
+    "mudancas": [
+      {
+        "em": "en.faq.1",
+        "apaga": true
+      }
+    ],
+    "erros": [
+      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
+    ]
+  }
+]

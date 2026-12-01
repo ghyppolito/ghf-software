@@ -17,8 +17,7 @@ sai de `src/pages/` (`tools/check_site.py` §7). Nav, footer e config mudam só 
 | `package.json` / `package-lock.json` | Astro, `@astrojs/markdown-satteri`, Tailwind 4.3.5 e `@tailwindcss/vite` 4.3.5, html-validate, lighthouse; Node 22.23.5 |
 | `astro.config.mjs` | `build.format: 'preserve'` (cada rota sai como `x.html`, igual às URLs contratuais), fonte Inter local pela API `fonts`, Sätteri com os plugins de `src/markdown/legal.mjs`, Tailwind pelo plugin do Vite (`vite.plugins`) e o piso de navegador no `cssTarget` (Safari 16.4, Chrome 111, Firefox 128; ADR-008 §4) |
 | `src/styles/global.css` | ponto de entrada do Tailwind 4 (`@import 'tailwindcss' source(none)` + `@source` só de `src/`, ADR-008 §3), CSS próprio sem cor literal, movimento reduzido, tipografia do texto legal |
-| `src/styles/tokens.css` | tokens do handoff em `@theme` (`GHF Kit v3`, D11): superfícies, texto, acento por app (`data-app` no `<html>` → `*-app-acc`), papel da legal, semânticos, raio, sombra, tipografia, Inter. Único arquivo com cor literal depois da fatia 10 do WP-10 |
-| `src/styles/legado.css` | até a fatia 10 do WP-10 (ADR-008 §5): temas `[data-tema]` (um por página), nomes `brand.*`/`amber.*`/`glow` do antigo `tailwind.config.mjs` em `@theme inline`, compatibilidade do preflight do v3 e o CSS próprio com cor literal das páginas antigas |
+| `src/styles/tokens.css` | tokens do handoff em `@theme` (`GHF Kit v3`, D11): superfícies, texto, acento por app (`data-app` no `<html>` → `*-app-acc`), papel da legal, semânticos, raio, sombra, tipografia, Inter. Único arquivo com cor literal |
 
 `npm run build` = `astro build --force`. A saída é `dist/`, que não é versionada.
 
@@ -64,7 +63,7 @@ prop `lang`.
 
 | Caminho | Papel |
 |---|---|
-| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `type`/`width`/`height` lidos dos bytes da imagem e `og:image:alt` = `twitter:image:alt` (sem a prop `og`, a imagem da marca), Inter local, slot de JSON-LD, tema da página; faixa `SugestaoIdioma` no fim do `<body>` |
+| `src/layouts/Base.astro` | `<head>` único: título, descrição, `canonical`, `hreflang` por língua da página + `x-default` (en se houver, senão pt), `og:*` com `type`/`width`/`height` lidos dos bytes da imagem e `og:image:alt` = `twitter:image:alt` (sem a prop `og`, a imagem da marca), Inter local, slot de JSON-LD, app da página em `data-app`; faixa `SugestaoIdioma` no fim do `<body>` |
 | `src/layouts/LegalLayout.astro` | hero e card das páginas legais |
 | `src/components/Nav.astro`, `src/components/Footer.astro` | nav e footer, iguais em todas as páginas — mudam só aqui |
 | `src/components/SeletorIdioma.astro` | só as línguas da página: link com 2, lista com 3+ |
@@ -137,9 +136,10 @@ redirecionamento (o Android App Links não segue redirect):
 | `tools/regras_i18n.py` + `tools/test_regras_i18n.py` | regras de i18n como funções puras, que o `tools/check_site.py` chama; testadas sobre `tools/fixtures/i18n/` |
 | `tools/regras_apps.py` + `tools/test_regras_apps.py` | leitura de `src/i18n/apps.ts` e as regras dos itens 20 (partição D12 da Home com a data de hoje, D31) e 21 (`atualizadoEm` contra a tag do repositório do app) do `check_site.py`, como funções puras; testadas sobre `tools/fixtures/apps/` |
 | `tools/test_sem_polyfill.mjs` (`npm run test:css`) | o plugin `src/styles/sem-polyfill.mjs` (ADR-008 §7) tira os polyfills sem perder seletor nem `@property`, sobre `tools/fixtures/sem-polyfill/` (CSS cru do Tailwind e saída esperada) e casos em linha |
+| `tools/test_landing.mjs` (`npm run test:landing`) | `exigeEspelho` de `src/i18n/landing.ts` (ADR-007): cada caso inválido de `tools/fixtures/landing/casos.json` falha pela mensagem dele (pergunta a menos no en, imagem sem `alt`, `pro` divergente, texto vazio, 5 destaques, chave de `imagens` sem consumidor, `icone` com `imagem`) e as 4 landings passam. Carrega o `.ts` pelo `runnerImport` do Vite, transitivo do Astro |
 | `tools/contrato.sha256` | convite, `public/.well-known/assetlinks.json`, `og:image` do convite e `CNAME` iguais ao publicado |
 | `tools/sync_legal.py` | o espelho legal está igual, atrás ou divergente do app (`--todos --check`) |
-| `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
+| `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) por página, com teto de total, de imagem e de CSS (`bytes_css`, soma do `transferSize` de `Stylesheet`), e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
 | `tools/gen_estado.py`, `tools/check_plano.py` | backlog (`.claude/context/ESTADO.md` gerado dos WPs) e consistência do plano |
 | html-validate (`.htmlvalidate.json`), lychee | HTML válido e links internos de `dist/` |
 
@@ -147,9 +147,9 @@ redirecionamento (o Android App Links não segue redirect):
 
 - `.github/workflows/pr.yml`, em todo PR e push para `develop`/`master`, três jobs:
   - `plano`: `gen_estado.py --check` e `tools/check_plano.py`;
-  - `site`: `npm ci`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
+  - `site`: `npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
     i18n e da lista de apps, contrato byte a byte, html-validate e lychee sobre `dist/`;
-  - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages).
+  - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages), com teto de bytes total, de imagem e de CSS por página.
 - `.github/workflows/deploy.yml`, em push para `master` (e à mão): build, `tools/check_site.py`,
   conferência do `public/.well-known/assetlinks.json` e do contrato byte a byte, e publicação de `dist/` no
   GitHub Pages em modo "GitHub Actions" (variável `PAGES_VIA_ACTIONS`).

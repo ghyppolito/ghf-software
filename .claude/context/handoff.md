@@ -3,23 +3,23 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2026-11-29, com a fatia 9 parcial de 2026-11-30.** Branch atual `feat/wp-10-fatia-9-scanner` (commits locais `83236c7` e `35cc95e`, sem push nem PR); o handoff base é de `chore/handoff-2026-11-29`. O PR #37 (integração → `develop`) segue aberto e **não se mescla antes do deploy único** (D13).
+**Sessão de 2026-11-29, com a fatia 9 parcial e a 10b técnica de 2026-11-30.** Branch atual `feat/wp-10-fatia-10b-limpeza` (nove commits, `be1be05` a `f1d3d2c`, sem push nem PR; nasceu de `5eef850`, o merge do PR #74); o handoff base é de `chore/handoff-2026-11-29`. O PR #37 (integração → `develop`) segue aberto e **não se mescla antes do deploy único** (D13).
 
 ## 1. Onde parei
 
 WP-20, WP-32 a WP-36 `done` e na integração, nada publicado (D13). WP-36: PR #72 em `80ce65d`, CI do #37 verde nos três jobs (run 46481732497). WP-35 (#70, `83efc7d`) e o WP-20 (imagens aprovadas a 360 px) fecharam em 2026-11-30; D37 decidida (#68).
 O usuário aprovou o alt do EclipseGo e deixou o mapa do TopoWalk como está. O WP-20 mesclado (#67) está em `6af1a45`.
-Primeiro da sequência: WP-10 (`doing`; scanner da fatia 9 entregue em 2026-11-30, falta a prestação de contas; ver seção 2).
+Primeiro da sequência: WP-10 (`doing`). Scanner da fatia 9 mesclado (#74, `5eef850`; CI do #37 nesse commit, run 46487916031, `success`) e **10b técnica entregue** na branch acima. Faltam a prestação de contas da fatia 9 (sorteio de 01/12) e o aceite final da 10b; ver seção 2.
 
 ## 2. Quebrado ou pela metade agora
 
 - **WP-36** `done`. Os dois achados novos são `nota`.
 - **WP-35** `done`. Achados novos: dois no WP-36 (resolvidos), cinco `nota`. O SVG do handoff (D37 a2) é `nota`, sem dono.
 - **Arte da prévia do convite (WP-29, D32 (3)) sem dono:** perguntado, sem resposta.
-- **WP-10 `doing`, fatia 9 parcial (não fecha):** scanner entregue em `83236c7`/`35cc95e` (recorte A do adkit `06-scan.png`, 1080×2214, exceção à D26 anotada; `bytes_imagem` 194534 autorizado; navegador "Está ok" na seção Funcionalidades a 360/768/1280). Verde no estado final: gen_estado, check_plano, build, `check_site` (28 páginas, 810 links), contrato, html-validate, unittest; `test:css` e Lighthouse em `83236c7`. **`lychee` e o CI não rodaram.**
-  - falta a prestação de contas: emulador `lotto-api34` (porta 5580), bolão #3093 lacrado, sorteio em 01/12. **Ninguém verificou que a tela aparece;** fica em cartão até lá. O #3092 está sorteado sem lacre (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`).
-  - falta `CAPTURAS-BARRA-GESTOS-01`; o `apps.ts` já está em `v2.07.00` (WP-33). Depois, a 10b. Ajuste futuro, sem WP: `POLE-TRACADO-INTERLAGOS-01`.
-  - achados novos: `LOTTO-BYTES-TOTAL-FOLGA-01` (a quarta captura deve estourar o `bytes_total`; WP-10) e `SCANNER-PNG-PESO-REPO-01` (aceito).
+- **WP-10 `doing`, não fecha:** 10b técnica entregue em 9 commits (`be1be05` a `f1d3d2c`, sem push nem PR): sai o legado do CSS, 78 ícones e o CSS órfãos, a lista de apps única (sem o quadrado de cor da 404), o ícone do EclipseGo nítido a 2x, `test:landing` no CI e `bytes_css` 13601 no orçamento. Verde no estado final `f1d3d2c`: gen_estado, check_plano, build, `check_site` (28 páginas, 810 links), contrato, html-validate, unittest, `test:css` 21, `test:landing` 40. **Lighthouse não foi repetido depois de `f1d3d2c`** (verde em `9c968a9`; `dist/` idêntico, segundo o `site-dev`). **`lychee` e o CI da branch não rodaram.**
+  - falta a prestação de contas da fatia 9: emulador `lotto-api34` (porta 5580), bolão #3093 lacrado, sorteio em 01/12. **Ninguém verificou que a tela aparece;** fica em cartão até lá. O #3092 está sorteado sem lacre (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`).
+  - falta o aceite final da 10b: checklist de navegador completo, tabela de contraste, Lighthouse de acessibilidade ≥ 95 em todas as páginas. Ajuste futuro, sem WP: `POLE-TRACADO-INTERLAGOS-01`.
+  - achados em aberto do WP-10: `LOTTO-BYTES-TOTAL-FOLGA-01` (a quarta captura deve estourar o `bytes_total`) e `TAILWIND-CONFIG-CITADO-01` (ampliado); `SCANNER-PNG-PESO-REPO-01` é `aceito`.
 - **Ambiente:** servidores e emulador 5580 desligados. `emulator-5582` (`pole-api36`) é de outra sessão: não mexer. No `lotto-api34` ficaram Premium de debug ligado e `sysui_demo_allowed` 1. `lychee` não está instalado localmente (o CI cobre). Lighthouse do WP-20 não foi repetido no `271c551` localmente; o CI do #37 o cobriu em `6af1a45`.
 - **Cuidados:** o merge local é barrado pela permissão (agente abre o PR, usuário mescla). PR direto para a integração, sem branches empilhadas (causou o #58). Não rode `npm ci` em worktree com `node_modules` em symlink. Em laço com `pgrep`, use `^python3 tools/lighthouse.py`.
 
@@ -32,14 +32,15 @@ Primeiro da sequência: WP-10 (`doing`; scanner da fatia 9 entregue em 2026-11-3
 - **WP-30:** foco por Tab nas 4 cores de acento; Ctrl+P de uma legal; hover do sumário das legais; `prefers-reduced-motion`; Safari e Firefox sem `animation-timeline`.
 - **Páginas novas (WP-26 a 28):** `/topowalk-terms.html`, `/eclipsego-terms.html`, `/poleposition-terms.html` (pt e `/en/`); `/topowalk-privacy.html` (16 seções); `/en/poleposition-privacy.html` seção 2; landings `/topowalk.html` e `/poleposition.html` a 360, 768 e 1280.
 - **Fatia 9 (LottoExpert):** a seção Funcionalidades com o scanner está aprovada ("Está ok", 2026-11-30, `/lottoexpert.html` e `/en/` a 360/768/1280). Não aprovado ainda, a 360/768/1280: recorte do hero, CTA da Play acima da dobra a 1280×720, tabela a 360 rolando com foco, selo 18, FAQ, contraste do violeta.
+- **10b técnica (WP-10):** a 404 e o ícone do EclipseGo a 2x estão aprovados ("Está ok", 2026-11-30). Resto do checklist da 10b: ver o WP-10, "Falta para fechar".
 - **Fatias 3, 4, 5, 6 e 10a do WP-10:** checklists nos blocos "Estado" de `wps/WP-10-*.md` (legais, 404, FAQ do EclipseGo, Home a 1024, Rich Results Test em `/` e `/eclipsego.html`). Safari pelo iPhone (`-b 0.0.0.0`).
 - **Herdados:** seletor com 3+ línguas (WP-16); Search Console e cards no deploy único (WP-11, WP-21); 404 em `/x/y` só no Pages; WP-23 depois do deploy.
 
 ## 4. Próxima ação
 
-**Do agente:** depois do sorteio de 01/12, capturar a prestação de contas no `lotto-api34` (#3093) e verificar que a tela aparece; `CAPTURAS-BARRA-GESTOS-01`; fechar a fatia 9; depois a 10b. Decidir com o usuário a folga do `bytes_total`. A sequência começa no WP-10, `doing`.
+**Do agente:** depois do sorteio de 01/12, capturar a prestação de contas no `lotto-api34` (#3093) e verificar que a tela aparece; fechar a fatia 9; depois o aceite final da 10b (contraste, a11y ≥ 95, `lychee`, CI, Lighthouse repetido em `f1d3d2c` ou depois). Decidir com o usuário a folga do `bytes_total`. A sequência começa no WP-10, `doing`.
 
-**Do usuário, em ordem de impacto no prazo:**
+**Do usuário, em ordem de impacto no prazo** (abrir o PR da branch da 10b para a integração, ou pedir que o agente abra, é dele):
 1. dizer quem faz a arte da prévia do convite (WP-29);
 2. confirmar que a versão do LottoExpert que libera o deploy único está na produção da Play (a D13 fala da 2.06.00; o app está na 2.07.02, e isso não foi verificado na Play) e autorizar a folga do `bytes_total` de `/lottoexpert.html` se a quarta captura estourar;
 3. correções nos apps (achados `nota`): TopoWalk (furos de camada no mapa, nome da exclusão, PDF com título colado, `help_a1`/`help_a15`, termos sem data nova); Pole (Maps legacy http, rótulos mistos, pista aberta, título da análise, política sem data nova, "Hyppolito" sem acento nos termos: rodar `/legal poleposition` de novo);
@@ -79,4 +80,4 @@ Documentação e merges (formato: hash, pais, assunto; o #44 é o merge de volta
 
 ## 7. Escrituração
 
-Triagem de `achados-novos.md`: nenhum em `triagem`; `LOTTO-BYTES-TOTAL-FOLGA-01` → WP-10 e `SCANNER-PNG-PESO-REPO-01` → `aceito` (usuário, 2026-11-30); `camera` entrou em `HOME-ICONES-ORFAOS-01` e `LANDING-ESPELHO-SEM-TESTE-01` foi ampliado (chave de `imagens` sem consumidor, `icone` com `imagem`); os dois novos do WP-36 são `nota` (symlink quebrado e basename na §22; `.css` não UTF-8 em `_astro/`); os sete do WP-35 têm destino (dois WP-36, já `resolvido`, cinco `nota`). O `WP-20` registra o merge, o CI e o fechamento.
+Triagem de `achados-novos.md` (2026-11-30, 10b técnica): nenhum em `triagem`; os seis do `site-qa` e do `site-dev` têm destino (cinco na fatia 10b-9 do WP-10, antes do aceite final; `TEST-LANDING-VITE-TRANSITIVO-01` é `nota`): `FONTES-PUBLICIDADE-LOTTO-SEM-LANDING-01`, `LANDING-FORMA-MUTACOES-VIVAS-01`, `CHECK-17E-CAIXAS-LEGAIS-SEM-COBRANCA-01`, `LEGALLAYOUT-COMENTARIO-5-PAGINAS-01`, `VERIFY-SEM-TESTES-NOVOS-01`, `TEST-LANDING-VITE-TRANSITIVO-01`. Ampliados: `TAILWIND-CONFIG-CITADO-01` (WP-10) e `FAVICON-COPIA-SEM-REGRA-01` (`nota`). `resolvido`: dez achados da 10b (lista no WP-10, "Estado da 10b técnica"). `aceito` pelo usuário: `CSS-BUNDLE-NOME-FOOTER-01`, `PRIV-NOME-ACESSIVEL-ORDEM-01`. `nota`: `LITERAIS-SEM-TOKEN-HOME-01` (restam 53 literais), `PUBLIC-POLE-ORFAOS-01` (só depois do deploy único). Antes: `LOTTO-BYTES-TOTAL-FOLGA-01` → WP-10, `SCANNER-PNG-PESO-REPO-01` → `aceito`; os dois do WP-36 e os do WP-35 têm destino.

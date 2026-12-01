@@ -119,6 +119,7 @@ python3 tools/check_site.py                                   # sobre dist/ (= -
 (cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite e CNAME iguais ao publicado (D13)
 python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py  # regras de i18n (ADR-007) e da lista de apps (D12, D31) sobre tools/fixtures/
 npm run test:css                                              # plugin src/styles/sem-polyfill.mjs (ADR-008 §7) sobre tools/fixtures/sem-polyfill/
+npm run test:landing                                          # `exigeEspelho` de src/i18n/landing.ts (ADR-007) sobre tools/fixtures/landing/ e as 4 landings
 python3 tools/gen_estado.py && python3 tools/check_plano.py   # backlog: regenerar e verificar
 python3 -m http.server 8080 -d dist                           # servir dist/ para inspeção (Claude in Chrome ou usuário)
 python3 tools/sync_legal.py --todos --check                    # o site está atrás do app? igual / atrás / à frente-divergente / origem ausente
@@ -131,7 +132,7 @@ python3 tools/lighthouse.py                                   # orçamento de by
 ```
 
 `.github/workflows/pr.yml` roda em todo PR e push para `develop`/`master`, em três jobs: `plano`
-(`gen_estado.py --check`, `check_plano.py`), `site` (`npm ci`, `npm run build`,
+(`gen_estado.py --check`, `check_plano.py`), `site` (`npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`,
 `check_site.py --raiz dist`, unittest das regras de i18n e da lista de apps, contrato byte a byte,
 html-validate e lychee sobre `dist/`) e `lighthouse` (build e `tools/lighthouse.py --raiz dist` contra
 `tools/orcamento-lighthouse.json`). `.github/workflows/deploy.yml` roda em push para `master` (e à
@@ -146,5 +147,5 @@ mão): build, `check_site.py --raiz dist`, contrato byte a byte e publicação d
 | Texto legal de um app | repositório do app, `docs/PRIVACY_POLICY.md` / `TERMS_OF_SERVICE.md` |
 | Copy de produto | `../lotto-expert/docs/ASO_METADATA.md`, `docs/<APP>_README.md` |
 | Dicionário i18n de uma página | `src/i18n/` (`ui.ts` nav/footer, `<pagina>.ts`, `legal.ts` hero e `<head>` das legais) |
-| Cores e fonte da marca | `src/styles/tokens.css` (`@theme` do Tailwind 4: tokens do handoff, acento por app via `data-app`, papel da legal, Inter; ADR-008); até a fatia 10 do WP-10, os nomes antigos `brand.*` e os temas `[data-tema]` ficam em `src/styles/legado.css` |
+| Cores e fonte da marca | `src/styles/tokens.css` (`@theme` do Tailwind 4: tokens do handoff, acento por app via `data-app`, papel da legal, Inter; ADR-008) |
 | Deep link do bolão | `public/lotto-expert/sweepstake-invite/lottoexpert-invite.html`; formato é do app (ADR-006 lá) |

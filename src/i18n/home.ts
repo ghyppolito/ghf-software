@@ -1,7 +1,7 @@
 // Textos da home (index.html), pt e en (WP-10, fatia 6; D30). Origem de cada frase (D25):
 // - `since_2004` e `about_p1Html`: o dicionário já publicado,
 //   transportado da index.html antiga no WP-08 (fatia 1), sem retradução.
-// - `hero_title`: o `hero_titleHtml` publicado sem a marcação (sem o `text-gradient` e o `<br>`; D30 (1)).
+// - `hero_title`: o `hero_titleHtml` publicado sem a marcação (sem o gradiente e o `<br>`; D30 (1)).
 // - `apps_titulo`, `atualizado`, `todos_apps` e `sobre_titulo`: `apps`, `updated`, `allApps` e
 //   `about` de `content/i18n.js` do handoff (rótulos de interface).
 // - `selo_publicado`, `play_curto` e `play_rotulo`: rótulos de `Home.dc.html:30,32,87` ("Publicado",

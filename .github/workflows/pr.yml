@@ -68,6 +68,9 @@ jobs:
       - name: Plugin sem-polyfill (ADR-008 §7)
         run: npm run test:css
 
+      - name: Espelho das landings (exigeEspelho, ADR-007)
+        run: npm run test:landing
+
       - name: Build (Astro → dist/)
         env:
           ASTRO_TELEMETRY_DISABLED: 1

@@ -11,7 +11,7 @@ Regras (veredito do WP-12 §7):
   erro  — acessibilidade, boas práticas e SEO < 0,90 (onde `seo: false`, a 404, que é `noindex`
           de propósito, a nota não conta, mas nenhuma auditoria de SEO além de `is-crawlable` pode
           reprovar); performance < 0,85; LCP > 3,0 s; CLS > 0,1; requisição a outra origem em
-          qualquer run; bytes totais ou bytes de imagem acima do orçamento da página
+          qualquer run; bytes totais, de imagem ou de CSS acima do orçamento da página
   aviso — performance < 0,90; LCP > 2,5 s
   erro  — documento, CSS ou JS da origem local com mais de 1 KB transferido sem compressão
           (`transferSize` >= `resourceSize`): "lab sem compressão", em qualquer run, também com
@@ -20,7 +20,8 @@ A folga entre erro e aviso é a variação do runner (até 10 pontos nas página
 terceiros não variam entre runs: são eles que pegam a regressão de verdade.
 
 O orçamento em bytes conta o transferido (`transferSize`, comprimido como o Pages entrega) e é o
-medido com gzip na recalibração do WP-32 + 20%. Mudou uma página de propósito?
+medido com gzip na recalibração do WP-32 + 20% (`bytes_css`: medido na fatia 10b do WP-10 + 20%;
+soma dos recursos `Stylesheet`). Mudou uma página de propósito?
 `--medir` imprime os bytes de cada uma; o novo número entra no JSON no mesmo PR.
 
 Uso: python3 tools/lighthouse.py [--raiz dist] [--runs 3] [--medir]
@@ -159,13 +160,14 @@ with tempfile.TemporaryDirectory() as tmp:
         reqs = a["network-requests"]["details"]["items"]
         total = sum(r.get("transferSize", 0) for r in reqs)
         imagem = sum(r.get("transferSize", 0) for r in reqs if r.get("resourceType") == "Image")
+        css = sum(r.get("transferSize", 0) for r in reqs if r.get("resourceType") == "Stylesheet")
         lcp = a["largest-contentful-paint"]["numericValue"]
         cls = a["cumulative-layout-shift"]["numericValue"]
         cats = {c: nota(m, c) for c in ("performance", "accessibility", "best-practices", "seo")}
         linhas.append(f"{caminho:28} perf {cats['performance']*100:3.0f} ({min(perfs)*100:.0f}–{max(perfs)*100:.0f})"
                       f" · a11y {cats['accessibility']*100:3.0f} · bp {cats['best-practices']*100:3.0f}"
                       f" · seo {cats['seo']*100:3.0f} · LCP {lcp/1000:.2f} s · CLS {cls:.3f}"
-                      f" · {total/1024:.0f} KB (img {imagem/1024:.0f} KB)")
+                      f" · {total/1024:.0f} KB (img {imagem/1024:.0f} KB, css {css} bytes)")
 
         if not pagina.get("seo", True):
             reprovadas = sorted(ref["id"] for ref in m["categories"]["seo"]["auditRefs"]
@@ -207,9 +209,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 erros.append(f"{caminho}: {total} bytes no total > orçamento {pagina['bytes_total']}")
             if imagem > pagina["bytes_imagem"]:
                 erros.append(f"{caminho}: {imagem} bytes de imagem > orçamento {pagina['bytes_imagem']}")
+            if css > pagina["bytes_css"]:
+                erros.append(f"{caminho}: {css} bytes de CSS > orçamento {pagina['bytes_css']}")
         else:
-            linhas.append(f"{'':28} medido: bytes_total {total} · bytes_imagem {imagem}"
-                          f" (+20%: {round(total*1.2)} · {round(imagem*1.2)})")
+            linhas.append(f"{'':28} medido: bytes_total {total} · bytes_imagem {imagem} · bytes_css {css}"
+                          f" (+20%: {round(total*1.2)} · {round(imagem*1.2)} · {round(css*1.2)})")
 
 servidor.shutdown()
 print(f"Lighthouse {runs}× por página, mediana pela performance, {origem} servindo {raiz}/\n")

@@ -10,20 +10,24 @@ decisoes: [D4, D11, D12, D24, D25, D26, D27, D29, D30, D31]
 tamanho: L
 risco: medio
 visual: true
-branch: feat/wp-10-fatia-10a-aceite-parcial
+branch: feat/wp-10-fatia-10b-limpeza
 ---
 
 # WP-10 — A home e as landings de app seguem o sistema visual do handoff
 
 **Depende de:** WP-06 (handoff), WP-08 (componentes únicos) · **Achados roteados:** ECLIPSE-ICONE-OFFLINE-01 (ícone do card "offline" do EclipseGo, D21), POLE-PRINTS-2X-01 (do WP-12) · o WP-19 (rodada 3) está `done` e não segura mais as landings
 
-**Estado (2026-11-30):** fatias 7 e 8 entregues; fatia 9 **parcial** (scanner entregue, branch `feat/wp-10-fatia-9-scanner`, commits locais `83236c7` e `35cc95e`, sem push nem PR). `doing`, não `blocked`. Falta: prestação de contas (abaixo), `CAPTURAS-BARRA-GESTOS-01` e `apps.ts` (já em `v2.07.00` pelo WP-33), e depois a 10b. A fatia 9 não fecha.
+**Estado (2026-11-30):** fatias 7 e 8 entregues; fatia 9 **parcial** (scanner mesclado pelo PR #74 em `5eef850`; o CI do #37 nesse commit, run 46487916031, terminou `success`). **10b técnica entregue** na branch `feat/wp-10-fatia-10b-limpeza` (9 commits, `be1be05` a `f1d3d2c`, sem push nem PR; ver "Estado da 10b técnica"). `doing`, não `blocked`. Falta: prestação de contas da fatia 9 (abaixo; `apps.ts` já está em `v2.07.00` pelo WP-33, e `CAPTURAS-BARRA-GESTOS-01` está aceito) e o aceite final da 10b (checklist de navegador completo, tabela de contraste, Lighthouse de acessibilidade ≥ 95 em todas as páginas). Não há `done`.
 
 **Capturas da fatia 9 (2026-11-29/30, usuário):** scanner e prestação de contas vêm do adkit e do emulador.
 - **Scanner (entregue em 2026-11-30):** `../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png` (commit `2ce307f` do adkit, 2.07.02, tema claro), celular do dono com volante neutro impresso, sem marca da Caixa (nem emulador, nem bilhete real). Recorte A: left 0, top 126, 1080×2214, sem barra de status nem de gestos. O recorte é exceção à D26 ("só redimensiona e converte"), registrada como nota na D26 sem reabri-la. Alt pt aprovado; alt en com "game" em vez de "ticket", como aprovado. Andamento escolhido: "Scanner agora, resto depois".
 - **Orçamento:** `bytes_imagem` de `/lottoexpert.html` 159366 → 194534 (medido 162112 + 20 %), autorizado. Lighthouse em `83236c7`: "orçamento cumprido", página 222 KB, img 158 KB, perf 100, LCP 1,80 s. `bytes_total` tem só 15–20 KB de folga (achado novo, abaixo).
 - **Navegador:** `/lottoexpert.html` e `/en/lottoexpert.html` a 360, 768 e 1280, seção Funcionalidades: "Está ok". Aprova a seção com o scanner, não o checklist inteiro da fatia 9 (`handoff.md` §3).
 - **Prestação de contas (falta):** emulador `lotto-api34`, cópia #3093 lacrada, que sorteia em 01/12 (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`). Ninguém verificou que a tela aparece; fica em cartão até lá.
+
+**Ordem adiantada (2026-11-30, usuário):** a parte técnica da 10b andou antes do fim da fatia 9 e está entregue; ver "Plano da 10b (parte técnica)" e "Estado da 10b técnica". O aceite final e o `done` ficam depois da 9 (nota na D29, sem reabri-la).
+
+**Respostas do usuário (2026-11-30, sem motivo atribuído):** `CAPTURAS-BARRA-GESTOS-01` aceito (deixa de ser pendência da fatia 9); `HERO-H1-SEM-PALAVRA-CHAVE-01` aceito, título mantido; `LANDING-TOPO-PLANOS-SEM-TERMOS-01` aceito, "deixar só no rodapé" (fato: o link dos termos já está no rodapé da landing do TopoWalk); `ICONE-ECLIPSE-48PX-01`: derivar de `eclipse-go.png`, sem ampliar, com aprovação visual antes de entrar (10b-6).
 
 **Retomada (2026-11-24):** o WP-30 está `done`. Retomar depois do WP-32: fatias 7 (TopoWalk), 8 (Pole Position), 9 (capturas do scanner e da prestação de contas do LottoExpert) e 10b, já na direção do WP-30 (`design/REVISAO-VISUAL.md` §7). A fatia 9 fica parcial na `feat/wp-10-fatia-9-lottoexpert`. A 10b recebe `LEGAL-VOLTAR-BORDA-CASCA-01` e `ICONE-ECLIPSE-48PX-01`; a 7, `TOPOWALK-SELO-CONTRASTE-01`.
 
@@ -422,7 +426,7 @@ prova é o checklist de navegador.
    - Capturas `hero`, `fechamento` e `bolao` 1080x1920 da 2.06.00 em demo mode. Removidos: mockup, `lottoexpert.png` e os 9 logos.
    - Orçamento Lighthouse de `/lottoexpert.html` (325778 / 144680) autorizado. Medido: perf 98, a11y 100, bp 100, seo 100, LCP 2,25 s.
    - Prova: build, `check_site.py` (raiz e `dist`), contrato, html-validate, unittest 42 OK, `test:css` 21 pass. `lychee` não rodou localmente (CI cobre).
-   **Falta para fechar a fatia 9 (atualizado em 2026-11-30):** o scanner já entrou (ver "Capturas da fatia 9" no alto). Faltam a prestação de contas (emulador `lotto-api34`, bolão #3093, sorteio de 01/12; a tela ainda não foi verificada), `CAPTURAS-BARRA-GESTOS-01` e o `apps.ts`, já em `v2.07.00` (WP-33). Depois: 10b.
+   **Falta para fechar a fatia 9 (atualizado em 2026-11-30):** o scanner já entrou (ver "Capturas da fatia 9" no alto). Faltam a prestação de contas (emulador `lotto-api34`, bolão #3093, sorteio de 01/12; a tela ainda não foi verificada) e o `apps.ts`, já em `v2.07.00` (WP-33). Depois: 10b.
 10. A fatia 10 se divide em 10a e 10b (D29, complemento de 2026-11-22). As duas ficam numa
     posição diferente da ordem: a 10a vem logo depois da 6, a 10b é a última.
 
@@ -519,8 +523,122 @@ prova é o checklist de navegador.
     `FUNC-SEM-IMAGEM-METADE-VAZIA-01` se o WP-20 não o cobrir.
     **Revisão final no site real (do WP-19, decisão do usuário em 2026-11-22):** TopoWalk em russo a 360 (se a língua existir no site até lá); home, landing e legal a 768; faixa de sugestão de idioma (fecha e não volta na sessão); foco visível em "Ver todas" e nos sociais do rodapé; selo "Publicado" distinto do verde do Pole Position.
 
+#### Plano da 10b (parte técnica) — `site-arquiteto`, 2026-11-30
+
+**Veredito: aprovado**, risco médio. Não toca URL contratual, deploy, stack nem texto legal. Nenhum ADR novo: aplica
+o ADR-008 §5. Base medida: `5eef850`, em cópias fora do repositório (`diff` do CSS, 27 páginas, Chrome headless).
+
+**Inventário.**
+- `data-tema`: só `Base.astro` (prop `tema`, atributo no `<html>`) e 7 chamadas `tema="ghf"` (`404.astro`,
+  `LegalLayout.astro` e `Pagina{Home,TopoWalk,PolePosition,EclipseGo,LottoExpert}.astro`). Nenhuma página usa outro tema.
+- `brand-*`, `amber-*`, `shadow-glow*`, `glass-panel`, `text-gradient*`, `bg-grid-pattern`, `bg-tech-grid`,
+  `mockup-frame`, `#navbar.scrolled`: nenhum consumidor. O `brand-*` que sobra em `src/` é comentário
+  (`PaginaTopoWalk`, `PaginaEclipseGo`, `PaginaPolePosition`, `Base`, `home.ts`, `sem-polyfill.mjs`). O comentário
+  de `sem-polyfill.mjs` gera a classe morta `.bg-brand-primary\/20`, porque o Tailwind varre `src/`.
+- `global.css`: sem consumidor `.animate-float|fade-in-down|fade-in-up|spin-slow`, os 4 `@keyframes`, `.reveal.active`
+  e `#navbar`. Continuam `.icone`, `revela`, `orn-entra`, o movimento reduzido e o texto legal.
+- `check_site.py`: o §15 e o §22 não dependem de nome do legado. A regra (e) do §17 (linhas 1761-1776) procura
+  `[data-tema='<página>'] [id='secao-…']` em `global.css`, onde o seletor é `[data-doc='…']` desde a fatia 3: a regra
+  não casa com nada. A 10b-1 a faz ler `data-doc`.
+- CSS: 59,7 KB → 55,97 KB (gzip -9: 12 036 → 10 998 B) sem o legado e sem o CSS morto.
+
+**Efeito visual da saída do legado** (antes e depois, 12 páginas pt e en × 360, 768 e 1280, movimento reduzido, `details`
+abertos): captura idêntica em 35 de 36. A que diferiu (`/` a 1280) é ruído: a repetição deu igual, e o mesmo `dist/`
+contra si mesmo também diferiu numa das repetições. Estilo computado:
+- muda `cursor` dos botões (`pointer` → `default`): a captura não mostra; a regra vai para `global.css` (10b-1);
+- muda a cor de borda do `<hr>` legal, que tem `hidden`; nenhum elemento visível tem borda sem cor;
+- `body`: as classes do `Base` já dão fundo e texto.
+Cor da seta do FAQ (`path`) difere por transição no momento da leitura, não por regra.
+
+**Subfatias** (um commit cada, nesta ordem; PRs para `feat/wp-08-layout-unico`). Fora de todas: `public/`,
+`tools/contrato.sha256`, `deploy.yml`, `src/content/legal/`, copy. **Critério comum:** `npm run build`,
+`check_site.py` (dist), contrato byte a byte, unittests, `npm run test:css`, html-validate e `lighthouse.py` verdes.
+**Prova visual comum** (onde o `dist/` não é idêntico): `node` com `puppeteer-core` (já no lockfile pelo Lighthouse),
+script fora do repositório, as 26 rotas pt e en a 360, 768 e 1280 com movimento reduzido; captura que diferir repete
+3 vezes contra si mesma antes de contar como mudança; mais o `cursor` e as bordas computados.
+
+- **10b-1. Sai a camada de legado.** Arquivos: `src/styles/legado.css` (apagado), `global.css` (`@import`, comentários e
+  o bloco `@layer base` com `button:not(:disabled), [role='button']:not(:disabled) { cursor: pointer }`), `tokens.css`
+  (comentário), `Base.astro` (prop `tema`, `data-tema`, comentários), `LegalLayout.astro`, `404.astro`, as 5 `Pagina*`
+  (linha `tema=`, comentários `brand-*`), `home.ts` (comentário), `sem-polyfill.mjs` (só comentários),
+  `tools/fixtures/sem-polyfill/*` (regenerada), `tools/check_site.py` (§17 (e)), `docs/ARQUITETURA.md:20-21`.
+  Absorve `LEGADO-TEMA-LOTTOEXPERT-ORFAO-01`.
+  Critérios: `grep -rnE "data-tema|legado|brand-(base|surface|primary|secondary|accent)|glass-panel|text-gradient" src/ | grep -v src/content/legal`
+  vazio (a palavra "legado" aparece em texto legal copiado do app: "Migração do Pro legado" em `topowalk-privacy.pt.md`); `grep -c data-tema` zero em `dist/`; o grep de cor literal do WP vazio (inclui os comentários de
+  `sem-polyfill.mjs:12,15`, que hoje casam); mutação: `[id='secao-9-2']` → `[id='secao-99']` em `global.css` reprova no
+  §17. Prova visual comum, sem diferença além do `<hr>` oculto; `cursor: pointer` nos 2 tipos de botão.
+- **10b-2. Ícones e CSS órfãos** (`HOME-ICONES-ORFAOS-01`). Arquivos: `src/icons/fa/**`, `Icon.astro`, `global.css`,
+  `tools/fixtures/sem-polyfill/*`, o aviso de licença se citar `brands/`. Saem **64** de `solid/` (não 62: o grep sem
+  tirar comentário conta nome citado em comentário) e os **14** de `brands/`, `camera.svg` incluso. Ficam 11: `arrow-left`,
+  `calendar-days`, `check` (só `SeletorIdioma`, ramo não renderizado hoje), `chevron-down`, `cloud`, `gauge-high`,
+  `location-crosshairs`, `microchip` (em uso em `iconesAreas`; o achado o dava como órfão), `mobile-screen-button`,
+  `receipt`, `shield-halved`. Sem `brands/`, a prop `conjunto` sai; `titulo` sai se seguir sem consumidor. Sai o CSS morto
+  do inventário. `LICENSE.txt` fica.
+  Critérios: build passa (nome ausente falha o build); `dist/` igual ao da 10b-1, fora o CSS e o hash dele no HTML
+  (`diff -r` depois de normalizar o nome); `grep -E "animate-(float|fade-in|spin-slow)|\.reveal|#navbar"` vazio em `src/`.
+- **10b-3. Fonte única e guarda de copy.** `FAVICON-LITERAL-LEGAIS-01` (`favicon={apps.<app>.icone}` nas 8
+  `Pagina*{Privacy,Terms}.astro`), `FONTES-LOTTO-SEM-LANDING-01` (`PaginaLottoExpert.astro` e
+  `src/components/landing/*.astro` em `FONTES_LOTTO`, `check_site.py:389`, por glob que falha se vazio) e
+  `README-TERMOS-TOPO-ECLIPSE-01` (`README.md`: termos de TopoWalk, EclipseGo e também Pole Position).
+  Critérios: `dist/` **igual byte a byte** (`diff -r`); `grep -rn 'favicon="/assets' src/components` vazio; mutação:
+  "maximize" num comentário de `landing/Hero.astro` reprova e reverte; as 8 URLs legais do README existem em `dist/`.
+- **10b-4. Teste do espelho das landings** (`LANDING-ESPELHO-SEM-TESTE-01`). Arquivos: `tools/test_landing.mjs` e
+  `tools/fixtures/landing/*` (novos), `src/i18n/landing.ts` (acusar chave de `imagens` sem consumidor e item com `icone`
+  e `imagem`), `package.json` (`test:landing`), `.github/workflows/pr.yml` (uma linha, job `site`). Carrega o `.ts` com
+  `runnerImport` do `vite` 8.3.6 (transitiva do Astro, provado; sem dependência nova).
+  Critérios: um caso válido passa e cada inválido falha **pela mensagem dele** (pergunta a menos no en, imagem sem
+  `alt`, `pro` divergente, texto vazio, 5 destaques, imagem sem consumidor, `icone`+`imagem`); as 4 landings passam;
+  `dist/` igual byte a byte. Landing que hoje tenha `icone`+`imagem` para a subfatia e vai ao usuário.
+- **10b-5. Borda do "voltar" no papel** (`LEGAL-VOLTAR-BORDA-CASCA-01`). Arquivos: `tokens.css`
+  (`--color-paper-border-strong: var(--color-border-strong)`, mesmo valor, 4,45:1), `LegalLayout.astro:169`,
+  `tools/fixtures/sem-polyfill/*`. Critério: cor computada idêntica nas 16 legais; prova visual sem diferença. Outra cor
+  é decisão de design e fica fora.
+- **10b-6. Ícone do EclipseGo** (`ICONE-ECLIPSE-48PX-01`). **Só depois da aprovação visual do usuário.**
+  - Asset: `src/assets/img/eclipse-go-icone.png`, 442×442, cópia byte a byte de `public/assets/eclipse-go.png` (`cmp`).
+    A redução é do `astro:assets`, numa passada só; nada é ampliado (o maior uso é 112 px, Home 56 px 2x). O enquadramento
+    não muda: reduzir o 442 a 48 dá o favicon atual pixel a pixel (diferença zero).
+  - `icones-apps.ts`: o EclipseGo importa o arquivo novo. `LegalLayout.astro` troca o `import.meta.glob` por
+    `iconesApps[app]` e `densidades` fixa `[1, 2]`; `favicon` segue só para o `Base`.
+  - `apps.ts` não muda: `icone` (favicon de 48 px, `getImage` do `Base`) e `imagem` (JSON-LD, D37 d1) ficam.
+  - Nome diferente de propósito: o glob do `Base` procura o favicon por nome, e o WP-36 proíbe
+    `src/assets/img/eclipse-go.png`. A exigência do WP-35 de cópia de mesmo nome é do favicon (`ghf-logo-v1.png`) e não
+    se aplica. O §22 fica verde porque o ícone tem consumidor; se o perder, o original vai a `_astro/` e reprova.
+  - Arquivos: os três acima mais `docs/ARQUITETURA.md` se citar o glob; teto do orçamento só com autorização do usuário.
+  Critérios: em `_astro/` só os `.webp` de `eclipse-go-icone` e o `.png` de 48 px do favicon, este com o mesmo nome e
+  bytes; JSON-LD igual; mutação: `icones-apps.ts` de volta ao favicon, com o arquivo novo em `src/`, reprova no §22. Medido
+  em cópia: §22 e contrato verdes; 48 px 964 B, 96 px 2420 B (eram 974 B, só 1x), 112 px 3176 B; `bytes_imagem` de
+  `/eclipsego-privacy.html` fica perto do teto (10 393). Aprovação: antes e depois em 2x, `/`, `/404.html`,
+  `/eclipsego.html` e `/eclipsego-privacy.html`, 360, 768 e 1280, pt e en.
+- **10b-7. Lista de apps única** (`LISTAAPPS-VARIANTES-01`). Usuário decidiu em 2026-11-30: o quadrado de cor da 404 sai. Arquivos:
+  `ListaApps.astro`, `VerTodasApps.astro`, `404.astro`. Separador ` — ` (é `sr-only`), `bg-raised` no ícone,
+  `aria-labelledby`, prop `acimaDaDobra`. Muda a aparência da 404 (fundo do ícone do TopoWalk, que tem canto
+  transparente); a Home só com `GHF_HOJE`. Prova: captura antes e depois, pt e en, mais aprovação do usuário.
+- **10b-8. Teto de CSS** (`CSS-ORCAMENTO-BYTES-01`). Depois da última subfatia que muda CSS. Arquivos:
+  `tools/lighthouse.py` e `tools/orcamento-lighthouse.json` (`bytes_css`, soma do `transferSize` de
+  `resourceType == "Stylesheet"`, medido + 20 %, por página). Mutação: teto abaixo do medido reprova.
+
+- **10b-9. Achados da auditoria da 10b** (usuário, 2026-11-30; PR próprio, antes do aceite final):
+  `FONTES-PUBLICIDADE-LOTTO-SEM-LANDING-01`, `LANDING-FORMA-MUTACOES-VIVAS-01`, `CHECK-17E-CAIXAS-LEGAIS-SEM-COBRANCA-01`,
+  `LEGALLAYOUT-COMENTARIO-5-PAGINAS-01`, `VERIFY-SEM-TESTES-NOVOS-01` e `TAILWIND-CONFIG-CITADO-01` (o README e as
+  linhas falsas de `.claude/agents/site-dev.md`, `site-ux.md` e `site-seo-perf.md`, com autorização do usuário).
+
+**Ficam fora da 10b técnica:**
+- `CSS-BUNDLE-NOME-FOOTER-01`: nada depende do nome, e o `assetFileNames` mexeria no nome de todo arquivo de
+  `_astro/`. Proposta: `aceito`.
+- `LITERAIS-SEM-TOKEN-HOME-01`: os `clamp` do h1 e do h2 já viraram `--text-hero` e `--text-section` (WP-30). Restam 53
+  `text-[Npx]` (11 a 22 px) em componentes; virar token é decisão de design sem referência no handoff. Proposta: reduzir o
+  achado ao resto e deixar `nota`.
+- `PRIV-NOME-ACESSIVEL-ORDEM-01`: os dois cumprem WCAG 2.5.3; igualar muda o texto visível. Proposta: `aceito`.
+- `PUBLIC-POLE-ORFAOS-01`: confirmado, só depois do deploy único, junto de `PUBLIC-OG-ANTIGAS-ORFAS-01`. Sem
+  consumidor em `src/` e `tools/`, mas `poleposition.html` de `origin/master` (`15fca2f`) exibe as duas imagens. Proposta: `nota`.
+- O checklist do navegador, a tabela de contraste e a acessibilidade ≥ 95 em todas as páginas: depois da fatia 9.
+
+**Decisões do usuário (2026-11-30, questionário, sem motivos):** adiantar a 10b técnica; ícone do EclipseGo aprovado; quadrado de cor da 404 sai; `CLAUDE.md` editável (linha das cores e comando `test:landing`); destinos: `CSS-BUNDLE-NOME-FOOTER-01` e `PRIV-NOME-ACESSIVEL-ORDEM-01` `aceito`, `LITERAIS-SEM-TOKEN-HOME-01` (restam 53 literais) e `PUBLIC-POLE-ORFAOS-01` (só depois do deploy único) `nota`; teto `bytes_css` medido + 20 % (11334 → 13601); navegador da 404 e do ícone: "Está ok". As subfatias 10b-1 a 10b-5 não
+dependem de nenhuma delas.
+
 **Ordem** (replanejada pela D29 e pelo complemento dela de 2026-11-22): 1 → 2 → 3 → 4 → 5 → **6 →
-10a → 7 → 8 → 9 → 10b**. As fatias 1 a 5 estão feitas. A 6 (Home) não tem bloqueio de captura: os
+10a → 7 → 8 → 9 → 10b**; em 2026-11-30 a parte técnica da 10b foi adiantada para antes do fim da 9 (usuário), e o aceite
+final continua depois dela. As fatias 1 a 5 estão feitas. A 6 (Home) não tem bloqueio de captura: os
 cards de TopoWalk, Pole Position e LottoExpert leem `home.ts` e mudam quando as landings deles
 migrarem; o bloqueio dela continua sendo o texto do card do LottoExpert, se a fonte não tiver (D25).
 A 10a vem logo depois da 6 e fecha o que não depende das landings em evolução. As fatias 7 a 9 usam
@@ -538,6 +656,36 @@ do WP-20 (D16); `LOGO-ANO-E-FUNDO-ESCURO-01` foi para o WP-20 e não bloqueia o 
 
 **Respostas do usuário (2026-11-21, "Segue o recomendado").** As seis perguntas do veredito ficam na
 opção (A): 1 D24, 2 D25, 3 D26, 4 D27, 5 logo (acima), 6 convite no WP-24.
+
+#### Estado da 10b técnica (2026-11-30) — `site-docs`
+
+Branch `feat/wp-10-fatia-10b-limpeza`, nove commits, sem push nem PR. Entregue; **não é o aceite final** da 10b.
+
+| Subfatia | Commit | Estado |
+|---|---|---|
+| 10b-1 sai a camada de legado | `be1be05` | entregue; `legado.css`, `data-tema` e `brand.*` fora; §17 (e) volta a acusar |
+| 10b-2 ícones e CSS órfãos | `f7840a3` | entregue; 78 SVG fora (ficam 11), animações e `#navbar` mortos |
+| 10b-3 favicon das legais, `FONTES_LOTTO`, README | `688ef70` | entregue; `dist/` idêntico |
+| 10b-4 teste do espelho das landings | `21463f1` | entregue; `npm run test:landing` no job `site` |
+| 10b-5 borda do voltar em token de papel | `13047ff` | entregue |
+| 10b-6 ícone do EclipseGo | `8770e37` | entregue; aprovado pelo usuário |
+| 10b-7 lista de apps única | `7ef83e3` | entregue; sai o quadrado de cor da 404 |
+| 10b-8 teto de CSS | `9c968a9` | entregue; `bytes_css` 13601 |
+| correções da auditoria | `f1d3d2c` | entregue; `test:landing` com 16 casos novos, §17 (e) não emudece com aspas, documento inexistente ou zero seletores, `FONTES_LANDING` recursivo |
+
+**Provas.**
+- Capturas (pt e en, 360/768/1280, movimento reduzido): 81 de 81 estáveis nas 10b-1, 10b-2 e 10b-5; 27 diferenças, todas só no ícone, na 10b-6; só a 404 na 10b-7.
+- CSS publicado 59684 → 56097 bytes.
+- Lighthouse verde do `site-dev` em `9c968a9`, com 3 runs. **Não foi repetido depois de `f1d3d2c`**; segundo o `site-dev`, o `dist/` ficou idêntico.
+- Agente principal, no estado final `f1d3d2c`: `gen_estado.py`, `check_plano.py`, `npm ci`, build, `check_site.py` (28 páginas, 810 links), contrato byte a byte, html-validate, unittest, `test:css` (21) e `test:landing` (40), todos verdes.
+- **Não rodaram:** `lychee` (não instalado localmente) e o CI da branch (sem push).
+- Navegador (usuário, "Está ok"): a 404 e o ícone do EclipseGo.
+
+**Auditorias** sobre o diff: `site-seo-perf` nenhum achado; `site-ux` nada nos pontos não cobertos pelas capturas (menu móvel, hover e foco, cursor, `prefers-reduced-motion`, impressão); `site-qa` uma média e doze baixas, as da fatia corrigidas em `f1d3d2c`; o resto com destino na 10b-9, salvo o `vite` transitivo, `nota` (`FONTES-PUBLICIDADE-LOTTO-SEM-LANDING-01`, `LANDING-FORMA-MUTACOES-VIVAS-01`, `CHECK-17E-CAIXAS-LEGAIS-SEM-COBRANCA-01`, `LEGALLAYOUT-COMENTARIO-5-PAGINAS-01`, `VERIFY-SEM-TESTES-NOVOS-01`, `TEST-LANDING-VITE-TRANSITIVO-01`; ampliados `TAILWIND-CONFIG-CITADO-01` e `FAVICON-COPIA-SEM-REGRA-01`).
+
+**Achados fechados (`resolvido`, com commit):** `LEGADO-TEMA-LOTTOEXPERT-ORFAO-01`, `HOME-ICONES-ORFAOS-01`, `FAVICON-LITERAL-LEGAIS-01`, `FONTES-LOTTO-SEM-LANDING-01`, `README-TERMOS-TOPO-ECLIPSE-01`, `LANDING-ESPELHO-SEM-TESTE-01`, `LEGAL-VOLTAR-BORDA-CASCA-01`, `ICONE-ECLIPSE-48PX-01`, `LISTAAPPS-VARIANTES-01`, `CSS-ORCAMENTO-BYTES-01`. Destinos: `CSS-BUNDLE-NOME-FOOTER-01` e `PRIV-NOME-ACESSIVEL-ORDEM-01` `aceito`; `LITERAIS-SEM-TOKEN-HOME-01` e `PUBLIC-POLE-ORFAOS-01` `nota`.
+
+**Falta para fechar a 10b e o WP:** prestação de contas da fatia 9 (sorteio de 01/12), checklist de navegador completo (todas as páginas, 360/768/1280, pt e en), tabela de contraste de todas as páginas, Lighthouse de acessibilidade ≥ 95 em todas, `lychee` e o CI. `HOME-VOCABULARIO-TECNICO-01` e `FUNC-SEM-IMAGEM-METADE-VAZIA-01`, citados na 10b, já estão `resolvido` (WP-30).
 
 ## Apêndice — tabela de contraste da fatia 10a (`site-ux`, Chrome headless, 2026-11-22)
 
@@ -634,4 +782,4 @@ Fora do critério por decisão documentada (não é texto nem controle): `border
 é usado.
 
 
-Fora da tabela (não redesenhadas, entram na 10b): `TopoWalk.astro`, `LottoExpert.astro` e `PolePosition.astro` ainda usam `brand-accent`/`brand-primary` (legado); o contraste delas é medido na fatia de cada landing.
+Fora da tabela (não redesenhadas, entram na 10b): `TopoWalk.astro`, `LottoExpert.astro` e `PolePosition.astro` ainda usavam `brand-accent`/`brand-primary` (legado, que saiu na 10b-1); o contraste delas é medido na fatia de cada landing.

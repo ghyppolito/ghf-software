@@ -1,9 +1,9 @@
 ---
 // Layout único (WP-08). <head> de todas as páginas geradas: metadados, og:*, canonical, hreflang,
-// a fonte (Inter local, ADR-006 §3) e o CSS compilado do Tailwind (ADR-008). O tema legado da página vai
-// em `data-tema` no <html> (até a fatia 10 do WP-10); o app da página, em `data-app` (o acento de
-// src/styles/tokens.css; sem app, o atributo não sai e o acento é o teal da marca). O primeiro ponto
-// de Tab é o "Pular para o conteúdo" (PularConteudo), que leva ao `<main id="conteudo">` da página.
+// a fonte (Inter local, ADR-006 §3) e o CSS compilado do Tailwind (ADR-008). O app da página
+// vai em `data-app` no <html> (o acento de src/styles/tokens.css; sem app, o atributo não sai e o
+// acento é o teal da marca). O primeiro ponto de Tab é o "Pular para o conteúdo" (PularConteudo),
+// que leva ao `<main id="conteudo">` da página.
 // SEO (WP-11, ADR-005): canonical = og:url = a própria URL; um hreflang por língua da página no mapa
 // (src/i18n/idiomas.json, ADR-007 §4) e x-default (→ en se a página tem en, senão pt; D8/D18), só
 // nas páginas com mais de uma língua; og:image:type/width/height lidos do cabeçalho do arquivo em public/
@@ -58,8 +58,6 @@ interface Props {
   lang: Idioma;
   /** caminho pt da página, ex.: 'index.html', 'lottoexpert.html' */
   caminho: string;
-  /** bloco de src/styles/legado.css; 'ghf' é o da home */
-  tema: string;
   /** app da página (landing e páginas legais dele): `data-app` no <html> */
   app?: ChaveApp;
   noindex?: boolean;
@@ -74,12 +72,11 @@ const {
   description,
   lang,
   caminho,
-  tema,
   app,
   noindex = false,
   favicon = '/assets/ghf-logo-v1.png',
-  // Os mesmos valores do padrão legado (`brand-base` e `gray-100`, iguais em todo tema), em token;
-  // a seleção teal sobre `--bg` (9,29:1) não tem referência no handoff e repete a de antes.
+  // Fundo e texto em token; a seleção teal sobre `--bg` (9,29:1) não tem referência no handoff e
+  // repete a de antes.
   classeBody = 'bg-bg text-text antialiased font-sans overflow-x-hidden selection:bg-brand selection:text-bg',
 } = Astro.props;
 
@@ -114,7 +111,7 @@ if (!favicon.startsWith('/assets/') || !origemFavicon) {
 const iconeAba = await getImage({ src: origemFavicon.default, width: 48, format: 'png' });
 ---
 <!doctype html>
-<html lang={hreflang(lang)} class="scroll-smooth" data-tema={tema} data-app={app && ACENTO[app]}>
+<html lang={hreflang(lang)} class="scroll-smooth" data-app={app && ACENTO[app]}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

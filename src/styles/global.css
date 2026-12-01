@@ -6,22 +6,28 @@
  *   export entrariam no CSS publicado (ADR-008 §3). Classe montada por concatenação de string não
  *   é detectada: é proibida. O que não puder ser literal vai para `@source inline(...)`, com o
  *   porquê.
- * - tokens.css: o sistema visual do handoff (`@theme`), único arquivo com cor literal depois da
- *   fatia 10 do WP-10.
- * - legado.css: temas `[data-tema]`, nomes `brand.*` e CSS próprio das páginas antigas, até a
- *   fatia 10 (ADR-008 §5). Lá está a regra de camadas deste arquivo também: classe simples em
- *   `@layer components` (o utilitário vence), seletor específico sem camada.
+ * - tokens.css: o sistema visual do handoff (`@theme`), único arquivo com cor literal.
+ * - Camadas: os utilitários do Tailwind 4 estão em `@layer utilities`, e CSS sem camada vence
+ *   qualquer camada. Por isso classe simples vai em `@layer components` (o utilitário vence) e
+ *   seletor específico fica sem camada (vence o utilitário).
  */
 @import 'tailwindcss' source(none);
 @import './tokens.css';
-@import './legado.css';
 
 @source '../';
 
+/* Cursor de botão: o preflight do Tailwind 4 deixa `default`; o site mantém o `pointer`
+ * (bloco do guia de migração do Tailwind 4). */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /* ------------------------------------------------------------------ CSS próprio
- * Copiado do <style> de index.html (WP-08, fatia 1) e das landings (fatias 2–5); o que tem cor
- * literal está em legado.css. Classe simples em `@layer components`: `text-*` posto no ícone e as
- * utilidades de animação vencem, como no Tailwind 3.
+ * Copiado do <style> de index.html (WP-08, fatia 1) e das landings (fatias 2–5). Classe simples em
+ * `@layer components`: `text-*` posto no ícone vence.
  */
 @layer components {
   /* Ícone em SVG inline (components/Icon.astro, WP-12): o mesmo tamanho, a mesma linha de base e a
@@ -41,80 +47,6 @@
     overflow: visible;
     vertical-align: calc(-0.125em - var(--meia-entrelinha));
   }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-fade-in-down {
-    animation: fadeInDown 0.8s ease-out forwards;
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-
-  .animate-spin-slow {
-    animation: spin-slow 20s linear infinite;
-  }
-}
-
-/* Flutuação sutil */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-/* Entrada */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Sem camada (seletor específico, vence o utilitário como no Tailwind 3; legado.css). */
-
-/* Revelar ao rolar — estado final */
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Nav: transição do vidro ao rolar (o vidro, com cor literal, está em legado.css) */
-#navbar {
-  transition: all 0.3s ease;
 }
 
 /* ------------------------------------------------------------------ Revelar com a rolagem (WP-30)
@@ -164,11 +96,9 @@
 }
 
 /* ------------------------------------------------------------------ Movimento reduzido
- * Com "reduzir movimento" no sistema, toda animação e transição termina na hora (WP-22): flutuar,
- * girar, pulsar, quicar e o brilho da coroa param, e as entradas (`fade-in-*`) pulam para o estado
- * final. Não é `animation: none`: as entradas partem de `opacity: 0` (no atributo style) e o elemento
- * sumiria. O atraso vai a zero pelo mesmo motivo (o hero esperaria até 0,4 s invisível). As
- * animações em loop terminam no quadro inicial (float e spin-slow voltam a 0), sem deslocar o blob. */
+ * Com "reduzir movimento" no sistema, toda animação e transição termina na hora (WP-22) e para no
+ * estado final, com atraso zero. Não é `animation: none`: uma entrada que parta de `opacity: 0` no
+ * próprio elemento sumiria. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -185,8 +115,8 @@
  * Corpo das páginas legais (src/layouts/LegalLayout.astro), renderizado do markdown de
  * src/content/legal/: o markdown não aceita classe, por isso os seletores. Valores do handoff da
  * rodada 3 (`Legal LottoExpert.dc.html`, LG:109-120), só com tokens de papel de tokens.css (WP-10,
- * fatia 3). O mesmo desenho nas 5 páginas, nada por seção (os destaques e a 1ª coluna por tema
- * das páginas antigas saíram com os temas `[data-tema='*-privacy']`); por app, só a cor: link, anel,
+ * fatia 3). O mesmo desenho nas páginas legais, nada por seção (os destaques e a 1ª coluna por tema
+ * das páginas antigas saíram com os temas por página); por app, só a cor: link, anel,
  * barra das caixas e marca do h2 no acento `-light` do `data-app` (WP-30, fatia 4). Desvios do handoff
  * (resposta 8 do usuário, 2026-11-22; o Claude Design confirma): `h2` em `text-h2` (24/32) no
  * lugar de 26/34, tabela em `text-small` (14/22) no lugar de 15/23, raio `--radius-ctl` (8).
