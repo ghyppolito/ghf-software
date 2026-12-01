@@ -687,6 +687,26 @@ Branch `feat/wp-10-fatia-10b-limpeza`, nove commits, sem push nem PR. Entregue; 
 
 **Falta para fechar a 10b e o WP:** prestação de contas da fatia 9 (sorteio de 01/12), checklist de navegador completo (todas as páginas, 360/768/1280, pt e en), tabela de contraste de todas as páginas, Lighthouse de acessibilidade ≥ 95 em todas, `lychee` e o CI. `HOME-VOCABULARIO-TECNICO-01` e `FUNC-SEM-IMAGEM-METADE-VAZIA-01`, citados na 10b, já estão `resolvido` (WP-30).
 
+#### Estado da 10b-9 (2026-11-30) — `site-docs`
+
+Branch `feat/wp-10-fatia-10b-9`, commits `27e8dc8` e `7e357ae` (correções da auditoria); PR aberto pelo agente, merge do usuário. Sobre `4ac5ae7` (PR #75, a 10b técnica, mesclado). **Auditoria do `site-qa` sobre `27e8dc8`:** nada alto nem médio; A1 a A4 e F2 corrigidos em `7e357ae` (seletor exato, corpo não vazio e tabela nos dois sentidos no §17 (e); textos do `site-seo-perf.md` e do README; quatro mutações acusam), A5 e A6 informativos, F1 em `LANDING-FIXTURE-SEM-META-01`. Não é o aceite final da 10b.
+
+**Entregue** (conferido no código):
+- `FONTES-PUBLICIDADE-LOTTO-SEM-LANDING-01`: `FONTES_PUBLICIDADE_LOTTO` lê `PaginaLottoExpert.astro` e `FONTES_LANDING`.
+- `LANDING-FORMA-MUTACOES-VIVAS-01`: `tools/fixtures/landing/casos.json` com casos novos; `test:landing` de 40 para 64.
+- `CHECK-17E-CAIXAS-LEGAIS-SEM-COBRANCA-01`: §17 (e) cobra o seletor de cada alvo de `CAIXAS_LEGAIS` (`seletores_caixas`).
+- `LEGALLAYOUT-COMENTARIO-5-PAGINAS-01`: comentário sem a contagem. São 8 documentos, 16 páginas (pt e en), não "10 legais".
+- `VERIFY-SEM-TESTES-NOVOS-01`: `verify.md` roda `test:css`, `test:landing` e o unittest das regras.
+- `TAILWIND-CONFIG-CITADO-01`, **parte**: README, `site-dev.md`, `site-ux.md:10-12`, `site-seo-perf.md:20-23` e a lista `fontes` do `check_site.py` (sem `tailwind.config.mjs` e `postcss.config.mjs`). **Resíduo, achado aberto no WP-10:** `.claude/agents/site-arquiteto.md:22` e `:25` (citam `tailwind.config.mjs`; edição não autorizada) e `.claude/agents/site-ux.md:14`, `:18` ("quando o handoff existir", e ele existe) e `:20` ("`index.html` (tokens inline)").
+
+**Provas.**
+- `dist/` idêntico ao da integração (`diff -rq` vazio).
+- 122 mutações da regra do espelho, 6 sobreviventes, todos equivalentes (relato do `site-dev`, não reexecutado).
+- Mutações da régua de publicidade: 18 de 18 acusadas. Mutações das caixas legais acusadas.
+- Agente principal, em `27e8dc8` e de novo em `7e357ae`: `gen_estado`, `check_plano`, `npm ci`, `test:css` (21), `test:landing` (64), build, `check_site` (28 páginas, 810 links), unittest e contrato byte a byte, html-validate, todos verdes. `sync_legal.py --todos --check`: "nada a fazer" nos quatro apps.
+- **Não rodaram:** Lighthouse (`dist/` idêntico) e `lychee` (não instalado).
+- CI do #37 (run 46545047457): `status` `completed`, `conclusion` `success`, `headSha` `4ac5ae7`, ou seja, o merge do #75, não este commit.
+
 ## Apêndice — tabela de contraste da fatia 10a (`site-ux`, Chrome headless, 2026-11-22)
 
 Escopo: 10 legais (`LegalLayout`, papel), 404, Home, EclipseGo (template `landing/*`), pt e en
