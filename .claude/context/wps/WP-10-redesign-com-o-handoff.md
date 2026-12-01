@@ -10,20 +10,20 @@ decisoes: [D4, D11, D12, D24, D25, D26, D27, D29, D30, D31]
 tamanho: L
 risco: medio
 visual: true
-branch: feat/wp-10-fatia-10b-limpeza
+branch: feat/wp-10-fatia-9-prestacao
 ---
 
 # WP-10 — A home e as landings de app seguem o sistema visual do handoff
 
 **Depende de:** WP-06 (handoff), WP-08 (componentes únicos) · **Achados roteados:** ECLIPSE-ICONE-OFFLINE-01 (ícone do card "offline" do EclipseGo, D21), POLE-PRINTS-2X-01 (do WP-12) · o WP-19 (rodada 3) está `done` e não segura mais as landings
 
-**Estado (2026-11-30):** fatias 7 e 8 entregues; fatia 9 **parcial** (scanner mesclado pelo PR #74 em `5eef850`; o CI do #37 nesse commit, run 46487916031, terminou `success`). **10b técnica entregue** na branch `feat/wp-10-fatia-10b-limpeza` (9 commits, `be1be05` a `f1d3d2c`, sem push nem PR; ver "Estado da 10b técnica"). `doing`, não `blocked`. Falta: prestação de contas da fatia 9 (abaixo; `apps.ts` já está em `v2.07.00` pelo WP-33, e `CAPTURAS-BARRA-GESTOS-01` está aceito) e o aceite final da 10b (checklist de navegador completo, tabela de contraste, Lighthouse de acessibilidade ≥ 95 em todas as páginas). Não há `done`.
+**Estado (2026-11-30):** fatias 7, 8 e 9 entregues. A 9 fechou no que depende de captura: scanner (PR #74) e prestação de contas (`960e408`, branch `feat/wp-10-fatia-9-prestacao`, sem push nem PR; ver "Estado da fatia 9"). A 10b técnica foi mesclada (#75) e a 10b-9 também (#76, `37a5ca2`; CI do #37 nesse commit, run 46547356741, `completed`/`success`). `doing`, não `blocked`. Falta só o aceite final da 10b: checklist de navegador completo (todas as páginas, 360/768/1280, pt e en), tabela de contraste de todas as páginas, Lighthouse de acessibilidade ≥ 95 em todas, `lychee` e o CI. Não há `done`.
 
 **Capturas da fatia 9 (2026-11-29/30, usuário):** scanner e prestação de contas vêm do adkit e do emulador.
 - **Scanner (entregue em 2026-11-30):** `../ghf-adkit/apps/lottoexpert/screens/phone/06-scan.png` (commit `2ce307f` do adkit, 2.07.02, tema claro), celular do dono com volante neutro impresso, sem marca da Caixa (nem emulador, nem bilhete real). Recorte A: left 0, top 126, 1080×2214, sem barra de status nem de gestos. O recorte é exceção à D26 ("só redimensiona e converte"), registrada como nota na D26 sem reabri-la. Alt pt aprovado; alt en com "game" em vez de "ticket", como aprovado. Andamento escolhido: "Scanner agora, resto depois".
 - **Orçamento:** `bytes_imagem` de `/lottoexpert.html` 159366 → 194534 (medido 162112 + 20 %), autorizado. Lighthouse em `83236c7`: "orçamento cumprido", página 222 KB, img 158 KB, perf 100, LCP 1,80 s. `bytes_total` tem só 15–20 KB de folga (achado novo, abaixo).
 - **Navegador:** `/lottoexpert.html` e `/en/lottoexpert.html` a 360, 768 e 1280, seção Funcionalidades: "Está ok". Aprova a seção com o scanner, não o checklist inteiro da fatia 9 (`handoff.md` §3).
-- **Prestação de contas (falta):** emulador `lotto-api34`, cópia #3093 lacrada, que sorteia em 01/12 (`LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`). Ninguém verificou que a tela aparece; fica em cartão até lá.
+- **Prestação de contas (entregue em 2026-11-30, `960e408`):** emulador `lotto-api34` (`emulator-5580`), app 2.07.02 por `dumpsys`, 1080×1920, tema claro, demo mode 10:00, bolão #3092 (sorteado, sem lacre: o app não exige lacre, `SweepstakeViewModel.buildSettlementState` usa só o sorteio do concurso, os jogos e o bolão próprio), participantes fictícios, "Sem prêmio neste concurso", R$ 0,00. Não se esperou o sorteio do #3093. Emulador desligado e demo mode encerrado depois. Resposta do usuário: "Usar esta"; alt pt como proposto, alt en com "sweepstake" no lugar de "pool".
 
 **Ordem adiantada (2026-11-30, usuário):** a parte técnica da 10b andou antes do fim da fatia 9 e está entregue; ver "Plano da 10b (parte técnica)" e "Estado da 10b técnica". O aceite final e o `done` ficam depois da 9 (nota na D29, sem reabri-la).
 
@@ -401,8 +401,8 @@ prova é o checklist de navegador.
    - **Capturas (D26):** o agente captura no emulador (`../lotto-expert/scripts/emulador.sh`,
      `emulator-5580`, build debug 2.06.00, Pro pelo toggle de debug), com dados de exemplo sem dado
      pessoal. Feitas: Home (hero), fechamento da Lotofácil, bolão "Turma do Trabalho" lacrado. Faltam:
-     **scanner** (resolvido em 2026-11-30 com a captura do adkit, ver "Capturas da fatia 9"); **prestação de contas**,
-     depois do sorteio da Mega-Sena 3090 (bolão de exemplo já lacrado nesse concurso). Telas da 2.06.00
+     **scanner** (resolvido em 2026-11-30 com a captura do adkit, ver "Capturas da fatia 9"); **prestação de contas**
+     (resolvido em 2026-11-30 no bolão #3092, sem esperar sorteio; ver "Capturas da fatia 9"). Telas da 2.06.00
      valem mesmo antes da Play; se a versão mudar, recapturar.
    - **`/en/`:** mesmas capturas em pt (o app só tem pt), com `alt` em inglês, como no EclipseGo.
    - **Topo:** título e descrição da ficha da Play (`LottoExpert: Loterias e Bolão`, D19 b), sem o
@@ -426,7 +426,7 @@ prova é o checklist de navegador.
    - Capturas `hero`, `fechamento` e `bolao` 1080x1920 da 2.06.00 em demo mode. Removidos: mockup, `lottoexpert.png` e os 9 logos.
    - Orçamento Lighthouse de `/lottoexpert.html` (325778 / 144680) autorizado. Medido: perf 98, a11y 100, bp 100, seo 100, LCP 2,25 s.
    - Prova: build, `check_site.py` (raiz e `dist`), contrato, html-validate, unittest 42 OK, `test:css` 21 pass. `lychee` não rodou localmente (CI cobre).
-   **Falta para fechar a fatia 9 (atualizado em 2026-11-30):** o scanner já entrou (ver "Capturas da fatia 9" no alto). Faltam a prestação de contas (emulador `lotto-api34`, bolão #3093, sorteio de 01/12; a tela ainda não foi verificada) e o `apps.ts`, já em `v2.07.00` (WP-33). Depois: 10b.
+   **Fatia 9 fechada no que depende de captura (2026-11-30):** scanner e prestação de contas entraram; `apps.ts` está em `v2.07.00` (WP-33, `APPS-LOTTO-2060-TAG-01` resolvido). Nada de captura falta. Resta o checklist de navegador da página inteira (recorte do hero, CTA da Play acima da dobra a 1280×720, tabela a 360, selo 18, FAQ, contraste do violeta), que entra no aceite final da 10b.
 10. A fatia 10 se divide em 10a e 10b (D29, complemento de 2026-11-22). As duas ficam numa
     posição diferente da ordem: a 10a vem logo depois da 6, a 10b é a última.
 
@@ -685,7 +685,21 @@ Branch `feat/wp-10-fatia-10b-limpeza`, nove commits, sem push nem PR. Entregue; 
 
 **Achados fechados (`resolvido`, com commit):** `LEGADO-TEMA-LOTTOEXPERT-ORFAO-01`, `HOME-ICONES-ORFAOS-01`, `FAVICON-LITERAL-LEGAIS-01`, `FONTES-LOTTO-SEM-LANDING-01`, `README-TERMOS-TOPO-ECLIPSE-01`, `LANDING-ESPELHO-SEM-TESTE-01`, `LEGAL-VOLTAR-BORDA-CASCA-01`, `ICONE-ECLIPSE-48PX-01`, `LISTAAPPS-VARIANTES-01`, `CSS-ORCAMENTO-BYTES-01`. Destinos: `CSS-BUNDLE-NOME-FOOTER-01` e `PRIV-NOME-ACESSIVEL-ORDEM-01` `aceito`; `LITERAIS-SEM-TOKEN-HOME-01` e `PUBLIC-POLE-ORFAOS-01` `nota`.
 
-**Falta para fechar a 10b e o WP:** prestação de contas da fatia 9 (sorteio de 01/12), checklist de navegador completo (todas as páginas, 360/768/1280, pt e en), tabela de contraste de todas as páginas, Lighthouse de acessibilidade ≥ 95 em todas, `lychee` e o CI. `HOME-VOCABULARIO-TECNICO-01` e `FUNC-SEM-IMAGEM-METADE-VAZIA-01`, citados na 10b, já estão `resolvido` (WP-30).
+**Falta para fechar a 10b e o WP:** checklist de navegador completo (todas as páginas, 360/768/1280, pt e en), tabela de contraste de todas as páginas, Lighthouse de acessibilidade ≥ 95 em todas, `lychee` e o CI. `HOME-VOCABULARIO-TECNICO-01` e `FUNC-SEM-IMAGEM-METADE-VAZIA-01`, citados na 10b, já estão `resolvido` (WP-30).
+
+#### Estado da fatia 9, prestação de contas (2026-11-30) — `site-docs`
+
+Branch `feat/wp-10-fatia-9-prestacao`, commit `960e408` sobre `37a5ca2` (merge do #76, 10b-9); sem push nem PR. Mais uma correção **não commitada** em `.claude/agents/site-ux.md:14` (D33 (a): o handoff prevalece sobre o HTML, salvo onde `design/REVISAO-VISUAL.md` §7 diverge).
+
+**Entregue:** `src/assets/img/lottoexpert/prestacao.png` (175453 B) no lugar do ícone `receipt.svg` (removido, sem consumidor); `LottoExpert.astro` e `src/i18n/lottoexpert.ts` com a imagem e o alt (pt e en); caso "hero.meta traduzido, válido" em `tools/fixtures/landing/casos.json`; linhas velhas de `site-arquiteto.md` e `site-ux.md` corrigidas (autorizadas).
+
+**Provas (agente principal, em `960e408`):** `gen_estado`, `check_plano`, `npm ci`, `test:css` 21, `test:landing` 65, build, `check_site` (28 páginas, 812 links), unittest, contrato byte a byte, html-validate e Lighthouse "orçamento cumprido" (`/lottoexpert.html` 221 KB, imagens 158 KB, perf 100, LCP 1,80 s; a imagem é `lazy` e não entra no carregamento medido, `bytes_imagem` 162112 inalterado e teto inalterado). **Não rodaram:** `lychee` (não instalado) e o CI da branch (sem push). CI do #37 em `37a5ca2` (merge do #76): run 46547356741, `completed`, `success`.
+
+**Navegador (usuário, 2026-11-30):** pt e en, 360/768/1280: "Está ok". Aprova a captura, o alt e a página nessas larguras; não é o checklist final da 10b.
+
+**Auditorias:** `site-qa` e `site-ux` sem achado alto nem bloqueante. Baixos, sem destino novo: a captura está rolada no meio (a fatia "Jogos premiados 0" aparece cortada), aprovada pelo usuário com a página; o alt omite o "Jogo 01".
+
+**Achados fechados (`resolvido`):** `LOTTO-CAPTURAS-PENDENTES-TEMA-CLARO-01`, `LOTTO-BOLAO-SORTEADO-SEM-LACRE-01`, `TAILWIND-CONFIG-CITADO-01` (conferido por `grep`), `LANDING-FIXTURE-SEM-META-01`, `LOTTO-BYTES-TOTAL-FOLGA-01` (não estourou) e `APPS-LOTTO-2060-TAG-01`. Nenhum achado em `triagem`.
 
 #### Estado da 10b-9 (2026-11-30) — `site-docs`
 
@@ -697,7 +711,7 @@ Branch `feat/wp-10-fatia-10b-9`, commits `27e8dc8` e `7e357ae` (correções da a
 - `CHECK-17E-CAIXAS-LEGAIS-SEM-COBRANCA-01`: §17 (e) cobra o seletor de cada alvo de `CAIXAS_LEGAIS` (`seletores_caixas`).
 - `LEGALLAYOUT-COMENTARIO-5-PAGINAS-01`: comentário sem a contagem. São 8 documentos, 16 páginas (pt e en), não "10 legais".
 - `VERIFY-SEM-TESTES-NOVOS-01`: `verify.md` roda `test:css`, `test:landing` e o unittest das regras.
-- `TAILWIND-CONFIG-CITADO-01`, **parte**: README, `site-dev.md`, `site-ux.md:10-12`, `site-seo-perf.md:20-23` e a lista `fontes` do `check_site.py` (sem `tailwind.config.mjs` e `postcss.config.mjs`). **Resíduo, achado aberto no WP-10:** `.claude/agents/site-arquiteto.md:22` e `:25` (citam `tailwind.config.mjs`; edição não autorizada) e `.claude/agents/site-ux.md:14`, `:18` ("quando o handoff existir", e ele existe) e `:20` ("`index.html` (tokens inline)").
+- `TAILWIND-CONFIG-CITADO-01`, **parte**: README, `site-dev.md`, `site-ux.md:10-12`, `site-seo-perf.md:20-23` e a lista `fontes` do `check_site.py` (sem `tailwind.config.mjs` e `postcss.config.mjs`). **Resíduo (fechado na fatia 9, `960e408`):** `.claude/agents/site-arquiteto.md:22` e `:25` (citam `tailwind.config.mjs`; edição não autorizada) e `.claude/agents/site-ux.md:14`, `:18` ("quando o handoff existir", e ele existe) e `:20` ("`index.html` (tokens inline)").
 
 **Provas.**
 - `dist/` idêntico ao da integração (`diff -rq` vazio).

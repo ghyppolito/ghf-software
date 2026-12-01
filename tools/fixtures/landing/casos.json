@@ -362,6 +362,20 @@
     ]
   },
   {
+    "nome": "hero.meta traduzido, válido",
+    "mudancas": [
+      {
+        "em": "pt.hero.meta",
+        "valor": "a"
+      },
+      {
+        "em": "en.hero.meta",
+        "valor": "b"
+      }
+    ],
+    "erros": []
+  },
+  {
     "nome": "hero.meta só no en",
     "mudancas": [
       {
