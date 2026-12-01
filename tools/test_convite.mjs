@@ -4,7 +4,11 @@
 //
 // Os tokens estão em tools/fixtures/convite/vetores.json, gerados pelo codec do app (regenerar.md);
 // aqui só se montam os casos adulterados. A página roda em `node:vm` com um DOM mínimo que nasce do
-// HTML publicado: o que ele não cobre falha alto, nunca passa calado.
+// HTML publicado. HTML, CSS, API do documento e globais que ele conhece e não cobre reprovam, mesmo
+// dentro de um try/catch da página. Limites conhecidos, que só o Chrome e o aparelho provam: global
+// fora de GLOBAIS_NAO_COBERTOS (um `typeof` dá undefined, e um try/catch da página engole o
+// ReferenceError); elemento coberto por outro, fora da tela, de tamanho zero ou escondido por animação,
+// clip ou transform; CSS que mostra (não esconde) por seletor composto, pseudo-classe ou @media.
 //
 // CONVITE_DIST=<dir>  testa outra pasta no lugar de dist/ (mutações).
 // `node tools/test_convite.mjs --producao [--base https://ghfsoftware.com]`: à mão, com rede, compara
@@ -68,40 +72,145 @@ if (!Array.isArray(vetores) || !vetores.length) throw new Error('vetores.json se
 // ---------------------------------------------------------------- DOM mínimo
 
 const VAZIAS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+/** Conteúdo inerte, outro documento ou base de URL: o DOM mínimo não os representa. */
+const NAO_COBERTAS = new Set([
+  'base', 'details', 'dialog', 'embed', 'frameset', 'iframe', 'noembed', 'noframes', 'object', 'plaintext',
+  'script', 'select', 'style', 'template', 'textarea', 'title', 'xmp',
+]);
+const FONTES_GOOGLE = /^https:\/\/fonts\.googleapis\.com\/css2\?/;
 const semTags = (html) => html.replace(/<[^>]*>/g, '');
+const NAO_COBERTO = 'não é coberto por tools/test_convite.mjs';
 
-/** Objeto que só aceita as propriedades previstas: o resto falha, para o DOM não mentir. */
-const estrito = (alvo, nome) =>
-  new Proxy(alvo, {
-    get(o, p) {
-      if (typeof p === 'symbol' || p in o) return o[p];
-      throw new Error(`DOM mínimo: ${nome}.${p} não é coberto por tools/test_convite.mjs`);
-    },
+function naoCobre(faltas, oque) {
+  faltas.push(`DOM mínimo: ${oque} ${NAO_COBERTO}`);
+  throw new Error(faltas.at(-1));
+}
+
+/**
+ * Objeto que só aceita as propriedades previstas. O resto é erro **e** fica em `faltas`, que o teste
+ * exige vazia: um try/catch da página não esconde o que o DOM mínimo não cobre.
+ */
+function estrito(alvo, nome, faltas) {
+  const falha = (p) => naoCobre(faltas, `${nome}.${String(p)}`);
+  return new Proxy(alvo, {
+    get: (o, p) => (typeof p === 'symbol' || p in o ? o[p] : falha(p)),
     set(o, p, v) {
-      if (!(p in o)) throw new Error(`DOM mínimo: ${nome}.${String(p)} = … não é coberto por tools/test_convite.mjs`);
+      if (!(p in o)) falha(p);
       o[p] = v;
       return true;
     },
+    has: (o, p) => p in o || falha(p),
+    deleteProperty: (_, p) => falha(p),
+    defineProperty: (_, p) => falha(p),
   });
+}
+
+// --- CSS: só o que esconde um elemento ou o tira do toque
+
+/** Propriedade → o valor esconde? (`pointer-events` não esconde, mas mata o clique.) */
+const ESCONDE = {
+  display: (v) => v === 'none',
+  visibility: (v) => v === 'hidden' || v === 'collapse',
+  opacity: (v) => Number.parseFloat(v) === 0,
+  'content-visibility': (v) => v === 'hidden',
+  'pointer-events': (v) => v === 'none',
+};
+
+/** Declarações das propriedades de ESCONDE, na ordem; `!important` e valor indireto são erro. */
+function declaracoes(texto, onde) {
+  const saida = [];
+  for (const d of texto.split(';')) {
+    const m = d.match(/^\s*([\w-]+)\s*:\s*([\s\S]*?)\s*$/);
+    if (!m) continue;
+    const [prop, valor] = [m[1].toLowerCase(), m[2].toLowerCase()];
+    assert.notEqual(prop, 'all', `CSS: "all" em ${onde} ${NAO_COBERTO}`);
+    if (!(prop in ESCONDE)) continue;
+    assert.doesNotMatch(valor, /!\s*important/, `CSS: ${prop} com !important em ${onde} ${NAO_COBERTO}`);
+    assert.doesNotMatch(valor, /^(inherit|initial|unset|revert|revert-layer)$|var\(|env\(/, `CSS: ${prop}: ${valor} em ${onde} ${NAO_COBERTO}`);
+    saida.push([prop, valor]);
+  }
+  return saida;
+}
+
+const especificidade = (s) => ({ '#': 100, '.': 10, '*': 0 })[s[0]] ?? 1;
+
+/** Regras `{ seletor, prop, valor }` de seletor simples (tag, `*`, `.classe`, `#id`). */
+function regrasCss(css) {
+  const regras = [];
+  const le = (texto, condicao) => {
+    let pos = 0;
+    while (pos < texto.length) {
+      const resto = texto.slice(pos);
+      const inicio = resto.match(/^\s*([^{};]*)([{;}]|$)/);
+      const cabeca = inicio[1].trim();
+      pos += inicio[0].length;
+      if (inicio[2] !== '{') {
+        assert.notEqual(inicio[2], '}', 'CSS: "}" sobrando');
+        assert.ok(cabeca === '' || /^@(charset|layer)\b/i.test(cabeca), `CSS: "${cabeca}" ${NAO_COBERTO}`);
+        continue;
+      }
+      let nivel = 1;
+      const de = pos;
+      for (; pos < texto.length && nivel; pos += 1) nivel += { '{': 1, '}': -1 }[texto[pos]] ?? 0;
+      assert.equal(nivel, 0, `CSS: bloco de "${cabeca}" não fechado`);
+      const corpo = texto.slice(de, pos - 1);
+      if (/^@(-\w+-)?(keyframes|font-face|page|property|counter-style)\b/i.test(cabeca)) continue;
+      if (cabeca[0] === '@') {
+        assert.match(cabeca, /^@(media|supports|layer|container)\b/i, `CSS: "${cabeca}" ${NAO_COBERTO}`);
+        le(corpo, cabeca);
+        continue;
+      }
+      assert.ok(!corpo.includes('{'), `CSS: regra aninhada em "${cabeca}" ${NAO_COBERTO}`);
+      for (const [prop, valor] of declaracoes(corpo, `"${cabeca}"`)) {
+        for (const seletor of cabeca.split(',').map((s) => s.trim())) {
+          const simples = /^([#.]?[a-zA-Z][\w-]*|\*)$/.test(seletor);
+          if (simples && !condicao) {
+            regras.push({ seletor: /^[a-zA-Z]/.test(seletor) ? seletor.toLowerCase() : seletor, prop, valor });
+          } else {
+            assert.ok(!ESCONDE[prop](valor), `CSS: ${prop}: ${valor} em ${condicao ? `${condicao} ` : ''}"${seletor}" ${NAO_COBERTO}`);
+          }
+        }
+      }
+    }
+  };
+  const semComentarios = css.replace(/\/\*[\s\S]*?\*\//g, ' ');
+  assert.ok(!semComentarios.includes('/*'), 'CSS: comentário não fechado');
+  le(semComentarios, '');
+  return regras;
+}
+
+// --- HTML
 
 class Elemento {
-  constructor(tag, atributos, pai) {
+  constructor(tag, atributos, pai, faltas) {
     this.tag = tag;
     this.atributos = atributos;
     this.pai = pai;
     this.texto = '';
     this.filhos = [];
+    this.removido = false;
     /** O que a página escreveu por innerHTML: dado do link nunca pode passar por aqui. */
     this.innerHTMLs = [];
-    this.estilo = {
-      display: (atributos.style ?? '').match(/(?:^|;)\s*display\s*:\s*([\w-]+)/)?.[1] ?? '',
-    };
+    this.estilo = Object.fromEntries(declaracoes(atributos.style ?? '', `style de <${tag}>`));
     const el = this;
+    const nome = `<${tag} id="${atributos.id ?? ''}">`;
     const texto = (v) => (v === null || v === undefined ? '' : String(v));
+    const troca = (t) => {
+      el.filhos.forEach((f) => f.remove());
+      el.filhos = [];
+      el.texto = t;
+    };
+    const estilo = {
+      get display() { return el.estilo.display ?? ''; },
+      set display(v) {
+        if (!/^(|none|block|inline|inline-block|flex|inline-flex|grid|contents)$/.test(v)) naoCobre(faltas, `style.display = "${v}"`);
+        el.estilo.display = v;
+      },
+    };
     this.api = estrito(
       {
         id: atributos.id ?? '',
-        style: estrito(this.estilo, `#${atributos.id}.style`),
+        style: estrito(estilo, `${nome}.style`, faltas),
         get className() { return el.atributos.class ?? ''; },
         set className(v) { el.atributos.class = String(v); },
         get href() { return el.atributos.href; },
@@ -109,64 +218,146 @@ class Elemento {
         get src() { return el.atributos.src; },
         set src(v) { el.atributos.src = String(v); },
         get textContent() { return el.textContent; },
-        set textContent(v) { el.filhos = []; el.texto = texto(v); },
-        set innerHTML(v) { el.innerHTMLs.push(texto(v)); el.filhos = []; el.texto = semTags(texto(v)); },
+        set textContent(v) { troca(texto(v)); },
+        set innerHTML(v) { el.innerHTMLs.push(texto(v)); troca(semTags(texto(v))); },
       },
-      `<${tag} id="${atributos.id ?? ''}">`,
+      nome,
+      faltas,
     );
   }
 
   get classes() { return (this.atributos.class ?? '').split(/\s+/).filter(Boolean); }
   get textContent() { return this.texto + this.filhos.map((f) => f.textContent).join(''); }
+  /** O elemento e os ancestrais, de dentro para fora. */
+  get linha() { return [this, ...(this.pai?.linha ?? [])]; }
+  remove() {
+    this.removido = true;
+    this.filhos.forEach((f) => f.remove());
+  }
 }
 
-/** Lê o HTML publicado: elementos, scripts em ordem e as regras `… { display: none }` do <style>. */
-function analisa(html) {
-  const elementos = [];
+/** Lê o HTML publicado: elementos, scripts em ordem e o CSS que esconde. HTML que não lê é erro. */
+function analisa(html, pagina, faltas = []) {
+  const todos = [];
   const scripts = [];
   let css = '';
   let atual = null;
-  const limpo = html.replace(/<!--[\s\S]*?-->/g, '');
-  const re = /<(script|style)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>([\s\S]*?)<\/\1>|<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/g;
-  const atributosDe = (s) =>
-    Object.fromEntries(
-      [...s.matchAll(/([^\s=/"'>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)].map((m) => [
-        m[1].toLowerCase(),
-        m[2] ?? m[3] ?? m[4] ?? '',
-      ]),
-    );
-  for (const m of limpo.matchAll(re)) {
-    if (m[1] === 'style') css += m[3];
-    else if (m[1] === 'script') scripts.push({ atributos: atributosDe(m[2]), codigo: m[3] });
-    else if (m[7] !== undefined) {
-      if (atual && m[7].trim()) atual.texto += m[7].trim();
-    } else if (m[4]) {
-      const tag = m[5].toLowerCase();
-      let no = atual;
-      while (no && no.tag !== tag) no = no.pai;
-      if (no) atual = no.pai;
-    } else {
-      const el = new Elemento(m[5].toLowerCase(), atributosDe(m[6]), atual);
+  let svg = 0;
+  const ATRIBUTOS = String.raw`((?:"[^"]*"|'[^']*'|[^>"'])*)`;
+  const re = new RegExp(
+    [
+      String.raw`<!doctype[^>]*>`,
+      String.raw`(<!--[\s\S]*?-->)`,
+      String.raw`<(script|style|title|noscript)\b${ATRIBUTOS}>([\s\S]*?)<\/\2\s*>`,
+      String.raw`<(\/?)([a-z][\w-]*)${ATRIBUTOS}>`,
+      String.raw`([^<]+)`,
+    ].join('|'),
+    'giy',
+  );
+  const atributosDe = (s, tag) => {
+    const saida = {};
+    for (const m of s.matchAll(/([^\s=/"'>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
+      const nome = m[1].toLowerCase();
+      assert.ok(!(nome in saida), `<${tag}>: atributo ${nome} repetido`);
+      saida[nome] = m[2] ?? m[3] ?? m[4] ?? '';
+      const permitido = nome === 'onerror' && tag === 'img';
+      assert.ok(permitido || !/^on/.test(nome), `<${tag}>: atributo ${nome} ${NAO_COBERTO}`);
+      assert.ok(!['hidden', 'inert', 'popover'].includes(nome), `<${tag}>: atributo ${nome} ${NAO_COBERTO}`);
+    }
+    return saida;
+  };
+  const folha = (a) => {
+    assert.deepEqual(Object.keys(a).filter((n) => !['rel', 'href', 'type'].includes(n)), [], `<link rel="stylesheet">: atributo que ${NAO_COBERTO}`);
+    if (FONTES_GOOGLE.test(a.href)) return;
+    const url = new URL(a.href, `${SITE}/${pagina}`);
+    assert.equal(url.origin, SITE, `stylesheet ${a.href} ${NAO_COBERTO}`);
+    assert.ok(fs.existsSync(noDist(arquivoDe(url))), `stylesheet ${a.href} não existe em dist/`);
+    css += `\n${ler(arquivoDe(url))}`;
+  };
+
+  for (let pos = 0; pos < html.length; pos = re.lastIndex) {
+    re.lastIndex = pos;
+    const m = re.exec(html);
+    assert.ok(m, `HTML que o teste não lê (comentário ou tag não fechada?): ${JSON.stringify(html.slice(pos, pos + 60))}`);
+    const [, comentario, bruta, atributosBruta, conteudo, fecha, nomeTag, resto, textoSolto] = m;
+    if (comentario) {
+      assert.ok(!/^<!--(>|->)|--!>/.test(comentario), `comentário HTML malformado: ${comentario.slice(0, 40)}`);
+    } else if (bruta) {
+      const tag = bruta.toLowerCase();
+      const a = atributosDe(atributosBruta, tag);
+      assert.ok(!conteudo.toLowerCase().includes(`</${tag}`), `</${tag}> malformado`);
+      if (tag === 'style') {
+        assert.deepEqual(Object.keys(a), [], `<style> com atributo ${NAO_COBERTO}`);
+        css += `\n${conteudo}`;
+      } else if (tag === 'script') {
+        assert.ok(!conteudo.includes('<!--'), `<!-- dentro de <script> ${NAO_COBERTO}`);
+        scripts.push({ atributos: a, codigo: conteudo, vistos: todos.length });
+      }
+    } else if (textoSolto !== undefined) {
+      if (atual && textoSolto.trim()) atual.texto += textoSolto.trim();
+    } else if (fecha) {
+      const tag = nomeTag.toLowerCase();
+      assert.equal(atual?.tag, tag, `</${tag}> fecha outra tag`);
+      if (tag === 'svg') svg -= 1;
+      atual = atual.pai;
+    } else if (nomeTag) {
+      const tag = nomeTag.toLowerCase();
+      assert.ok(!NAO_COBERTAS.has(tag), `<${tag}> ${NAO_COBERTO}`);
+      const a = atributosDe(resto, tag);
+      const el = new Elemento(tag, a, atual, faltas);
       atual?.filhos.push(el);
-      elementos.push(el);
-      if (!VAZIAS.has(el.tag) && !m[6].endsWith('/')) atual = el;
+      todos.push(el);
+      if (tag === 'link' && a.rel?.toLowerCase().split(/\s+/).includes('stylesheet')) folha(a);
+      if (tag === 'meta') {
+        assert.doesNotMatch(a['http-equiv'] ?? '', /content-security-policy/i, 'CSP por <meta> bloqueia o script do convite');
+      }
+      if (tag === 'svg') svg += 1;
+      const fechada = resto.trimEnd().endsWith('/');
+      if (svg && fechada) {
+        if (tag === 'svg') svg -= 1;
+      } else if (!VAZIAS.has(tag)) {
+        assert.ok(!fechada, `<${tag}/> não fecha a tag em HTML`);
+        atual = el;
+      }
     }
   }
-  const escondidosPorCss = [...css.matchAll(/([#.][\w-]+)\s*\{[^}]*\bdisplay\s*:\s*none\b[^}]*\}/g)].map((m) => m[1]);
-  const casa = (el, seletor) =>
-    seletor[0] === '#' ? el.atributos.id === seletor.slice(1) : el.classes.includes(seletor.slice(1));
-  const acha = (seletor) => {
-    assert.match(seletor, /^[#.][\w-]+$/, `DOM mínimo: seletor ${seletor} não é coberto`);
-    return elementos.find((el) => casa(el, seletor)) ?? null;
+  assert.equal(atual, null, `<${atual?.tag}> não fechada`);
+
+  const ids = todos.map((e) => e.atributos.id).filter((id) => id !== undefined);
+  for (const id of ids) assert.equal(ids.indexOf(id), ids.lastIndexOf(id), `id "${id}" repetido`);
+
+  const regras = regrasCss(css);
+  const casa = (el, s) =>
+    s === '*' || (s[0] === '#' ? el.atributos.id === s.slice(1) : s[0] === '.' ? el.classes.includes(s.slice(1)) : el.tag === s);
+  const acha = (seletor, ate = todos.length) => {
+    if (!/^[#.][\w-]+$/.test(seletor)) naoCobre(faltas, `seletor ${seletor}`);
+    return todos.slice(0, ate).find((el) => !el.removido && casa(el, seletor)) ?? null;
   };
-  const visivel = (el) => {
-    for (let no = el; no; no = no.pai) {
-      const display = no.estilo.display || (escondidosPorCss.some((s) => casa(no, s)) ? 'none' : '');
-      if (display === 'none') return false;
+  /** Valor em vigor no próprio elemento: style, depois especificidade, depois ordem. */
+  const valor = (el, prop) => {
+    if (el.estilo[prop]) return el.estilo[prop];
+    let melhor = null;
+    for (const r of regras) {
+      if (r.prop !== prop || !casa(el, r.seletor)) continue;
+      if (!melhor || especificidade(r.seletor) >= especificidade(melhor.seletor)) melhor = r;
     }
-    return true;
+    return melhor?.valor;
   };
-  return { elementos, scripts, acha, visivel };
+  const esconde = (el, prop) => {
+    const v = valor(el, prop);
+    return v !== undefined && ESCONDE[prop](v);
+  };
+  /** Propriedade herdada: vale a do ancestral mais próximo que a declara. */
+  const herda = (el, prop) => {
+    const dono = el.linha.find((no) => valor(no, prop) !== undefined);
+    return dono !== undefined && esconde(dono, prop);
+  };
+  const visivel = (el) =>
+    !el.removido &&
+    !herda(el, 'visibility') &&
+    !el.linha.some((no) => ['display', 'opacity', 'content-visibility'].some((p) => esconde(no, p)));
+  const tocavel = (el) => visivel(el) && !herda(el, 'pointer-events');
+  return { todos, scripts, acha, visivel, tocavel, get elementos() { return todos.filter((e) => !e.removido); } };
 }
 
 // ---------------------------------------------------------------- navegador
@@ -174,26 +365,65 @@ function analisa(html) {
 function pako() {
   const bytes = fs.readFileSync(path.join(raiz, 'node_modules', 'pako', 'dist', 'pako.min.js'));
   assert.equal(sha256(bytes), PAKO_SHA256, 'o pako 2.1.0 do node_modules não é o do cdnjs (sha256)');
-  return bytes.toString('utf8');
+  return bytes;
 }
 
-/** Código de um <script src>: o cdnjs fixo vira o arquivo do lockfile; local vira o de dist/. */
-function codigoExterno(src, pagina) {
+/** Bytes de um <script src>: o cdnjs fixo vira o arquivo do lockfile; local vira o de dist/. */
+function bytesExternos(src, pagina) {
   if (src === PAKO_URL) return pako();
   const url = new URL(src, `${SITE}/${pagina}`);
   if (url.origin !== SITE) throw new Error(`${pagina}: <script src="${src}"> externo não previsto`);
   const caminho = arquivoDe(url);
   assert.ok(fs.existsSync(noDist(caminho)), `${pagina}: <script src="${src}"> não existe em dist/`);
-  return ler(caminho);
+  return fs.readFileSync(noDist(caminho));
 }
+
+/** Scripts que o navegador executa, na ordem: os de `defer` por último. Atributo não previsto é erro. */
+function scriptsEmOrdem(scripts, pagina) {
+  const js = scripts.filter(({ atributos: a }) => a.type !== 'application/ld+json');
+  for (const { atributos: a } of js) {
+    const nome = a.src === undefined ? '<script>' : `<script src="${a.src}">`;
+    for (const n of Object.keys(a)) {
+      assert.ok(['src', 'type', 'defer', 'integrity', 'crossorigin'].includes(n), `${pagina}: ${nome} com atributo ${n}, que ${NAO_COBERTO}`);
+    }
+    assert.ok(['', 'text/javascript'].includes(a.type ?? ''), `${pagina}: <script type="${a.type}"> ${NAO_COBERTO}`);
+    if (a.src === undefined) {
+      assert.ok(a.integrity === undefined && a.crossorigin === undefined, `${pagina}: integrity/crossorigin em script inline`);
+      continue;
+    }
+    const bytes = bytesExternos(a.src, pagina);
+    if (a.crossorigin !== undefined) {
+      assert.ok(a.integrity !== undefined && ['', 'anonymous'].includes(a.crossorigin), `${pagina}: ${nome} com crossorigin, que ${NAO_COBERTO}`);
+    }
+    if (a.integrity === undefined) continue;
+    const m = a.integrity.match(/^(sha256|sha384|sha512)-([A-Za-z0-9+/]+={0,2})$/);
+    assert.ok(m, `${pagina}: integrity "${a.integrity}" ${NAO_COBERTO}`);
+    assert.equal(m[2], createHash(m[1]).update(bytes).digest('base64'), `${pagina}: integrity de ${nome} não é o dos bytes`);
+    assert.ok(a.src !== PAKO_URL || a.crossorigin !== undefined, `${pagina}: integrity em outro domínio exige crossorigin`);
+  }
+  const adiado = ({ atributos: a }) => a.defer !== undefined && a.src !== undefined;
+  return [...js.filter((s) => !adiado(s)), ...js.filter(adiado)];
+}
+
+/** Globais do navegador que a página hoje não usa: tocar neles (até `typeof`) reprova. */
+const GLOBAIS_NAO_COBERTOS = [
+  'addEventListener', 'removeEventListener', 'alert', 'confirm', 'prompt', 'open', 'close', 'stop', 'fetch',
+  'XMLHttpRequest', 'WebSocket', 'localStorage', 'sessionStorage', 'indexedDB', 'caches', 'matchMedia',
+  'getComputedStyle', 'requestAnimationFrame', 'requestIdleCallback', 'setInterval', 'clearTimeout', 'clearInterval',
+  'queueMicrotask', 'MutationObserver', 'IntersectionObserver', 'customElements', 'navigation', 'postMessage',
+  'screen', 'performance', 'crypto', 'top', 'parent', 'frames', 'opener', 'URL',
+];
 
 /** Abre a página com `busca` (`?d=…#…`) e para antes de disparar os prazos do setTimeout. */
 function abre(pagina, busca, { semExternos = false } = {}) {
   const url = new URL(`${SITE}/${pagina}${busca}`);
-  const dom = analisa(ler(pagina));
+  const faltas = [];
+  const dom = analisa(ler(pagina), pagina, faltas);
   const navegacoes = [];
   const prazos = [];
-  const navega = (para) => navegacoes.push(String(para));
+  const navega = (para) => void navegacoes.push(String(para));
+  // Um script só enxerga os elementos que vêm antes dele; depois da carga, todos.
+  let vistos = 0;
   const location = estrito(
     {
       search: url.search,
@@ -207,16 +437,20 @@ function abre(pagina, busca, { semExternos = false } = {}) {
       toString: () => url.href,
     },
     'location',
+    faltas,
   );
   const janela = {
     document: estrito(
       {
-        getElementById: (id) => dom.elementos.find((el) => el.atributos.id === String(id))?.api ?? null,
-        querySelector: (s) => dom.acha(s)?.api ?? null,
-        body: dom.elementos.find((el) => el.tag === 'body').api,
+        getElementById: (id) => dom.todos.slice(0, vistos).find((e) => !e.removido && e.atributos.id === String(id))?.api ?? null,
+        querySelector: (s) => dom.acha(s, vistos)?.api ?? null,
+        get body() { return dom.todos.slice(0, vistos).find((e) => e.tag === 'body')?.api ?? null; },
       },
       'document',
+      faltas,
     ),
+    navigator: estrito({}, 'navigator', faltas),
+    history: estrito({}, 'history', faltas),
     console: { log() {}, warn() {}, error() {} },
     setTimeout: (fn, ms) => prazos.push({ fn, ms }),
     atob,
@@ -225,18 +459,30 @@ function abre(pagina, busca, { semExternos = false } = {}) {
     onload: null,
   };
   Object.defineProperty(janela, 'location', { get: () => location, set: navega, enumerable: true });
+  for (const nome of GLOBAIS_NAO_COBERTOS) {
+    const falha = () => naoCobre(faltas, nome);
+    Object.defineProperty(janela, nome, { get: falha, set: falha, configurable: true });
+  }
   janela.window = janela;
   const contexto = vm.createContext(janela);
-  for (const { atributos, codigo } of dom.scripts) {
-    const tipo = atributos.type ?? '';
-    if (tipo === 'application/ld+json') continue;
-    assert.ok(['', 'text/javascript'].includes(tipo), `${pagina}: <script type="${tipo}"> não é coberto`);
-    if (atributos.src === undefined) vm.runInContext(codigo, contexto, { filename: pagina });
-    else if (!semExternos) vm.runInContext(codigoExterno(atributos.src, pagina), contexto, { filename: atributos.src });
+  const exigeCoberto = () => {
+    assert.deepEqual(faltas, [], 'a página usa o que o DOM mínimo não cobre');
+    const manipuladores = Object.keys(janela).filter((k) => /^on[a-z]+$/.test(k) && k !== 'onload');
+    assert.deepEqual(manipuladores, [], `window.on… ${NAO_COBERTO}`);
+  };
+  for (const { atributos, codigo, vistos: ate } of scriptsEmOrdem(dom.scripts, pagina)) {
+    const externo = atributos.src !== undefined;
+    if (externo && semExternos) continue;
+    vistos = externo && atributos.defer !== undefined ? dom.todos.length : ate;
+    const fonte = externo ? bytesExternos(atributos.src, pagina).toString('utf8') : codigo;
+    vm.runInContext(fonte, contexto, { filename: atributos.src ?? pagina });
   }
+  vistos = dom.todos.length;
   assert.equal(typeof janela.onload, 'function', `${pagina}: a página não registrou window.onload`);
   janela.onload();
-  return { ...dom, contexto, navegacoes, prazos };
+  exigeCoberto();
+  const { todos, acha, visivel, tocavel } = dom;
+  return { todos, acha, visivel, tocavel, contexto, navegacoes, prazos, exigeCoberto, get elementos() { return dom.elementos; } };
 }
 
 /** Elemento por id, com a mensagem de quem falta. */
@@ -245,15 +491,35 @@ function el(p, id) {
   assert.ok(e, `o HTML publicado não tem o id "${id}"`);
   return e;
 }
-const texto = (p, id) => el(p, id).textContent.replace(/ /g, ' ');
+const texto = (p, id) => el(p, id).textContent.replace(/\u00a0/g, ' ');
+
+/** Link de verdade: `<a>` com texto, à vista, que recebe o toque e navega no próprio lugar. */
+function exigeLink(p, e, nome) {
+  assert.equal(e.tag, 'a', `${nome} não é <a>`);
+  assert.notEqual(e.textContent.trim(), '', `${nome} está sem texto`);
+  assert.ok(p.visivel(e), `${nome} está escondido`);
+  assert.ok(p.tocavel(e), `${nome} não recebe o toque (pointer-events)`);
+  for (const a of ['download', 'target']) assert.ok(!(a in e.atributos), `${nome} com atributo ${a}`);
+}
+
+/** Link da Play: o href inteiro, à vista e tocável. */
+function exigePlay(p) {
+  const play = p.elementos.filter((e) => /play\.google\.com/.test(e.atributos.href ?? ''));
+  assert.equal(play.length, 1, 'o convite tem um link da Play');
+  assert.equal(play[0].atributos.href, `https://play.google.com/store/apps/details?id=${PACOTE}`, 'href do link da Play');
+  exigeLink(p, play[0], 'o link da Play');
+}
 
 /** Botão e redirecionamento: mesmo token, uma atribuição só, a 1.500 ms. */
 function exigeAbertura(p, token) {
   assert.ok(p.visivel(el(p, 'open-app-btn')), 'o botão "Abrir no LottoExpert" está escondido');
   assert.equal(el(p, 'open-app-btn').atributos.href, ESQUEMA + token, 'href do botão');
+  exigeLink(p, el(p, 'open-app-btn'), 'o botão "Abrir no LottoExpert"');
+  exigePlay(p);
   assert.deepEqual(p.navegacoes, [], 'redirecionou antes do prazo');
   assert.deepEqual(p.prazos.map((x) => x.ms), [1500], 'o redirecionamento é um prazo só, de 1.500 ms');
   p.prazos[0].fn();
+  p.exigeCoberto();
   assert.deepEqual(p.navegacoes, [ESQUEMA + token], 'window.location do redirecionamento');
   assert.equal(p.prazos.length, 1, 'o redirecionamento se repete');
 }
@@ -302,6 +568,53 @@ function v2Com(token, posicao, valor) {
   return `2.${gzip64(corpo)}`;
 }
 
+/** O que o token leva: lido aqui só para provar que a borda está mesmo no vetor. */
+function conteudo({ token, formato }) {
+  if (formato === 'v1') {
+    const d = JSON.parse(zlib.gunzipSync(Buffer.from(token, 'base64url')));
+    const numeros = (x) => (x === undefined ? [] : JSON.parse(x));
+    return {
+      l: d.l, nome: d.n, concurso: d.c, cotas: d.s, centavos: Math.round(d.cost * 100),
+      jogos: d.t.map((j) => (typeof j === 'string' ? { dezenas: numeros(j), trevos: [] } : { dezenas: numeros(j.n), trevos: numeros(j.t), extra: j.extra })),
+    };
+  }
+  const b = corpoV2(token);
+  let pos = 0;
+  const varint = () => {
+    let r = 0;
+    for (let peso = 1; ; peso *= 128) {
+      const x = b[pos++];
+      r += (x % 128) * peso;
+      if (x < 128) return r;
+    }
+  };
+  const str = () => {
+    const n = varint();
+    pos += n;
+    return b.toString('utf8', pos - n, pos);
+  };
+  const mascara = (n) => {
+    const bytes = b.subarray(pos, (pos += n));
+    return [...bytes].flatMap((x, i) => [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => x & (1 << k)).map((k) => i * 8 + k + 1));
+  };
+  const [versao, l, flags, largura] = b.subarray(0, (pos = 4));
+  assert.equal(versao, 2);
+  const [concurso, centavos, cotas, nome] = [varint(), varint(), varint(), str()];
+  const fimDoNome = pos;
+  const dicionario = Array.from({ length: varint() }, str);
+  const jogos = Array.from({ length: varint() }, () => {
+    const jogo = { dezenas: mascara(largura), trevos: flags & 1 ? mascara(1) : [] };
+    const extra = flags & 2 ? varint() : 0;
+    if (extra) jogo.extra = dicionario[extra - 1];
+    return jogo;
+  });
+  assert.equal(pos, b.length, 'sobrou byte no v2');
+  return { l, nome, concurso, cotas, centavos, jogos, dicionario, fimDoNome };
+}
+
+/** v2 cujo corpo acaba em `fim` (e, se houver, continua em `cauda`), recomprimido: gzip válido. */
+const v2Cortado = (token, fim, cauda = []) => `2.${gzip64(Buffer.concat([corpoV2(token).subarray(0, fim), Buffer.from(cauda)]))}`;
+
 function testes() {
   // -------------------------------------------------------------- cobertura dos vetores
 
@@ -349,6 +662,8 @@ function testes() {
     for (const v of vetores.filter((x) => x.origem === 'jvm' && NOVE.includes(x.caso))) {
       assert.equal(v.caso, `loteria-${v.esperado.l}`, v.id);
     }
+    for (const v of vetores.filter((x) => x.caso === 'nome-acento-emoji')) assert.equal(v.esperado.nome, 'Bolão São João 🍀', v.id);
+    for (const v of vetores.filter((x) => x.caso === 'nome-html')) assert.equal(v.esperado.nome, '<b>&"', v.id);
     assert.equal(vetor('nome-acento-emoji', 'v2').esperado.nome, 'Bolão São João 🍀');
     assert.equal(vetor('nome-html', 'v1').esperado.nome, '<b>&"');
   });
@@ -365,6 +680,54 @@ function testes() {
     const { esperado } = vetor('centavos-e-varint-de-2-bytes', 'v2');
     assert.ok(Number(esperado.concurso) > 127 && Number(esperado.cotas) > 127, 'varint de 2 bytes');
     assert.equal(esperado.valor, 'R$ 1.234,56');
+  });
+
+  test('vetores: cada borda tem a loteria e o conteúdo que o nome diz', () => {
+    const dezenas = (c) => c.jogos.reduce((n, j) => n + j.dezenas.length, 0);
+    const tamanhos = (c) => [...new Set(c.jogos.map((j) => j.dezenas.length))].sort((a, b) => a - b);
+    const BORDA = {
+      'nome-acento-emoji': [2, (c) => c.nome === 'Bolão São João 🍀'],
+      'nome-html': [4, (c) => c.nome === '<b>&"'],
+      'milionaria-trevos': [9, (c) => c.jogos.every((j) => j.trevos.length === 2) && new Set(c.jogos.map((j) => j.trevos.join())).size > 1],
+      'timemania-times': [6, (c) => c.jogos.every((j) => j.extra) && new Set(c.jogos.map((j) => j.extra)).size === 4],
+      'dia-de-sorte-marco': [8, (c) => c.jogos.every((j) => j.extra === 'Março')],
+      'lotomania-dezena-100': [5, (c) => c.jogos.every((j) => j.dezenas.length === 50 && j.dezenas.includes(100))],
+      'centavos-e-varint-de-2-bytes': [7, (c) => c.centavos === 123456 && c.concurso === 2750 && c.cotas === 300],
+      'fronteira-lotofacil-90': [1, (c) => dezenas(c) === 90 && c.jogos.length === 6],
+      'fronteira-lotofacil-105': [1, (c) => dezenas(c) === 105 && c.jogos.length === 7],
+      'fronteira-timemania-100': [6, (c) => dezenas(c) === 100 && c.jogos.length === 10],
+      'fronteira-timemania-101': [6, (c) => dezenas(c) === 101 && tamanhos(c).join() === '10,11'],
+      'lista-de-texto': [2, (c) => c.jogos.every((j) => j.dezenas.length === 6)],
+      'teste-do-app': [2, (c) => c.nome === 'Amigos' && c.concurso === 2750 && c.jogos.length === 1],
+    };
+    for (const max of [115, 150]) {
+      BORDA[`maximo-lotomania-${max}`] = [5, (c) => c.jogos.length === max && dezenas(c) === max * 50];
+      BORDA[`maior-v1-lotomania-${max}`] = [5, (c) => c.jogos.length === max && c.jogos.every((j) => j.dezenas.length === 50 && j.dezenas.includes(0))];
+    }
+    for (const [l] of Object.entries(LOTERIAS)) BORDA[`loteria-${l}`] = [Number(l), (c) => c.jogos.length > 0];
+    for (const v of vetores.filter((x) => x.origem !== 'aparelho')) {
+      assert.ok(v.caso in BORDA, `${v.id}: caso sem conteúdo declarado`);
+      const [l, prova] = BORDA[v.caso];
+      const c = conteudo(v);
+      assert.deepEqual([v.esperado.l, c.l], [l, l], `${v.id}: loteria`);
+      assert.ok(prova(c), `${v.id}: o conteúdo do token não é o da borda`);
+      const centavos = Number(v.esperado.valor.replace(/\D/g, ''));
+      assert.deepEqual(
+        [c.nome, String(c.concurso), String(c.cotas), String(c.jogos.length), c.centavos],
+        [v.esperado.nome, v.esperado.concurso, v.esperado.cotas, v.esperado.jogos, centavos],
+        `${v.id}: esperado`,
+      );
+    }
+    for (const v of vetores.filter((x) => x.formato === 'v2' && x.caso === 'timemania-times')) {
+      assert.equal(conteudo(v).dicionario.length, 4, `${v.id}: dicionário`);
+    }
+  });
+
+  test('vetores: token de aparelho não é cópia de outro', () => {
+    for (const v of vetores.filter((x) => x.origem === 'aparelho')) {
+      const iguais = vetores.filter((x) => x !== v && x.token === v.token).map((x) => x.id);
+      assert.deepEqual(iguais, [], `${v.id}: token igual ao de outro vetor`);
+    }
   });
 
   test('vetores: `aparelho` é pendente (nenhum vetor) ou presente (v1 e v2)', () => {
@@ -410,6 +773,12 @@ function testes() {
       'v2 cortado em 8': v2.slice(0, 8),
       'v2 cortado em 40': v2.slice(0, 40),
       'v2 de outra versão binária': v2Com(v2, 0, 3),
+      // gzip íntegro, corpo curto: só a própria página percebe.
+      'v2 com o corpo cortado depois do cabeçalho': v2Cortado(v2, 4),
+      'v2 com o corpo cortado no meio do nome': v2Cortado(v2, conteudo({ token: v2, formato: 'v2' }).fimDoNome - 3),
+      'v2 com o corpo cortado depois do nome': v2Cortado(v2, conteudo({ token: v2, formato: 'v2' }).fimDoNome),
+      // Tamanho do nome num varint que estoura o número: só o "string truncada" o barra.
+      'v2 com tamanho de nome impossível': v2Cortado(v2, 4, [1, 1, 1, ...Array(160).fill(0x80), 0]),
       'JSON null': gzip64('null'),
       'v1 sem pako': v1,
       'v2 sem pako': v2,
@@ -475,7 +844,7 @@ function testes() {
 
     test(`${nomePagina}: favicon, ícone substituto, og:image e link da Play`, () => {
       const url = `${SITE}/${pagina}`;
-      const { elementos } = analisa(ler(pagina));
+      const { elementos } = analisa(ler(pagina), pagina);
       const favicon = elementos.find((e) => e.tag === 'link' && e.atributos.rel === 'icon');
       exigePng(arquivoDe(favicon.atributos.href, url));
       const icone = elementos.find((e) => e.atributos.id === 'lottery-icon');
@@ -548,8 +917,20 @@ async function producao(base) {
   process.exitCode = falhas ? 1 : 0;
 }
 
-if (process.argv.includes('--producao')) {
-  const i = process.argv.indexOf('--base');
-  if (i > 0 && !/^https?:\/\//.test(process.argv[i + 1] ?? '')) throw new Error('--base pede uma URL http(s)');
-  await producao((i > 0 ? process.argv[i + 1] : SITE).replace(/\/+$/, ''));
-} else testes();
+/** Argumentos da linha de comando; o que não se conhece é erro (`--base=…` rodaria contra o site errado). */
+function argumentos([...args]) {
+  const saida = { producao: false, base: SITE };
+  while (args.length) {
+    const a = args.shift();
+    if (a === '--producao') saida.producao = true;
+    else if (a === '--base' && saida.producao) {
+      saida.base = (args.shift() ?? '').replace(/\/+$/, '');
+      if (!/^https?:\/\/[^/]/.test(saida.base)) throw new Error('--base pede uma URL http(s)');
+    } else throw new Error(`argumento desconhecido: ${a} (uso: --producao [--base URL])`);
+  }
+  return saida;
+}
+
+const { producao: emProducao, base } = argumentos(process.argv.slice(2));
+if (emProducao) await producao(base);
+else testes();
