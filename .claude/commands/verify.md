@@ -14,7 +14,8 @@ npm run test:css        # plugin sem-polyfill (ADR-008 §7)
 npm run test:landing    # espelho das landings (exigeEspelho, ADR-007)
 npm run build && python3 tools/check_site.py --raiz dist
 python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py   # regras de i18n e da lista de apps
-(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)   # convite, assetlinks, og:image do convite, CNAME (D13)
+(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)   # convite, assetlinks, og:image do convite, CNAME (D13) e ícones das loterias (D40)
+npm run test:convite    # o convite de dist/ abre com os tokens de cada versão do app (WP-39, D40; sem rede)
 npx html-validate 'dist/**/*.html'
 lychee --offline --no-progress --root-dir "$PWD/dist" 'dist/**/*.html'   # se o binário não estiver instalado: "não verificado"
 git diff --stat develop...HEAD        # nenhum arquivo fora dos Arquivos-alvo do WP (escrituração em .claude/context/ é permitida)
