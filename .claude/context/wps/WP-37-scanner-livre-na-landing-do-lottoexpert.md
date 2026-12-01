@@ -202,3 +202,16 @@ Promessa de "livre" vista por quem chega da campanha não se desfaz; por isso o 
 **Fora de escopo:** ficha da Play, descrição da assinatura e Console; criativos da campanha, adkit e
 anúncios; código do app; texto legal; convite (WP-23, WP-29); páginas de conteúdo (WP-31); nome do plano
 (WP-38).
+
+**Relato do passo 8 e do navegador (2026-12-01):**
+
+- `hero.png`: Home da 2.08.00 (Sobre mostra "Versão 2.08.00" e "Conheça o Premium", plano gratuito), AVD `lotto-api34` em `-read-only`,
+  porta 5590, 1080×1920, densidade 420, tema claro, barra em demo mode (10:00). Build debug da tag `9f5b67fe` num clone à parte, com o
+  `google-services.stub.json` do CI do app: sem credencial, o app não sincroniza e mostra os dados embutidos. Com o relógio em 2026-12-01,
+  Dupla Sena e Dia de Sorte diziam "Ainda não atualizado"; por isso o relógio foi posto em 2026-11-30 19:30. As duas mostram 30/11, as
+  outras sete 01 ou 02/12. Sem os números nos cartões (instalação nova). Tudo isto foi dito ao usuário antes da aprovação.
+- Aprovação, literal: "aprovo a captura e a página, pode seguir" (usuário, 2026-12-01), depois de receber a captura, a comparação com a
+  atual e o endereço da prévia local (pt e en) com a lista de "Só no navegador". sha256 aprovado:
+  `00a25cfc9d9c4275138ebe321353444938ef5b0ce1ea36dade097663c2d7994b`. O relato não detalhou viewport por viewport.
+- Teste vermelho (passo 4), antes da troca: 12 erros, em `src/i18n/lottoexpert.ts:88`, `:189`, `:277` e `:378` e no HTML pt e en. Depois: 0.
+  As 5 mutações e a frase inteira de T7 reprovaram, com `arquivo:linha`.
