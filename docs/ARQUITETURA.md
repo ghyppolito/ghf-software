@@ -43,6 +43,8 @@ Imagem **exibida** na página não fica em `public/`: sai de `src/assets/img/` p
 O símbolo do nav e o `ghf-logo-v1.png` saem de `tools/logo/gerar.mjs` (`sharp`, fora do build e do CI; saída nunca em `public/`).
 As `og:image` saem de `tools/og/gerar.mjs` (modelo em `tools/og/modelo.html`, Chrome do sistema e `sharp`),
 fora do build e do CI: o JPEG commitado é o artefato, e `tools/check_site.py` §14 o confere.
+A arte `convite` (captura em `tools/og/capturas/`) sai em `convite.png`, ou `.jpg` se não couber, e substitui
+`public/assets/lottoexpert_app_mockup.png`, de caminho fixo: só o `contrato.sha256` a confere (D42).
 
 O convite, o `public/.well-known/assetlinks.json`, a `og:image` do convite, o `CNAME`, os 9 ícones das
 loterias e o `lottoexpert.png` (que o convite monta por JS, D40) têm hash fixo em

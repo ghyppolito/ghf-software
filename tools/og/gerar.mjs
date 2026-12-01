@@ -1,13 +1,17 @@
 #!/usr/bin/env node
-// Imagens de compartilhamento 1200×630 (WP-20, D16; composições aprovadas pelo usuário em 2026-11-29).
+// Imagens de compartilhamento 1200×630 (WP-20, D16; composições aprovadas pelo usuário em 2026-11-29) e a
+// imagem 1024×1024 do convite atual do bolão (WP-41, D42, D43).
 //
 //   node tools/og/gerar.mjs [--saida <dir>]
 //
 // Preenche tools/og/modelo.html, fotografa com o Chrome do sistema (`google-chrome`, ou o caminho em
 // $CHROME) e grava <nome>-v1.jpg com o `sharp` do lockfile (dependência do astro). A saída padrão é
 // uma pasta nova do diretório temporário, nunca public/: quem publica copia para public/assets/og/
-// depois da aprovação, e arte nova é -v2, nunca sobrescrita (a prévia fica em cache pela URL).
-// Não roda no build nem no CI: o raster muda com a versão do Chrome, e o JPEG commitado é o artefato.
+// depois da aprovação, e arte nova é -v2, nunca sobrescrita (a prévia fica em cache pela URL), menos a do
+// convite (abaixo).
+// Não roda no build nem no CI: o raster muda com a versão do Chrome, e o arquivo commitado é o artefato.
+// A do convite sai em convite.png (PNG) e, se o PNG não couber no teto, em convite.jpg: ela substitui os
+// bytes de public/assets/lottoexpert_app_mockup.png, caminho fixo no <head> do convite.
 // Falha se faltar arquivo, token ou Chrome, se uma imagem for ampliada ou se o JPEG não couber.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -53,6 +57,14 @@ async function comCaptura(nome, icone, captura, largura = 280) {
     + `<div class="d"><div class="f"><img width="${largura}" src="${await imagem(captura, largura)}"></div></div>`;
 }
 
+// Arte quadrada do convite: ícone e nome em cima, aparelho embaixo (larguras de modelo.html .q).
+async function convite() {
+  const largura = 440;
+  const pasta = path.join(AQUI, 'capturas');
+  return `<div class="t q"><img src="${await imagem('lottoexpert_favicon_v3.png', 96, 96)}"><h1>LottoExpert</h1></div>`
+    + `<div class="d q"><div class="f"><img width="${largura}" src="${await imagem('convite-bolao-2-08-00.png', largura, 0, pasta)}"></div></div>`;
+}
+
 async function soIcone(nome, icone, pasta) {
   return `<div class="m linha"><img src="${await imagem(icone, 120, 0, pasta)}"><h1>${nome}</h1></div>`;
 }
@@ -85,6 +97,7 @@ const ARTES = {
     centro: '50%',
     corpo: () => soIcone('EclipseGo', 'eclipse-go.png', path.join(REPO, 'public', 'assets')),
   },
+  convite: { acento: '--color-app-lotto', centro: '50%', corpo: convite, largura: 1024, altura: 1024, fixa: true },
 };
 
 const { values } = parseArgs({ options: { saida: { type: 'string' } } });
@@ -125,10 +138,13 @@ process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));
 const prontas = [];
 for (const [nome, arte] of Object.entries(ARTES)) {
   const corpo = await arte.corpo();
+  // `fixa`: a arte substitui um arquivo de caminho fixo: sai em PNG se couber e sem -v1 no nome
+  const { largura = LARGURA, altura = ALTURA, fixa = false } = arte;
   // sem os comentários, que citam nomes de marcador e de token
   let html = modelo.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '')
     .replace('{{fonte}}', fonte).replace('{{acento}}', arte.acento)
-    .replace('{{centro}}', arte.centro).replace('{{corpo}}', corpo);
+    .replace('{{centro}}', arte.centro).replace('{{corpo}}', corpo)
+    .replace('<body>', altura === ALTURA ? '<body>' : `<body style="width: ${largura}px; height: ${altura}px">`);
   html = html.replace('{{tokens}}', tokens(html));
   const sobra = html.match(/\{\{\w+\}\}/);
   if (sobra) falha(`${nome}: marcador ${sobra[0]} sem valor`);
@@ -140,7 +156,7 @@ for (const [nome, arte] of Object.entries(ARTES)) {
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
       '--force-device-scale-factor=1', '--virtual-time-budget=5000',
       // janela maior que a arte: o headless novo desconta a moldura da janela
-      '--window-size=1200,800', `--user-data-dir=${path.join(tmp, 'perfil')}`,
+      `--window-size=${largura},${altura + 170}`, `--user-data-dir=${path.join(tmp, 'perfil')}`,
       '--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND', // nenhuma requisição de rede
       `--screenshot=${foto}`, pathToFileURL(pagina).href,
     ], { stdio: 'pipe', timeout: 60000 });
@@ -148,8 +164,15 @@ for (const [nome, arte] of Object.entries(ARTES)) {
     falha(erro.code === 'ENOENT' ? `Chrome não encontrado (${chrome}); defina $CHROME` : `Chrome: ${erro.message}`);
   }
   if (!existsSync(foto)) falha(`${nome}: o Chrome não gravou a captura`);
-  const recorte = await sharp(foto).extract({ left: 0, top: 0, width: LARGURA, height: ALTURA })
+  const recorte = await sharp(foto).extract({ left: 0, top: 0, width: largura, height: altura })
     .removeAlpha().toBuffer();
+  if (fixa) {
+    const png = await sharp(recorte).png({ compressionLevel: 9 }).toBuffer();
+    if (png.length <= BYTES_MAX) {
+      prontas.push({ nome, bytes: png, saidaComo: `${nome}.png`, largura, altura, detalhe: 'PNG' });
+      continue;
+    }
+  }
   // q88, a qualidade das imagens que o usuário aprovou (2026-11-29); desce só se não couber no teto
   let jpeg;
   let qualidade = QUALIDADE;
@@ -158,19 +181,19 @@ for (const [nome, arte] of Object.entries(ARTES)) {
     if (jpeg.length <= BYTES_MAX) break;
   }
   if (jpeg.length > BYTES_MAX) falha(`${nome}: ${jpeg.length} bytes com qualidade ${QUALIDADE_MIN} (máximo ${BYTES_MAX})`);
-  prontas.push({ nome, jpeg, qualidade });
+  prontas.push({ nome, bytes: jpeg, saidaComo: fixa ? `${nome}.jpg` : `${nome}-v1.jpg`, largura, altura, detalhe: `q${qualidade}` });
 }
 
-// Só aqui, com as 5 prontas, algo é gravado no destino. O rename troca um link no lugar do arquivo em
+// Só aqui, com as 6 prontas, algo é gravado no destino. O rename troca um link no lugar do arquivo em
 // vez de escrever no alvo dele.
 const saida = values.saida === undefined ? mkdtempSync(path.join(tmpdir(), 'ghf-og-')) : path.resolve(values.saida);
 mkdirSync(saida, { recursive: true });
 recusaPublico(saida);
-for (const { nome, jpeg, qualidade } of prontas) {
-  const destino = path.join(saida, `${nome}-v1.jpg`);
+for (const { bytes, saidaComo, largura, altura, detalhe } of prontas) {
+  const destino = path.join(saida, saidaComo);
   const parcial = mkdtempSync(path.join(saida, '.parcial-'));
-  writeFileSync(path.join(parcial, 'arte.jpg'), jpeg);
-  renameSync(path.join(parcial, 'arte.jpg'), destino);
+  writeFileSync(path.join(parcial, 'arte'), bytes);
+  renameSync(path.join(parcial, 'arte'), destino);
   rmSync(parcial, { recursive: true });
-  console.log(`${destino}  ${LARGURA}×${ALTURA}  q${qualidade}  ${jpeg.length} bytes`);
+  console.log(`${destino}  ${largura}×${altura}  ${detalhe}  ${bytes.length} bytes`);
 }

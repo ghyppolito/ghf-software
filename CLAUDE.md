@@ -116,7 +116,7 @@ política/termos do repositório do app) · `/decisao <texto>` · `/adr <texto>`
 npm ci && npm run build                                       # Astro → dist/ (Node 22.23.5)
 python3 tools/check_site.py                                   # sobre dist/ (= --raiz dist; sem dist/, pede o build): URLs contratuais,
                                                               # links, assets, metadados, datas legais contra src/content/legal/, copy
-(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite, CNAME e ícones das loterias (D40) iguais ao publicado (D13)
+(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite, CNAME e ícones das loterias (D40) iguais ao publicado, menos o mockup até o deploy único (D13, D42)
 python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py  # regras de i18n (ADR-007) e da lista de apps (D12, D31) sobre tools/fixtures/
 npm run test:css                                              # plugin src/styles/sem-polyfill.mjs (ADR-008 §7) sobre tools/fixtures/sem-polyfill/
 npm run test:landing                                          # `exigeEspelho` de src/i18n/landing.ts (ADR-007) sobre tools/fixtures/landing/ e as 4 landings
@@ -128,7 +128,7 @@ python3 tools/sync_legal.py --todos --check                    # o site está at
 python3 tools/sync_legal.py <app> [--ref REF]                 # copia o pt de um commit do app (ADR-004; nunca o en); só pelo /legal
 npx html-validate 'dist/**/*.html'                            # HTML (versão do lockfile; regras em .htmlvalidate.json)
 lychee --offline --no-progress --root-dir "$PWD/dist" 'dist/**/*.html'  # links internos (binário 0.24.2 do release lycheeverse/lychee)
-node tools/og/gerar.mjs [--saida <dir>]                       # recompõe as og:image 1200×630 (Chrome do sistema + sharp); saída fora de public/, só se copia depois da aprovação; não roda no CI
+node tools/og/gerar.mjs [--saida <dir>]                       # recompõe as og:image 1200×630 e a imagem 1024×1024 do convite (Chrome do sistema + sharp); saída fora de public/, só se copia depois da aprovação; não roda no CI
 node tools/logo/gerar.mjs [--saida <dir>]                     # recompõe ghf-simbolo.png e ghf-logo-v1.png (arte nova = -v2); saída fora de public/; não roda no CI
 python3 tools/lighthouse.py                                   # orçamento de bytes e Lighthouse mobile (3 runs, 9 páginas); serve dist/, precisa de Chrome
 ```
