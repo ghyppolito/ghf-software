@@ -12,7 +12,7 @@
 ## 2. Quebrado ou pela metade agora
 
 - Nada quebrado no site. Pendências de ordem:
-  - WP-38 para no pré-voo (D38: Premium ou Pro; o usuário vai analisar no código do app). WP-37 espera o WP-38 e a 2.08.00 na produção da Play (D44). WP-40 vem depois do deploy único e antes do WP-209 do app.
+  - WP-38 livre para `/wp` depois do WP-39 (D38 decidida em 2026-12-01: Premium, e "Filtros Avançados" / "Advanced Filters" no lugar de "Filtros Pro"). WP-37 espera o WP-38 e a 2.08.00 na produção da Play (D44). WP-40 vem depois do deploy único e antes do WP-209 do app.
   - WP-16/17/18 (línguas) esperam a cláusula de prevalência do pt nos apps (`PREVALENCIA-PT-NOS-APPS-01`); uma busca simples nas políticas dos checkouts locais não a achou. **Lacuna:** nenhum WP traduz os termos de uso de TopoWalk e Pole Position nas outras línguas; dita ao usuário, sem resposta.
 - **Sem resposta do usuário:** (1) a D13 "2.06.00" vale como "2.06.00 ou posterior"? (H75/H87 do app: a 2.06.00 não vai à Play; a D44 amarra o deploy à 2.08.00, mas não responde isto); (2) o WP-24 segue fora da `SEQUENCIA`?; (3) quem faz a arte da prévia do convite (WP-29, D32 (3)), agora só para `convite.html`; (4) termos nas outras línguas; (5) `verify.md` e `release.md` devem rodar o `test_convite.mjs` (pedido do arquiteto, aguarda o usuário); (6) `CONVITE-LINK-PRE-TAG-404-01`: algum build anterior à v1.14.15 circulou?; (7) os dois links do roteiro A (bolão v1 e v2 do passo 1).
 - **Ambiente:** servidor da 8080 parado. O emulador 5580 foi desligado por mim em 30/11 e aparece ligado (outra sessão: não mexer; o 5582 sumiu). No `lotto-api34` ficaram Premium de debug e `sysui_demo_allowed` 1. `lychee` não está instalado localmente (o CI cobre). Node local 22.23.4 (projeto 22.23.5; `package.json` `^22.23.4`). O worktree `../lotto-expert-wp225` é de outra sessão.
@@ -33,7 +33,7 @@
 **Do agente:** nada que dependa só dele no WP-39; o PR da branch só se o usuário pedir. Depois do roteiro A: `"aparelho": "presente"`, CI do #37 e fechar o WP-39; então o WP-41.
 
 **Do usuário, em ordem de impacto no prazo:**
-1. decidir a D38, para o scanner livre (WP-37) ir no deploy único;
+1. roteiro A do WP-39 (dois links do app), que libera o WP-41, o WP-38 e o WP-37;
 2. avisar quando a 2.08.00 for à produção da Play (D44: o deploy único sobe junto, sem data-limite; a versão na Play não foi verificada);
 3. responder as quatro perguntas da §2;
 4. fazer o roteiro A do WP-39 (dois links do passo 1) e responder as perguntas (5) e (6) da §2;
@@ -49,4 +49,4 @@ Conferido em `decisoes.md`: nenhuma decisão nova desta sessão ficou sem regist
 
 ## 7. Escrituração
 
-Triagem de `achados-novos.md` (2026-12-01): 1 em `triagem` (`CONVITE-LINK-PRE-TAG-404-01`, aguarda o usuário); os novos da sessão (WP-38 e WP-39, escrita) já têm destino. Nada a tachar. `check_plano.py` avisa só que WP-37/38 citam a D38, em aberto, o que é esperado.
+Triagem de `achados-novos.md` (2026-12-01): 1 em `triagem` (`CONVITE-LINK-PRE-TAG-404-01`, aguarda o usuário); os novos da sessão (WP-38 e WP-39, escrita) já têm destino. Nada a tachar.
