@@ -7,7 +7,8 @@
 
 ## 1. Onde parei
 
-**WP-38 `done`** (PR #82, `cf87d5d`): Premium na landing, pt e en; navegador reportado ok pelo usuário; CI do #37 verde em `0216970` (run 46670300706). **WP-39 `blocked`**, à espera só do roteiro A (troca confirmada pelo usuário em 2026-12-01); CI do #37 verde em `8a951f4` (run 46655945028, 173 casos, lychee incluído). PR #81 mesclado. **D38 fechada.** `verify.md` e `release.md` rodam o `test_convite.mjs` (PR #83, `0216970`). Decididas antes: D42, D43, D44 (deploy único sem data-limite, junto da 2.08.00).
+**WP-37 `doing`**: captura e página aprovadas pelo usuário; auditoria (QA, UX, SEO/perf) sem bloqueador; falta o PR para a integração e o CI do #37 (lychee não rodou local). **WP-39 `blocked`**, só no roteiro A do usuário. **WP-41 `todo`**: não trava; adiantá-lo ao WP-39 foi sugerido, não decidido.
+**Ponto novo, do usuário, antes do deploy único:** o espelho legal do LottoExpert está atrás da tag 2.08.00 (`LEGAL-LOTTO-ESPELHO-ATRASADO-01`, §4.8 do bolão); decidir `/legal lottoexpert` e a FAQ (`LOTTO-FAQ-SERVIDORES-BOLAO-01`). `sync_legal.py --check` dá falso verde (ref local atrasada).
 
 ## 2. Quebrado ou pela metade agora
 

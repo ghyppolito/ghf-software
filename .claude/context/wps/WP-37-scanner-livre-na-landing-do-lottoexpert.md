@@ -215,3 +215,14 @@ anúncios; código do app; texto legal; convite (WP-23, WP-29); páginas de cont
   `00a25cfc9d9c4275138ebe321353444938ef5b0ce1ea36dade097663c2d7994b`. O relato não detalhou viewport por viewport.
 - Teste vermelho (passo 4), antes da troca: 12 erros, em `src/i18n/lottoexpert.ts:88`, `:189`, `:277` e `:378` e no HTML pt e en. Depois: 0.
   As 5 mutações e a frase inteira de T7 reprovaram, com `arquivo:linha`.
+
+**Auditoria (2026-12-01, sobre o diff, em paralelo):**
+
+- **QA:** sem bloqueador. 28 páginas, unittest, contrato byte a byte e html-validate verdes; as mutações do WP reprovam; `check_site.py` 7 avisos/0 erros. `lychee` não rodou local: a prova é o CI do #37.
+- **UX:** sem bloqueador. A 360 px a célula longa do scanner ocupa 4 linhas (113 px) sem estourar; a coluna Premium rola como previsto (`TABELA-PLANOS-360-CABECALHO-01`, aceito); o destaque tem 8 linhas.
+- **SEO/perf:** `tools/lighthouse.py`, orçamento cumprido; 100 em todas as categorias (404 com SEO 69, por desenho); LCP 1,65 s; landing com 214 KB (teto 242117 B). Correção medida sobre o relato do perf: o hero encolheu, 26982 para 22774 B (1x) e 44530 para 37336 B (1.5x); o "antes" do relato era o hero do TopoWalk.
+- `atualizadoEm` entra na regra de destaque (D12, `particionarApps` em `apps.ts`), mas com 2026-12-01 a partição não muda: a Home difere da base só na data exibida.
+- Exceção registrada: `tools/gen_estado.py` (nota da `SEQUENCIA`) e o contexto, escrituração da D45.
+- Resolvidos aqui: `LOTTO-HERO-SELO-PRO-01`, `LOTTO-README-FILTROS-PRO-01`, `PLANOSNIVEIS-COMENTARIO-PRO-01`. Novos, em `achados-novos.md`: `LEGAL-LOTTO-ESPELHO-ATRASADO-01` (Alta, aguarda o usuário), `SYNC-LEGAL-REF-LOCAL-01`, `LOTTO-FAQ-SERVIDORES-BOLAO-01`, `RELEASE-SEM-CONFIRMACAO-100-01`, `WP37-BAIXOS-AUDITORIA-01`.
+- Falta: PR para a integração e o CI do #37. Segue `doing`.
+
