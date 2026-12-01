@@ -116,7 +116,7 @@ política/termos do repositório do app) · `/decisao <texto>` · `/adr <texto>`
 npm ci && npm run build                                       # Astro → dist/ (Node 22.23.5)
 python3 tools/check_site.py                                   # sobre dist/ (= --raiz dist; sem dist/, pede o build): URLs contratuais,
                                                               # links, assets, metadados, datas legais contra src/content/legal/, copy
-(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite, CNAME e ícones das loterias (D40) iguais ao publicado (D13)
+(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)    # convite, assetlinks, og:image do convite, CNAME e ícones das loterias (D40) iguais ao publicado, menos o mockup até o deploy único (D13, D42)
 python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py  # regras de i18n (ADR-007) e da lista de apps (D12, D31) sobre tools/fixtures/
 npm run test:css                                              # plugin src/styles/sem-polyfill.mjs (ADR-008 §7) sobre tools/fixtures/sem-polyfill/
 npm run test:landing                                          # `exigeEspelho` de src/i18n/landing.ts (ADR-007) sobre tools/fixtures/landing/ e as 4 landings

@@ -131,3 +131,7 @@ tela que ainda não tem: aceito pelo usuário (D43 (b)); (e) a arte não ficar p
 - **Aprovação, literal:** "o 1 eu aprovo, o resto segue o recomendado" (usuário, 2026-12-01; 1 = "Aprova a arte do convite?"), depois de ver o arquivo
   final, a 360 px e ao lado da atual, numa página local. sha256 aprovado, igual ao de `public/`:
   `3e0e2e6d30383472b37603bcdeaa90433afd6d6a42b68f2f2114d37bb3822ded`.
+- **Dimensão da captura:** `wm size 1080x1920`, densidade 420, o padrão do WP-34; o AVD é 1080×2400. O critério "dimensão nativa do emulador" se lê "a do padrão
+  WP-34", e a arte a exibe menor (440 px).
+- **Auditoria QA (`5e14a0e`):** sem achado alto; 131 caminhos iguais em `dist/`, só o mockup difere; 1 bit trocado reprova; arte regenerada igual à commitada. Corrigidos
+  depois: largura da captura numa variável só, campo `fixa` no gerador, docs. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado, D47).
