@@ -32,6 +32,8 @@ Checa:
      app 2.07.02 (COPY_PUBLICIDADE_LOTTO, WP-33: sem ROI, "especialista", conferência vendida como
      do plano pago…), sem acento e sem caixa, só na copy de produto: FONTES_PUBLICIDADE_LOTTO por
      linha, o HTML e o JSON-LD da Home e da landing (PAGINAS_PUBLICIDADE_LOTTO), nunca o texto legal;
+     com a mesma leitura, a copy superada por versão do app (COPY_SUPERADA_LOTTO, WP-37: as capturas
+     de teste do scanner, que a 2.08.00 tirou);
      e o plano pago do LottoExpert com um nome só, "Premium" (NOME_PLANO_PROIBIDO, WP-38, D38): "Pro"
      sensível a caixa não aparece em FONTE_NOME_PLANO (fora dos comentários `//`) nem no HTML e no
      JSON-LD da landing (PAGINAS_NOME_PLANO); a Home e as outras landings ficam fora ("TopoWalk Pro"
@@ -316,6 +318,10 @@ INICIO_BLOCO = r"^\s*"
 # A linha da tabela de planos com "Manual" (ou "Não automática") no grátis e "Automátic…" no pago.
 PUBLICIDADE_TABELA = (r"(confer|check|verification)\w*[^.;]{0,80}\b(manual(ly|mente)?|(nao|not)\s+autom\w*)\b"
                       r"[^.;]{0,80}autom")
+# Copy superada por versão do app (WP-37): o que a landing dizia e o app deixou de fazer. Corre em
+# publicidade_lotto, nas mesmas fontes e páginas. 2.08.00: o scanner é livre na Mega-Sena e na Lotofácil
+# (FREE_SCAN_LOTTERY_IDS) e as capturas de teste acabaram.
+COPY_SUPERADA_LOTTO = [r"\bcapturas?\s+de\s+teste\b", r"\btest\s+captures?\b", r"\b3\s+capturas\b"]
 FONTES_PUBLICIDADE_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
                             "src/i18n/lottoexpert.ts", "src/components/LottoExpert.astro",
                             "src/components/paginas/PaginaLottoExpert.astro",
@@ -335,6 +341,7 @@ def publicidade_lotto(texto, tabela=True, inicio=INICIO_FONTE):
     t_sorte = re.sub(EXCECOES_SORTE, lambda m: " " * len(m.group(0)), t)
     padroes = COPY_PUBLICIDADE_LOTTO + [PUBLICIDADE_NOME.format(INICIO=inicio)]
     padroes += [PUBLICIDADE_TABELA] if tabela else []
+    padroes += COPY_SUPERADA_LOTTO
     achados = []
     for padrao in padroes:
         for m in re.finditer(padrao, t_sorte):
