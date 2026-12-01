@@ -2,11 +2,11 @@
 id: WP-41
 titulo: A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup
 area: infra
-status: todo
-depende_de: [WP-39]
+status: doing
+depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
-decisoes: [D13, D25, D26, D35, D42, D43]
+decisoes: [D13, D25, D26, D35, D42, D43, D47]
 tamanho: M
 risco: alto
 visual: true
@@ -117,3 +117,17 @@ pre-modernizacao`: aquela árvore tem a imagem e o contrato antigos, coerentes. 
 declarada no `<head>` corta a prévia: critério por `file`; (c) arquivo pesado e o WhatsApp omite: limite de bytes; (d) quem tiver versão anterior à 2.08.00 pode ver na prévia
 tela que ainda não tem: aceito pelo usuário (D43 (b)); (e) a arte não ficar pronta a tempo: o deploy único sobe com o mockup de hoje e a troca vai em
 `/release` próprio (nota da D42).
+
+**Emenda (2026-12-01, D47):** este WP roda antes do WP-39 e não depende dele; vale sobre a "Decidido" e a "Depende de" do topo e sobre o passo 1.
+
+**Relato (2026-12-01):**
+
+- **Captura** (`tools/og/capturas/convite-bolao-2-08-00.png`, 1080×1920, sha256 `842c31b8…25a5ac`): build debug da tag `v2.08.00` (`9f5b67fe`), num
+  clone à parte, com o `google-services.stub.json` do CI do app; AVD `lotto-api34` em `-read-only`, porta 5590 (não a 5580 do passo 2, para não
+  mexer no AVD nem nos bolões do WP-34); Premium pelo botão de debug do próprio app. Bolão de exemplo "Turma do Trabalho", Mega-Sena, concurso 3093,
+  10 cotas, 4 jogos, participantes fictícios Eu, Ana, Bruno e Carla. Tema claro, barra em demo mode. Sem edição.
+- **Arte:** `node tools/og/gerar.mjs`, nova arte `convite`; PNG real, 1024×1024, 234154 bytes (era JPEG de 542 KB servido como `image/png`). As 5 artes
+  do WP-20 saíram iguais por `cmp` antes e depois, na mesma máquina.
+- **Aprovação, literal:** "o 1 eu aprovo, o resto segue o recomendado" (usuário, 2026-12-01; 1 = "Aprova a arte do convite?"), depois de ver o arquivo
+  final, a 360 px e ao lado da atual, numa página local. sha256 aprovado, igual ao de `public/`:
+  `3e0e2e6d30383472b37603bcdeaa90433afd6d6a42b68f2f2114d37bb3822ded`.

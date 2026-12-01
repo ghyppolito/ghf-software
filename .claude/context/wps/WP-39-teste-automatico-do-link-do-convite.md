@@ -263,3 +263,17 @@ Emenda datada; os critérios acima não mudaram. O WP segue `doing`: faltam o ro
 **Emenda 2026-12-01 (escrituração):** o status passou a `blocked`, por troca confirmada pelo usuário no mesmo dia: falta só o roteiro A
 (dois links do app, v1 e v2, e o passo 5 contra o site atual). O CI do #37 ficou verde em `8a951f4` (run 46655945028, 173 casos), com lychee;
 isso cobre o item "CI do #37" acima, e o `"aparelho": "presente"` em `vetores.json` segue depois do roteiro A. O texto acima ("segue `doing`") descreve o momento anterior.
+
+**Evidência parcial, que NÃO cumpre o roteiro A (agente, 2026-12-01; D47):**
+
+- **Passo 5 rodado:** `node tools/test_convite.mjs --producao` contra o site atual: 15 linhas ok, "tudo igual a dist/". Depois do WP-41 ele acusa só o mockup até o
+  deploy, e é o esperado.
+- **Leitura, 2.08.00 de release (R8), APK reassinado com chave de debug, emulador:** v1 Mega-Sena (1 jogo) e v2 Lotomania (30 jogos) dos vetores,
+  por `lottoexpert://sweepstake?d=`, importaram com loteria, nome, concurso, jogos e cotas certos. Esse build não salvou jogo ("Assinatura não confirmada",
+  AVD sem Play Store).
+- **Emissão, build debug da `v2.08.00` (sem R8), emulador:** bolões criados na tela, lacrados e compartilhados por "Compartilhar Bolão". Na página de `dist/`
+  (Chrome): nome "Teste do convite", loteria, ícone, botão e os dados digitados no app conferem.
+  - Mega-Sena, v1: concurso 3093, 4 cotas, 2 jogos (05 12 23 34 45 56; 03 08 19 27 41 58), R$ 12,00. Token `H4sIAAAAAAAAAC3KMQqEMBAF0KvIrz-SzCS7OuewE6uYQliSImEb8e4ri_V7JxJM3axEqq3DvIyO-MCEKDAsufU87HVItXyPnkE0WCDuu57_skZ6oSg1METG14aLDykn-pnyZvCM0y3b9QPo21SsdAAAAA`
+  - Lotomania, v2: concurso 3006, 5 cotas, 3 jogos de 50 dezenas (surpresinha), R$ 9,00. Token `2.H4sIAAAAAAAAAGNiZeDdJ97CzioQklpckqqQkq-QnJ9XllmSysDc4SxfVSQRufSUfN5Uvoc-7Idi9tcLneqZ-JKtVjcs09UtQzSgeNN8XgACYT7zQwAAAA`
+- **Por decisão do usuário (D47) estes tokens não viram vetor `aparelho`**; `vetores.json` segue `"pendente"`. Faltam, no celular com a versão da Play: um link de cada
+  formato, `pm get-app-links`, os fingerprints no Play Console e a versão antiga.
