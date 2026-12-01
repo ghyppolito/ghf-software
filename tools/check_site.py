@@ -31,7 +31,11 @@ Checa:
      no publicado (PAGINAS_LOTTO) e nas fontes Astro (FONTES_LOTTO); e a régua de publicidade do
      app 2.07.02 (COPY_PUBLICIDADE_LOTTO, WP-33: sem ROI, "especialista", conferência vendida como
      do plano pago…), sem acento e sem caixa, só na copy de produto: FONTES_PUBLICIDADE_LOTTO por
-     linha, o HTML e o JSON-LD da Home e da landing (PAGINAS_PUBLICIDADE_LOTTO), nunca o texto legal
+     linha, o HTML e o JSON-LD da Home e da landing (PAGINAS_PUBLICIDADE_LOTTO), nunca o texto legal;
+     e o plano pago do LottoExpert com um nome só, "Premium" (NOME_PLANO_PROIBIDO, WP-38, D38): "Pro"
+     sensível a caixa não aparece em FONTE_NOME_PLANO (fora dos comentários `//`) nem no HTML e no
+     JSON-LD da landing (PAGINAS_NOME_PLANO); a Home e as outras landings ficam fora ("TopoWalk Pro"
+     é outro produto)
   6. .well-known/assetlinks.json é JSON válido com o package do LottoExpert
   7. toda página de PUBLICADAS existe em `dist/`; as chaves de `paginas` do mapa mais o convite são
      PUBLICADAS (regra xii); toda língua do mapa gerou a página (regra v); nada em `<código>/` para
@@ -387,6 +391,13 @@ PAGINAS_LOTTO = ["index.html", "lottoexpert.html", "lottoexpert-privacy.html", "
 PAGINAS_PUBLICIDADE_LOTTO = [i18n.arquivo(l, x) for x in ("index.html", "lottoexpert.html") for l in linguas_de(x)]
 PAGINAS_LOTTO = ([i18n.arquivo(l, x) for x in PAGINAS_LOTTO for l in linguas_de(x)]
                  + ["lotto-expert/sweepstake-invite/lottoexpert-invite.html"])
+# Nome do plano pago (WP-38, D38): "Premium", e o recurso é "Filtros Avançados"/"Advanced Filters"; "Pro"
+# reprova sem exceção. Sensível a caixa: o selo "PRO" do app e a chave `etiqueta.pro` não são alvo. Só a
+# copy da landing: a Home fica fora, porque fala também do TopoWalk Pro, que é outro produto.
+# Sem `\b` de propósito: publicidade_html cola tags inline vizinhas ("01Pro", "ProMensal"), e `\b` não casaria.
+NOME_PLANO_PROIBIDO = r"Pro(?![a-zà-ÿ])"
+FONTE_NOME_PLANO = "src/i18n/lottoexpert.ts"
+PAGINAS_NOME_PLANO = [i18n.arquivo(l, "lottoexpert.html") for l in linguas_de("lottoexpert.html")]
 # Fontes das páginas do LottoExpert (src/): a régua roda sobre elas, lidas da raiz do repositório,
 # sempre que o check roda — além do HTML gerado em dist/ (PAGINAS_LOTTO), que o check exige.
 FONTES_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
@@ -757,6 +768,24 @@ for rel in PAGINAS_PUBLICIDADE_LOTTO:
         if re.search(PUBLICIDADE_TABELA, normaliza_publicidade(sem_tags(m.group(0)))):
             erros.append(f"{rel}:{n}: copy fere a régua de publicidade do app (`{PUBLICIDADE_TABELA}`): "
                          f"…{sem_tags(m.group(0)).strip()[:160]}…")
+
+# Nome do plano pago (NOME_PLANO_PROIBIDO, D38): a fonte por linha, fora das linhas de comentário; o HTML
+# da landing por unidade de copy (publicidade_html; o JSON-LD é lido no §14). Um erro por linha ou unidade.
+unidades_plano = []
+if os.path.exists(os.path.join(REPO, FONTE_NOME_PLANO)):
+    unidades_plano += [(FONTE_NOME_PLANO, n, linha) for n, linha in
+                       enumerate(ler(os.path.join(REPO, FONTE_NOME_PLANO)).splitlines(), 1)
+                       if not linha.lstrip().startswith("//")]
+else:
+    erros.append(f"{FONTE_NOME_PLANO}: fonte do LottoExpert em FONTE_NOME_PLANO ausente — atualize a constante")
+for rel in PAGINAS_NOME_PLANO:
+    if os.path.exists(p(rel)):  # o §7 já acusa a página ausente
+        unidades_plano += [(rel, n, texto) for n, texto, _ in publicidade_html(ler(p(rel)))]
+for rel, n, texto in unidades_plano:
+    m = re.search(NOME_PLANO_PROIBIDO, texto)
+    if m:
+        trecho = re.sub(r"\s+", " ", texto[max(0, m.start() - 40): m.end() + 40]).strip()
+        erros.append(f"{rel}:{n}: o plano pago do LottoExpert é \"Premium\" (D38; `{NOME_PLANO_PROIBIDO}`): …{trecho}…")
 
 # ------------------------------------------------------------ 6: assetlinks
 try:
@@ -1512,6 +1541,8 @@ for rel, c in sorted(cabecas.items()):
         if rel in PAGINAS_PUBLICIDADE_LOTTO:
             for padrao, trecho in publicidade_lotto(texto, inicio=INICIO_JSON):
                 erros.append(f"{rel}: JSON-LD fere a régua de publicidade do app (`{padrao}`): …{trecho}…")
+        for m in re.finditer(NOME_PLANO_PROIBIDO, texto if rel in PAGINAS_NOME_PLANO else ""):
+            erros.append(f"{rel}: JSON-LD: o plano pago do LottoExpert é \"Premium\" (D38; `{NOME_PLANO_PROIBIDO}`): …{texto[max(0, m.start() - 40): m.end() + 40]}…")
     app_pg = next((a for a in dados_apps.values() if a.get("pagina") == i18n.pagina_de(rel)[1]), None)
     erros.extend(regras_apps.confere_adr009(rel, ler(p(rel)), app_pg if JSONLD_TIPO.get(rel) == "MobileApplication" else None,
                                             SITE, lambda r_: dimensoes(p(r_)) if os.path.isfile(p(r_)) else None, ano_fundacao))

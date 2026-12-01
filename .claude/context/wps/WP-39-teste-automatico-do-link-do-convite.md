@@ -2,7 +2,7 @@
 id: WP-39
 titulo: O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert
 area: infra
-status: doing
+status: blocked
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""

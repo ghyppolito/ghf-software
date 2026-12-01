@@ -2,7 +2,7 @@
 id: WP-38
 titulo: O plano pago do LottoExpert tem na landing o nome decidido na D38
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -15,7 +15,7 @@ branch: feat/wp-38-nome-do-plano-lottoexpert
 
 # WP-38 — O plano pago do LottoExpert tem na landing o nome decidido na D38
 
-**Depende de:** — (D38 decidida em 2026-12-01; não espera versão do app). ·
+**Depende de:** — (D38 decidida em 2026-12-01; o WP não espera versão do app, a publicação sim: "Filtros Avançados" só existe na 2.08.00, e a D44 garante). ·
 **Achados roteados:** nenhum. Relacionado: `LOTTO-APP-PRO-PREMIUM-MISTO-01` (`nota`, repositório do app).
 
 **Objetivo:** a landing do LottoExpert, em pt e em en, usa um nome só para o plano pago, o da D38, e o
@@ -72,6 +72,15 @@ registrada, e o WP-37 fica livre.
 `tools/check_site.py` §5; ADR-007 §1–2.
 
 **Arquivos-alvo:** `src/i18n/lottoexpert.ts` e `tools/check_site.py`.
+
+**Condições do arquiteto (2026-12-01, pré-código; aprovado; prevalecem sobre o texto abaixo):** sem exceção na regra (26 linhas na fonte: 24
+viram "Premium", `:193` e `:382` viram "Filtros Avançados" / "Advanced Filters"); vermelho esperado 26 na fonte + 15 unidades no HTML pt + 15 no en.
+*(Medido em 2026-12-01: com `\bPro\b`, 26 + 15 + 15; a etiqueta do fechamento sai colada, "01Pro", e escapava. A regra ficou
+`Pro(?![a-zà-ÿ])`: vermelho 26 + 16 + 16, 58 erros; com a copy nova, 0.)*
+Constante e lista próprias em `check_site.py` §5 (`\bPro\b`, sensível a caixa; fora de `COPY_PUBLICIDADE_LOTTO` e de `FONTES_PUBLICIDADE_LOTTO`;
+comentários `//` fora; HTML por `publicidade_html`; páginas por `i18n`; a Home fica fora) e uma linha no JSON-LD do §14; docstring do §5.
+`etiqueta.pro` intocado. Mutações a mais: "Pro" no JSON-LD da landing reprova; "Pro" na landing do TopoWalk não é acusado. No app 2.08.00 não há selo
+PRO na Home (D77 do app): o `hero.png` fica desatualizado e é do WP-37 (captura nova, D26), não deste; o hero com PRO no navegador é o esperado até lá.
 
 **Passos** (D38 (a1); (a2) e (c) mudam só a lista de chaves, conforme o registro da decisão):
 1. Pré-voo: D38 decidida. Reconferir as linhas acima e o nome do plano no app (`origin/develop`).
