@@ -4,7 +4,8 @@
 // O `.ts` é carregado pelo `runnerImport` do Vite que o Astro já traz (sem dependência nova).
 // Fixtures em tools/fixtures/landing/: `valido.json` é um conteúdo completo; `casos.json` muda
 // partes dele, e cada caso inválido tem de falhar exatamente pelas linhas de `erros`, nenhuma a
-// mais. No fim, as landings de verdade passam, com as chaves de imagem lidas do componente.
+// mais; `ordem` é a ordem das línguas no conteúdo. No fim, as landings de verdade passam, com as
+// chaves de imagem lidas do componente.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,7 +56,8 @@ test('fixture: o conteúdo válido passa', () => {
 
 for (const caso of casos) {
   test(`fixture: ${caso.nome}`, () => {
-    const conteudo = structuredClone(valido.conteudo);
+    const base = structuredClone(valido.conteudo);
+    const conteudo = Object.fromEntries((caso.ordem ?? Object.keys(base)).map((l) => [l, base[l]]));
     for (const m of caso.mudancas) muda(conteudo, m);
     assert.deepEqual(erros(conteudo, caso.imagens ?? valido.imagens), caso.erros);
   });

@@ -120,7 +120,9 @@ Checa:
      erro); (c) `<a>`/`<button>` com `aria-label` e texto visível: as palavras do texto visível
      (sem o que é `aria-hidden`, `sr-only` ou `<svg>`) aparecem em sequência no `aria-label`,
      normalizados como o axe (NFKD, sem acento, sem o que está entre parênteses, minúsculas);
-     (d) nenhum `href` com `hl=pt_BR` ou `locale=pt_BR` em página que não é pt
+     (d) nenhum `href` com `hl=pt_BR` ou `locale=pt_BR` em página que não é pt; (e) global.css:
+     todo `[data-doc=…]` é uma página de LEGAL, todo `[id='secao-…']` dela existe em cada língua,
+     nenhum `[id^='secao-…']` nem `#secao-…`, e há seletor se CAIXAS_LEGAIS tem entradas
  18. CSS publicado sem os polyfills do Tailwind abaixo do piso (ADR-008 §7, SEM-POLYFILL-TESTE-01):
      existe CSS em `_astro/`, e nenhum `.css` de lá tem `@supports (color: color-mix(in lab…` nem
      `@layer properties { @supports (… margin-trim …` — se tiver, src/styles/sem-polyfill.mjs virou
@@ -393,7 +395,8 @@ FONTES_LOTTO = ["src/i18n/home.ts", "src/components/Home.astro",
 # Os componentes da landing (src/components/landing/) montam a página do LottoExpert; são os mesmos
 # das outras landings, e o texto de cada app fica no dicionário dele, fora desta lista.
 FONTES_LANDING = sorted(os.path.relpath(f, REPO).replace(os.sep, "/")
-                        for f in glob.glob(os.path.join(REPO, "src", "components", "landing", "*.astro")))
+                        for f in glob.glob(os.path.join(REPO, "src", "components", "landing", "**", "*.astro"),
+                                           recursive=True))
 FONTES_LOTTO += FONTES_LANDING
 FONTES_LOTTO += [f"src/content/legal/{doc}.{l}.md" for doc in ("lottoexpert-privacy", "lottoexpert-terms")
                  for l in linguas_de(doc + ".html")]
@@ -713,7 +716,7 @@ for md in LEGAL.values():
 
 # ------------------------------------------------------------ 5: copy
 if not FONTES_LANDING:
-    erros.append("src/components/landing/*.astro: nenhum arquivo — a régua de copy do LottoExpert não lê a"
+    erros.append("src/components/landing/**/*.astro: nenhum arquivo — a régua de copy do LottoExpert não lê a"
                  " landing; atualize FONTES_LANDING")
 for rel, caminho in [(r, p(r)) for r in PAGINAS_LOTTO] + [(r, os.path.join(REPO, r)) for r in FONTES_LOTTO]:
     if not os.path.exists(caminho):
@@ -1770,13 +1773,27 @@ for caminho in paginas:
 # (e) estilo ancorado em título legal: o id vem da posição (ADR-007 §6, `secao-2`,
 # `secao-9-1`). Um seletor por prefixo do slug antigo (`[id^='secao-91-']`) deixou de casar sem erro
 # nenhum no WP-15; aqui todo `[id='secao-…']` de um `[data-doc='<página>']` tem de existir em cada
-# língua da página, e prefixo de id de seção é proibido.
-css_global = ler(os.path.join(REPO, "src", "styles", "global.css"))
-if re.search(r"\[id\^=['\"]secao-", css_global):
+# língua da página, e prefixo de id de seção e `#secao-…` são proibidos: uma forma só, a que se confere.
+# Comentário do CSS não conta; aspas simples, duplas ou nenhuma, tanto faz.
+css_global = re.sub(r"/\*.*?\*/", "", ler(os.path.join(REPO, "src", "styles", "global.css")), flags=re.S)
+if re.search(r"\[\s*id\s*\^=\s*['\"]?secao-", css_global):
     erros.append("src/styles/global.css: seletor por prefixo de id de seção (`[id^='secao-…']`) — o id"
                  " é da posição; use `[id='secao-N-M']` (ADR-007 §6, WP-22)")
-for doc, sid in sorted(set(re.findall(
-        r"\[data-doc='([a-z-]+)'\][^{,]*?\[id='(secao-[0-9-]+)'\]", css_global))):
+if re.search(r"#secao-", css_global):
+    erros.append("src/styles/global.css: seletor `#secao-…` — use `[data-doc='<página>'] [id='secao-N-M']`,"
+                 " que o check confere (ADR-007 §6, WP-22)")
+RE_DATA_DOC = r"\[\s*data-doc\s*=\s*['\"]?([^'\"\]\s]*)['\"]?\s*\]"
+for doc in sorted(set(re.findall(RE_DATA_DOC, css_global))):
+    if doc + ".html" not in LEGAL:
+        erros.append(f"src/styles/global.css: [data-doc='{doc}'] não é página legal conhecida (LEGAL)")
+ancoras = sorted(set(re.findall(
+    RE_DATA_DOC + r"[^{},]*?\[\s*id\s*=\s*['\"]?(secao-[^'\"\]\s]*)['\"]?\s*\]", css_global)))
+if CAIXAS_LEGAIS and not ancoras:
+    erros.append("src/styles/global.css: nenhum seletor `[data-doc='<página>'] … [id='secao-…']` — CAIXAS_LEGAIS"
+                 " tem caixas e o check não achou o estilo delas (WP-22)")
+for doc, sid in ancoras:
+    if doc + ".html" not in LEGAL:
+        continue  # já acusado acima
     for lang in linguas_de(doc + ".html"):
         rel = i18n.arquivo(lang, doc + ".html")
         caminho = os.path.join(raiz, rel)

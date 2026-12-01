@@ -115,7 +115,7 @@
  * Corpo das páginas legais (src/layouts/LegalLayout.astro), renderizado do markdown de
  * src/content/legal/: o markdown não aceita classe, por isso os seletores. Valores do handoff da
  * rodada 3 (`Legal LottoExpert.dc.html`, LG:109-120), só com tokens de papel de tokens.css (WP-10,
- * fatia 3). O mesmo desenho nas 5 páginas, nada por seção (os destaques e a 1ª coluna por tema
+ * fatia 3). O mesmo desenho nas páginas legais, nada por seção (os destaques e a 1ª coluna por tema
  * das páginas antigas saíram com os temas por página); por app, só a cor: link, anel,
  * barra das caixas e marca do h2 no acento `-light` do `data-app` (WP-30, fatia 4). Desvios do handoff
  * (resposta 8 do usuário, 2026-11-22; o Claude Design confirma): `h2` em `text-h2` (24/32) no
