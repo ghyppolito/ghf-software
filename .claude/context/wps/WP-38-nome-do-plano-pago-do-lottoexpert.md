@@ -2,7 +2,7 @@
 id: WP-38
 titulo: O plano pago do LottoExpert tem na landing o nome decidido na D38
 area: landing
-status: doing
+status: done
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -134,9 +134,11 @@ legal; renomear `etiqueta.pro`.
 
 ## Estado da implementação (2026-12-01)
 
-Emenda datada; os critérios não mudaram. O WP segue `doing`: falta o relato do usuário no navegador (`visual: true`).
+Emenda datada; os critérios não mudaram. **`done` em 2026-12-01:** PR #82 mesclado (`cf87d5d`); CI do #37 verde em `0216970` (run 46670300706,
+`plano`, `site` e `lighthouse`); navegador reportado pelo usuário: "naveguei, tudo ok", com o roteiro a 360, 768 e 1280 px, pt e en, dito a ele
+antes (item 2: cabeçalho "Premi" a 360 px). No ar só no deploy único (D44).
 
-- **Código** (`fade8d0`, `193a8e9`, branch `feat/wp-38-nome-do-plano-lottoexpert`, sem push): `lottoexpert.ts` e `check_site.py` §5, mais a
+- **Código** (`fade8d0`, `193a8e9`, branch `feat/wp-38-nome-do-plano-lottoexpert`, PR #82): `lottoexpert.ts` e `check_site.py` §5, mais a
   linha no JSON-LD do §14.
 - **Vermelho antes:** 26 linhas na fonte + 16 unidades no HTML pt + 16 no en (58 erros; com `\bPro\b` eram 26 + 15 + 15, e "01Pro" da
   etiqueta do fechamento escapava, por isso `Pro(?![a-zà-ÿ])`). Depois da copy nova: 0.
@@ -144,7 +146,6 @@ Emenda datada; os critérios não mudaram. O WP segue `doing`: falta o relato do
 - **`dist/`:** só `lottoexpert.html` e `en/lottoexpert.html` mudam (+67 e +65 bytes); `<head>` e JSON-LD iguais.
 - **Auditoria** (`site-qa`, `site-seo-perf`): sem achado alto ou médio.
 - **Medido a 360 px:** o cabeçalho da coluna paga aparece cortado ("Premi"). A coluna já era cortada na base, com "Pro" menos largo;
-  `TABELA-PLANOS-360-CABECALHO-01`, decisão de desenho do usuário no roteiro.
-- **Falta:** o roteiro da seção "Só no navegador", reportado pelo usuário.
+  `TABELA-PLANOS-360-CABECALHO-01`, aceito no relato do usuário (2026-12-01).
 - **Resíduos roteados** (`achados-novos.md`): `LOTTO-HERO-SELO-PRO-01`, `LOTTO-README-FILTROS-PRO-01`, `PLANOSNIVEIS-COMENTARIO-PRO-01`
-  (WP-37); `TABELA-PLANOS-360-CABECALHO-01` (este WP); `OVERFLOW-LANDING-1PX-01` (WP-10 é `done`: ver a tabela).
+  (WP-37); `TABELA-PLANOS-360-CABECALHO-01` (este WP); `OVERFLOW-LANDING-1PX` (WP-10 é `done`: ver a tabela).
