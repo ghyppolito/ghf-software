@@ -132,7 +132,7 @@ python3 tools/lighthouse.py                                   # orçamento de by
 ```
 
 `.github/workflows/pr.yml` roda em todo PR e push para `develop`/`master`, em três jobs: `plano`
-(`gen_estado.py --check`, `check_plano.py`), `site` (`npm ci`, `npm run build`,
+(`gen_estado.py --check`, `check_plano.py`), `site` (`npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`,
 `check_site.py --raiz dist`, unittest das regras de i18n e da lista de apps, contrato byte a byte,
 html-validate e lychee sobre `dist/`) e `lighthouse` (build e `tools/lighthouse.py --raiz dist` contra
 `tools/orcamento-lighthouse.json`). `.github/workflows/deploy.yml` roda em push para `master` (e à

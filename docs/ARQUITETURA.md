@@ -136,9 +136,10 @@ redirecionamento (o Android App Links não segue redirect):
 | `tools/regras_i18n.py` + `tools/test_regras_i18n.py` | regras de i18n como funções puras, que o `tools/check_site.py` chama; testadas sobre `tools/fixtures/i18n/` |
 | `tools/regras_apps.py` + `tools/test_regras_apps.py` | leitura de `src/i18n/apps.ts` e as regras dos itens 20 (partição D12 da Home com a data de hoje, D31) e 21 (`atualizadoEm` contra a tag do repositório do app) do `check_site.py`, como funções puras; testadas sobre `tools/fixtures/apps/` |
 | `tools/test_sem_polyfill.mjs` (`npm run test:css`) | o plugin `src/styles/sem-polyfill.mjs` (ADR-008 §7) tira os polyfills sem perder seletor nem `@property`, sobre `tools/fixtures/sem-polyfill/` (CSS cru do Tailwind e saída esperada) e casos em linha |
+| `tools/test_landing.mjs` (`npm run test:landing`) | `exigeEspelho` de `src/i18n/landing.ts` (ADR-007): cada caso inválido de `tools/fixtures/landing/casos.json` falha pela mensagem dele (pergunta a menos no en, imagem sem `alt`, `pro` divergente, texto vazio, 5 destaques, chave de `imagens` sem consumidor, `icone` com `imagem`) e as 4 landings passam. Carrega o `.ts` pelo `runnerImport` do Vite, transitivo do Astro |
 | `tools/contrato.sha256` | convite, `public/.well-known/assetlinks.json`, `og:image` do convite e `CNAME` iguais ao publicado |
 | `tools/sync_legal.py` | o espelho legal está igual, atrás ou divergente do app (`--todos --check`) |
-| `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
+| `tools/lighthouse.py` | orçamento de bytes (transferido, comprimido) por página, com teto de total, de imagem e de CSS (`bytes_css`, soma do `transferSize` de `Stylesheet`), e Lighthouse mobile contra `tools/orcamento-lighthouse.json`; serve `dist/` com gzip nos tipos de texto, como o Pages (sem brotli, WP-32), e acusa "lab sem compressão" se documento, CSS ou JS sair cru |
 | `tools/gen_estado.py`, `tools/check_plano.py` | backlog (`.claude/context/ESTADO.md` gerado dos WPs) e consistência do plano |
 | html-validate (`.htmlvalidate.json`), lychee | HTML válido e links internos de `dist/` |
 
@@ -146,9 +147,9 @@ redirecionamento (o Android App Links não segue redirect):
 
 - `.github/workflows/pr.yml`, em todo PR e push para `develop`/`master`, três jobs:
   - `plano`: `gen_estado.py --check` e `tools/check_plano.py`;
-  - `site`: `npm ci`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
+  - `site`: `npm ci`, `npm run test:css`, `npm run test:landing`, `npm run build`, `tools/check_site.py --raiz dist`, unittest das regras de
     i18n e da lista de apps, contrato byte a byte, html-validate e lychee sobre `dist/`;
-  - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages).
+  - `lighthouse`: build e `tools/lighthouse.py --raiz dist` (servidor local com gzip, como o Pages), com teto de bytes total, de imagem e de CSS por página.
 - `.github/workflows/deploy.yml`, em push para `master` (e à mão): build, `tools/check_site.py`,
   conferência do `public/.well-known/assetlinks.json` e do contrato byte a byte, e publicação de `dist/` no
   GitHub Pages em modo "GitHub Actions" (variável `PAGES_VIA_ACTIONS`).
