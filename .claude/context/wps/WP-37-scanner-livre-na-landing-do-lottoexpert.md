@@ -1,0 +1,167 @@
+---
+id: WP-37
+titulo: A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00
+area: landing
+status: todo
+depende_de: [WP-38]
+adr: [ADR-006, ADR-007]
+spec: ""
+decisoes: [D25, D26, D35, D38, D39]
+tamanho: M
+risco: medio
+visual: true
+branch: feat/wp-37-scanner-livre-lottoexpert
+---
+
+# WP-37 — A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00
+
+**Depende de:** WP-38 (nome do plano: as frases daqui citam o plano pago; fazer depois evita escrever a
+mesma linha da tabela duas vezes) e, fora do repositório, do **app 2.08.00 na produção da Play com 100%
+do rollout** (WP-225 do app). · **Achados roteados:** nenhum. Relacionados, sem mudar de dono:
+`LOTTO-ASO-DESATUALIZADO-2-07-01`, `LOTTO-TAG-2-07-02-AUSENTE-01`, `COPY-PUBLICIDADE-SEM-UNITTEST-01`,
+`COPY-PUBLICIDADE-FONTE-POR-LINHA-01` (todos `nota`).
+
+**Objetivo:** a landing do LottoExpert, em pt e em en, deixa de falar em 3 capturas de teste e diz que o
+scanner é livre na Mega-Sena e na Lotofácil e exclusivo do plano pago nas outras 7 loterias. O
+`check_site.py` passa a reprovar a volta do texto antigo.
+
+**Contexto** (conferido em 2026-11-30: site em `cb04b49`; app em `2cf6f1ee`, branch
+`feat/wp-225-scanner-livre-na-mega-e-na-lotofacil`):
+
+- **Pedido do usuário (2026-11-30):** a publicidade vai lançar com foco no scanner. Hoje ele é restrito,
+  o que pode gerar frustração e avaliação ruim. O scanner fica livre na Mega-Sena e na Lotofácil, e a
+  trava que resta é a de 10 jogos salvos. Ajustar textos e imagens da landing; "isso vai no próximo
+  lançamento".
+- **O app ainda não mudou.** `2cf6f1ee` é só contexto: WP-225 `doing`, D75 do app, versão-alvo 2.08.00,
+  `app/build.gradle.kts:31` em "2.07.02", e `FreemiumConfig.kt` ainda com `FREE_SCAN_TRIAL_LIMIT = 3`. Até a 2.08.00 chegar ao
+  aparelho, "livre" é falso. A ordem que o WP-225 fixa é: versão em produção (100% do rollout), depois
+  ficha e assinatura na Play, depois campanha. O site entra depois da versão, nunca antes.
+- **O que a landing diz hoje** (`src/i18n/lottoexpert.ts`):
+  1. `:85` (pt) e `:274` (en), destaque "Scanner de bilhetes": "O plano gratuito tem 3 capturas de teste,
+     na Lotofácil e na Mega-Sena; no Pro, ilimitado." / "The free plan includes 3 test captures, for
+     Lotofácil and Mega-Sena; Pro is unlimited."
+  2. `:186` (pt) e `:375` (en), tabela: `['Scanner de Bilhetes (OCR)', '3 capturas de teste', 'Ilimitado']`
+     e o par em inglês.
+  3. `:15` e `:16-18`, cabeçalho de origens ("mais o limite do plano gratuito de FC/LT e LC:49").
+- **O que cita o scanner e continua verdadeiro, logo não muda:** título e `description` (`meta`), lead do
+  hero (ASO:20, que o WP-225 não altera), `resumo` do card da Home, `prova` "Leitura no aparelho", FAQ
+  (nenhuma pergunta fala do scanner), JSON-LD (sem `featureList`), `aviso` de jogo responsável. `home.ts`
+  e `apps.ts` não citam o scanner. O texto legal não muda: o WP-225 conferiu `TermsOfUseContent.kt` e
+  `docs/PRIVACY_POLICY.md`. Se o app mudar um termo, o caminho é `/legal lottoexpert`, fora deste WP.
+- **Textos do app** (tabela do WP-225 em `2cf6f1ee`). T1 a T15 aprovados pelo usuário em 2026-11-30; T16
+  a T29 são documentação e **não** têm essa aprovação:
+  - T13 (ASO:35, fim do parágrafo do scanner): "Grátis na Mega-Sena e na Lotofácil; nas outras 7
+    loterias, exclusivo Premium."
+  - T12 (ASO:67): "scanner de bilhetes livre na Mega-Sena e na Lotofácil".
+  - T9 (paywall, benefício): "Scanner de bilhetes nas 9 loterias".
+  - T7 (Ajuda, último parágrafo): "Conferir não exige salvar; para salvar os jogos lidos, vale o limite de
+    10 jogos salvos por loteria da versão gratuita."
+  - T16 (README do app, tabela; sem aprovação): "Livre na Mega-Sena e na Lotofácil" / "Todas as 9 loterias".
+- **O teto de 10 salvos já é fato publicado** ("Jogos Salvos (Carteira) | Até 10 | Ilimitado", `:194`),
+  sem dizer que é por loteria. No app ele é por loteria, e o lote que não cabe é recusado inteiro
+  (`domain/usecase/SavedTicketsGate.kt:6-20`, D15 do app). O de 5 por concurso continua na linha seguinte.
+- **Armadilha do §5, medida em 2026-11-30** (`publicidade_lotto` de `check_site.py` sobre as frases):
+  T13 em pt e em en passa, porque o `;` separa "conferir" de "exclusivo". **T7 inteiro reprova** (pt,
+  "conferir … exclusivo do Premium") e **o en de T6 e T8 reprova** ("checking … exclusive to Premium").
+  A régua da conferência paga não distingue o scanner, e não se afrouxa (D25: a lista só cresce). Por
+  isso a origem é T13; de T7 só entra a frase do teto, que passa.
+- **Imagens** (abertas em 2026-11-30):
+  - `src/assets/img/lottoexpert/scanner.png` (2.07.02): faixa da Lotofácil, "Alinhe um jogo por vez no
+    quadro", "1 jogo(s) capturado(s) · toque para revisar", "Ver Resultados". **Não mostra** a pílula
+    "MODO DE TESTE". Como o desenho do WP-225 tira só a pílula e diz que instrução, janela e controles
+    não se movem, a captura deve seguir fiel à 2.08.00. O passo 3 prova; se não seguir, entra captura nova.
+  - `hero.png` (Home, sem tela de scanner), `fechamento.png`, `bolao.png`, `prestacao.png` e
+    `public/assets/og/lottoexpert-v1.jpg` (tela do bolão): nenhuma toca tela que o WP-225 muda. O WP-29
+    (prévia do convite) é tela do bolão e não é afetado.
+  - Ordem das funcionalidades, hero e og ficam (D39 (b1), 2026-12-01).
+- **Quando vai ao ar (D39 (a1)):** se a 2.08.00 chegar a 100% do rollout na Play até 2026-12-15 e este WP
+  fechar, ele sobe no deploy único, pela integração `feat/wp-08-layout-unico`. Passada a data, o deploy
+  único sobe sem ele, e o WP vai num `/release` próprio: branch de `develop`, PR para `develop`.
+
+**Ler antes:** D38 (quando decidida), D39, D25, D26 e D35 em `decisoes.md`; ADR-007 §1–2; `src/i18n/lottoexpert.ts`
+(cabeçalho e as linhas citadas); `tools/check_site.py` §5; do app, a tabela de textos do WP-225 e os
+arquivos da tag `v2.08.00` (por `git -C ../lotto-expert show <ref>:<arquivo>`, sem checkout).
+
+**Arquivos-alvo:** `src/i18n/lottoexpert.ts`, `tools/check_site.py`, `src/i18n/apps.ts` (só `tag` e
+`atualizadoEm` do LottoExpert). Condicionais: `src/assets/img/lottoexpert/scanner.png` e
+`src/components/LottoExpert.astro` (só o comentário de origem da captura, `:10`) se o passo 3 mandar.
+Nada em `src/content/legal/`, no convite nem em `tools/contrato.sha256`.
+
+**Passos:**
+1. **Pré-voo, com parada.** WP-38 `done` (o que pressupõe a D38 decidida); a D39 já está. Depois:
+   - `git -C ../lotto-expert fetch` e, na tag `v2.08.00` (sem tag, o commit publicado que o usuário
+     indicar), `versionName "2.08.00"`, `FREE_SCAN_LOTTERY_IDS = setOf(1, 2)`, sem
+     `FREE_SCAN_TRIAL_LIMIT`, e T9, T12 e T13 iguais à tabela, caractere por caractere;
+   - o usuário confirma que a 2.08.00 está em produção com 100% do rollout. A página pública da Play não
+     mostra rollout parcial, então o agente não infere isso dela.
+   Faltou um: para. Texto diferente do que está aqui: volta ao usuário (D25).
+2. O usuário aprova pt e en caractere por caractere antes do código (2026-12-01: a aprovação fica para
+   este passo; nada abaixo está aprovado para o site). Proposta (o nome do plano é o da D38;
+   abaixo com "Premium"):
+
+   | Chave | pt | en (tradução fiel) |
+   |---|---|---|
+   | `funcionalidades` scanner, última frase | "Grátis na Mega-Sena e na Lotofácil; nas outras 7 loterias, exclusivo Premium." (T13) | "Free for Mega-Sena and Lotofácil; for the other 7 lotteries, exclusive to Premium." |
+   | idem, frase do teto | "Conferir não exige salvar; para salvar os jogos lidos, vale o limite de 10 jogos salvos por loteria da versão gratuita." (T7) | "Checking does not require saving; to save the scanned games, the free version's limit of 10 saved games per lottery applies." |
+   | tabela, grátis | "Livre na Mega-Sena e na Lotofácil" (T12) | "Free for Mega-Sena and Lotofácil" |
+   | tabela, pago | "Todas as 9 loterias" (T16, sem aprovação prévia) | "All 9 lotteries" |
+   | tabela `:194`, grátis | "Até 10 por loteria" (T7) | "Up to 10 per lottery" |
+
+   O rótulo "Scanner de Bilhetes (OCR)" fica (T13 mantém). A frase do teto e as três células só entram com
+   o sim do usuário; sem ele, a célula paga usa T9 ("Nas 9 loterias") e `:194` não muda.
+3. Imagem do scanner: `git -C ../lotto-expert diff c6ed3e9b v2.08.00 -- <ScanCameraOverlay.kt e
+   ScanScreen.kt>`. Se o diff só tira a pílula, o paywall da tela e o estado de esgotado, `scanner.png`
+   fica byte a byte. Senão, captura nova pela D26 (recorte A, volante neutro, sem marca da Caixa) e pela
+   D35, com o usuário.
+4. **Teste vermelho primeiro.** `check_site.py` §5 ganha uma lista própria (copy superada por versão do
+   app, com a versão no comentário): `\bcapturas?\s+de\s+teste\b`, `\btest\s+captures?\b`,
+   `\b3\s+capturas\b`, sobre as `FONTES_PUBLICIDADE_LOTTO` e as `PAGINAS_PUBLICIDADE_LOTTO`, com a mesma
+   normalização. Falha com `arquivo:linha` nas 4 linhas de hoje; a saída vermelha fica no WP.
+5. Trocar os textos, pt e en no mesmo commit; atualizar o cabeçalho de origens (`ASO:35@v2.08.00` etc.).
+   Frase com "garant" ou "guarantee" numa linha só, como hoje.
+6. `apps.ts`: `tag: 'v2.08.00'` e `atualizadoEm` da tag (§21). Sem a tag, não muda e
+   `LOTTO-TAG-2-07-02-AUSENTE-01` segue aberta.
+7. `/verify` e o roteiro de navegador. **O PR não mescla na integração antes do passo 1 provado** (D39):
+   texto mesclado antes prenderia o deploy único à versão do app além de 2026-12-15.
+
+**Critérios de aceite:**
+- `npm run build && python3 tools/check_site.py` verde, com a regra do passo 4; a saída vermelha anterior
+  está no WP.
+- **Mutações** (uma por vez, cópia de trabalho, cada uma reprova com `arquivo:linha` e volta ao verde):
+  a frase antiga do destaque em pt; em en; a célula antiga em pt; em en; e "3 capturas de teste" numa
+  `<meta name="description">` injetada em `dist/lottoexpert.html`.
+- **A régua antiga não foi afrouxada:** `git diff tools/check_site.py` só acrescenta linhas em §5 (nenhum
+  padrão de `COPY_PROIBIDA`, `COPY_PUBLICIDADE_LOTTO`, `PUBLICIDADE_FRASE` nem `EXCECOES_SORTE` muda), e
+  a frase inteira de T7 injetada em `lottoexpert.ts` continua reprovada.
+- `grep -niE "capturas? de teste|test captures?" src/i18n/lottoexpert.ts dist/lottoexpert.html dist/en/lottoexpert.html dist/index.html dist/en/index.html`
+  vazio; a linha do scanner existe em `dist/lottoexpert.html` e em `dist/en/lottoexpert.html`.
+- A tabela segue com 21 linhas em cada língua, `principais` sem mudança; `npm run test:landing` e
+  `python3 -B -m unittest tools/test_regras_i18n.py tools/test_regras_apps.py` verdes (espelho pt/en).
+- `(cd dist && sha256sum --quiet -c ../tools/contrato.sha256)`, `npx html-validate 'dist/**/*.html'` e
+  `python3 tools/lighthouse.py` (ou o job do CI) verdes; `git diff --stat` só com arquivos-alvo.
+- `sha256sum src/assets/img/lottoexpert/scanner.png` igual ao de antes, ou a captura nova com o aceite do
+  usuário registrado.
+
+**Só no navegador:** `npm run build && python3 -m http.server 8080 -d dist`, `/lottoexpert.html` e
+`/en/lottoexpert.html`, a 360, 768 e 1280 px:
+- destaque do scanner: texto novo, sem estourar o cartão; a captura ao lado conta a mesma história
+  (Lotofácil, sem aviso de teste);
+- tabela a 360 px: a célula longa "Livre na Mega-Sena e na Lotofácil" quebra sem empurrar a coluna paga
+  para fora da rolagem; "Jogos Salvos" na tabela completa;
+- en sem trecho em pt; a ordem das 4 funcionalidades é a de hoje (D39 (b1)).
+- No aparelho, com a 2.08.00 da Play em plano grátis: o que a página promete é o que o app faz (Mega-Sena
+  e Lotofácil sem trava; Quina pede o plano). O usuário reporta.
+
+**Irreversível:** nenhuma URL contratual, nem texto legal. O deploy é o da D39 (a1): o único até
+2026-12-15 ou `/release` próprio depois (só o usuário).
+Promessa de "livre" vista por quem chega da campanha não se desfaz; por isso o portão do passo 1.
+
+**Risco:** médio.
+- Anunciar antes da versão: o aparelho ainda trava e a landing mente. Portão do passo 1.
+- Rollout parcial: 100% confirmado pelo usuário.
+- App revertido depois (D75 revista): o site volta por `/release`.
+- Tradução en que reprova no §5: medida acima; não se mexe na régua.
+
+**Fora de escopo:** ficha da Play, descrição da assinatura e Console; criativos da campanha, adkit e
+anúncios; código do app; texto legal; convite (WP-23, WP-29); páginas de conteúdo (WP-31); nome do plano
+(WP-38).

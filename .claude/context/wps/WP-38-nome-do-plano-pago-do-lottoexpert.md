@@ -1,0 +1,116 @@
+---
+id: WP-38
+titulo: O plano pago do LottoExpert tem na landing o nome decidido na D38
+area: landing
+status: todo
+depende_de: []
+adr: [ADR-007]
+spec: ""
+decisoes: [D25, D36, D38]
+tamanho: S
+risco: medio
+visual: true
+branch: feat/wp-38-nome-do-plano-lottoexpert
+---
+
+# WP-38 — O plano pago do LottoExpert tem na landing o nome decidido na D38
+
+**Depende de:** — (para no pré-voo enquanto a D38 estiver em aberto; não espera versão do app). ·
+**Achados roteados:** nenhum. Relacionado: `LOTTO-APP-PRO-PREMIUM-MISTO-01` (`nota`, repositório do app).
+
+**Objetivo:** a landing do LottoExpert, em pt e em en, usa um nome só para o plano pago, o da D38, e o
+`check_site.py` reprova o outro. Se a D38 escolher (b), não há edição: o WP fecha `done` com a decisão
+registrada, e o WP-37 fica livre.
+
+**Contexto** (conferido em 2026-11-30: site em `cb04b49`; app em `2cf6f1ee`, mesmo código da 2.07.02):
+
+- **Pedido do usuário (2026-11-30):** "a menção a Premium e Pro pode confundir"; propenso a "Premium", mas
+  vai analisar no código do app. A troca para "Pro" também foi dele: 2026-11-24 (WP-10:415, "Pro, e não
+  Premium, na landing") e D36 (a1). Reverter é decisão dele.
+- **O que o app usa.** Os três nomes convivem, com papéis diferentes:
+  - **Premium** é o nome do plano: 97 linhas Kotlin com literal "…Premium…" em `app/src/main`, o paywall
+    inteiro (`PaywallBottomSheet.kt`), a ficha ("PLANOS PREMIUM", ASO) e o texto legal.
+  - **PRO** é o selo do que está trancado: `res/values/strings.xml:106` (`badge_pro`), `ProBadge` em
+    `VolanteBadges.kt:38`, nos cartões da Home e do painel. Com o plano ativo, o selo é "PREMIUM"
+    (`LotteryDashboardScreen.kt`, KDoc de `DashboardActionCard`).
+  - **"Filtros Pro"** é nome de recurso: `PaywallBottomSheet.kt:156`, `GeneratorScreen.kt:693` e `:961`,
+    `GOOGLE_PLAY_POLITICAS.md:332`, README.
+- **O texto legal no site (espelho) usa "Premium":** 12 linhas em `lottoexpert-privacy.{pt,en}.md` e 7 em
+  `lottoexpert-terms.{pt,en}.md`. Não muda em nenhuma opção. A nota dos planos da landing linka os termos.
+- **Inventário em `src/i18n/lottoexpert.ts`** (31 linhas com `Pro`: 5 de comentário, 13 pt, 13 en):
+
+  | Chave | pt | en |
+  |---|---|---|
+  | `hero.meta` ("plano Pro opcional") | `:63` | `:252` |
+  | `funcionalidades` fechamento, `etiqueta.texto` | `:71` | `:260` |
+  | `funcionalidades` bolão, descrição "(Pro)" | `:78` | `:267` |
+  | `funcionalidades` scanner, descrição (o WP-37 troca a frase) | `:85` | `:274` |
+  | `todas` Teimosinha, descrição | `:104` | `:293` |
+  | `todas` Conferência dos jogos, descrição (D36 a1) | `:109` | `:298` |
+  | `todas` Meu Desempenho, `etiqueta.texto` | `:125` | `:314` |
+  | `todas` Backup, `etiqueta.texto` | `:131` | `:320` |
+  | `planos.comparacao.colPago` (alimenta o `aria-label` da tabela, `PlanosNiveis.astro:34`) | `:179` | `:368` |
+  | `planos.comparacao.linhas` "Filtros Pro no Gerador" | `:193` | `:382` |
+  | `privacidade` ("backup Pro") | `:208` | `:397` |
+  | `faq` "Meus jogos ficam seguros" | `:218` | `:407` |
+  | `faq` "plano vitalício" | `:232` | `:421` |
+
+  Comentários a atualizar: `:18`, `:20`, `:29`, `:37`, `:38`.
+- **Só rótulo, não chave:** `etiqueta.pro: true` (`src/i18n/landing.ts:18`) é um booleano visual, "etiqueta
+  do plano pago, no acento do app", compartilhado pelas 4 landings. Não é renomeado. `nav_gratis_pro` e
+  `freepro` ("Grátis e Pro") só aparecem em `tipo: 'gratis-pro'` (TopoWalk); o LottoExpert é `niveis`.
+- **Não muda:** TopoWalk ("TopoWalk Pro" é outro produto, `topowalk.ts`), EclipseGo, Pole Position, texto
+  legal, JSON-LD (sem preço nem nome do plano; `apps.ts:6-7` é comentário), `home.ts`, convite.
+- **`check_site.py`:** `PUBLICIDADE_FRASE` já aceita `(pro|premium)` nos seis padrões. Trocar "Pro" por
+  "Premium" em `lottoexpert.ts` dá **0 erro** em `publicidade_lotto` (medido em 2026-11-30). Nenhuma regra
+  exige "Pro". `tools/fixtures/landing/valido.json` usa "Pro" como dado neutro e não muda.
+- **Capturas:** `hero.png` mostra o selo **PRO** nos 7 cartões trancados (não "PREMIUM"). Nenhuma outra
+  captura nem a og mostra as palavras. Com "Premium" na página, o hero segue com PRO, porque é o app real
+  (D26: não se edita). Só o app muda isso.
+
+**Ler antes:** D38 e D36 em `decisoes.md`; `src/i18n/lottoexpert.ts` (cabeçalho e as linhas da tabela);
+`tools/check_site.py` §5; ADR-007 §1–2.
+
+**Arquivos-alvo:** `src/i18n/lottoexpert.ts` e `tools/check_site.py`.
+
+**Passos** (D38 (a1); (a2) e (c) mudam só a lista de chaves, conforme o registro da decisão):
+1. Pré-voo: D38 decidida. Reconferir as linhas acima e o nome do plano no app (`origin/develop`).
+2. **Teste vermelho primeiro.** Regra em `check_site.py` §5 sobre a fonte `src/i18n/lottoexpert.ts` (fora
+   dos comentários) e os HTML da landing pt e en: `\bPro\b` reprova, exceto "Filtros Pro" e "Pro Filters".
+   Sem caixa alta: "PRO" não é alvo. Registrar a saída vermelha: 24 linhas na fonte (26 menos as duas de
+   "Filtros Pro").
+3. Trocar o nome nas 24 linhas, pt e en no mesmo commit; o resto de cada frase fica igual. Com isso as
+   frases de origem do app voltam ao literal (P2, LC §12). Gramática: "plano Premium opcional", "no
+   Premium, até 12", "o backup Premium", "an optional Premium plan", "on Premium".
+4. "Filtros Pro no Gerador" / "Pro Filters in Generator": fica, é nome de recurso do app, salvo se a D38
+   disser outra coisa.
+5. Comentários do cabeçalho: sai "Premium trocado por Pro"; entra a D38.
+6. `/verify` e navegador.
+
+**Critérios de aceite:**
+- `npm run build && python3 tools/check_site.py` verde, com a regra; a saída vermelha está no WP.
+- `grep -nw Pro src/i18n/lottoexpert.ts | grep -vE ':\s*//'` dá exatamente as 2 linhas de "Filtros Pro" e
+  "Pro Filters" (com (a1)).
+- **Mutações** (uma por vez, reprova e volta): `colPago: 'Pro'` em pt; em en; uma etiqueta; "acesso Pro" na
+  FAQ. E uma que tem de **passar**: "Filtros Pro no Gerador" intacta.
+- `git diff -U0 src/i18n/lottoexpert.ts`, com "Premium" trocado de volta por "Pro", não deixa diferença
+  fora dos comentários: nenhuma outra palavra mudou.
+- `dist/topowalk.html` e `dist/en/topowalk.html` com `sha256sum` igual ao build da base, e o mesmo nas
+  legais do LottoExpert.
+- `npm run test:landing`, unittest de i18n e apps, `contrato.sha256`, html-validate verdes; `git diff
+  --stat` só com os arquivos-alvo.
+
+**Só no navegador:** `/lottoexpert.html` e `/en/lottoexpert.html` a 360, 768 e 1280 px: a etiqueta mais
+longa nos cartões e em "Ver todas" sem quebrar o título; a coluna paga da tabela a 360 px (o cabeçalho
+"Premium" é mais largo que "Pro"; a rolagem e a sombra seguem); o hero com a nova meta numa linha legível,
+ao lado da captura que mostra "PRO". O usuário reporta.
+
+**Risco:** médio: é copy de venda sob a régua de publicidade, e reverte uma resposta anterior do usuário
+(D36 (a1)); sem a D38 registrada, não se faz. Regex larga demais pode pegar "Filtros Pro": caso no passo 2.
+
+**Encadeamento com o WP-37:** este vem antes. São dois porque os portões diferem (aqui a decisão; lá a
+2.08.00 na Play), como no par WP-33/WP-34. Tocam o mesmo dicionário, e só `:85`/`:274` nas duas passadas;
+a linha da tabela do scanner só muda no WP-37.
+
+**Fora de escopo:** "Filtros Pro", selo PRO e qualquer nome **no app**; ficha da Play; anúncios; texto
+legal; renomear `etiqueta.pro`.
