@@ -32,6 +32,7 @@ SEQUENCIA = [
         ("WP-14", "README e `docs/ARQUITETURA.md` refletem a stack nova; `CLAUDE.md` seção Comandos atualizada. S, fecha a trilha B"),
     ]),
     ("C · evolução — design, SEO, performance e medição; WP-06 e WP-19 podem rodar a qualquer momento (são sessões do usuário no Claude Design)", [
+        ("WP-42", "política e termos do LottoExpert da 2.08.00 (D46): origem = tag `v2.08.00` com `--ref` explícito, en traduzido; frases da landing sobre servidores e bolão aprovadas pelo usuário antes do código. Legal, M, risco alto, visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico`"),
         ("WP-06", "brief de design (`design/BRIEF.md`) e sessão no Claude Design (D4): tokens, nav, footer, hero, card de app, seção de features, página legal; export em `design/handoff/<data>/`. Independe da stack"),
         ("WP-19", "export da rodada 3 entregue e auditado; falta o usuário: checklist de navegador da rodada 3 (visual: true)"),
         ("WP-22", "a11y e i18n sem redesign: 26 achados da varredura de 2026-10-16 (360 px nas legais primeiro, <main>, headings, foco/alvo, contraste do rodapé, rótulos pt na /en/); M, visual, antes do WP-10 e do deploy único (D13)"),

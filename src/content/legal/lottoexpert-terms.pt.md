@@ -1,10 +1,10 @@
 ---
-lastUpdated: "2026-10-12"
-origemCommit: "ffce885d76b0ad9844b0854feb3f665be0e2ccc8"
+lastUpdated: "2026-11-24"
+origemCommit: "9f5b67fe6a2d928d3f16d281776d9a278b30c12f"
 ---
 # Termos de Uso — LottoExpert
 
-**Última atualização:** 12 de Outubro de 2026
+**Última atualização:** 24 de Novembro de 2026
 
 Bem-vindo ao **LottoExpert**. Ao baixar, instalar ou utilizar o aplicativo, você concorda com os termos abaixo. Se não concordar, não utilize o aplicativo.
 
@@ -72,10 +72,10 @@ Usuários Premium podem ativar, de forma **opcional e mediante consentimento exp
 ## 6. Conteúdo Gerado pelo Usuário (Bolões)
 
 - Ao criar um **Bolão**, você é responsável pela veracidade dos nomes de participantes e demais informações inseridas.
-- Links de convite e QR codes gerados para compartilhamento de bolões contêm os dados codificados diretamente na URL, sem passar pelos servidores do desenvolvedor. Você é responsável por controlar com quem compartilha esses links.
+- Links de convite gerados para compartilhamento de bolões contêm os dados do bolão, inclusive as dezenas dos jogos e sem os nomes dos participantes, codificados diretamente na URL. Quando o link é aberto no navegador, ele leva a uma página do convite hospedada pelo desenvolvedor, e esses dados chegam ao servidor dessa página (ver Política de Privacidade, Seção 4.8). Você é responsável por controlar com quem compartilha esses links.
 - A **prestação de contas** do bolão (divisão do prêmio entre participantes) é um cálculo informativo feito no dispositivo a partir das cotas registradas pelo organizador. A divisão efetiva do prêmio é responsabilidade do organizador e dos participantes.
 - A imagem de prestação de contas é gerada no dispositivo e traz, por padrão, os nomes dos participantes. Ao compartilhá-la, o organizador é responsável por ter o consentimento dos participantes ou por desligar a exibição dos nomes antes do envio.
-- O desenvolvedor não modera, acessa nem armazena em servidores próprios o conteúdo dos bolões criados pelos usuários.
+- O desenvolvedor não modera o conteúdo dos bolões criados pelos usuários nem o grava em banco de dados próprio.
 
 ---
 
@@ -90,6 +90,8 @@ Usuários Premium podem ativar, de forma **opcional e mediante consentimento exp
 Este aplicativo utiliza as seguintes bibliotecas de código aberto, todas sob **Apache License 2.0**: Jetpack Compose, Jetpack Navigation Compose, Room, DataStore Preferences, WorkManager, Jetpack Glance (widget de tela inicial), CameraX, Hilt (Dagger), Retrofit, OkHttp, Gson, Kotlin Coroutines, ML Kit Text Recognition (Google), ZXing (geração de QR code) e Timber.
 
 Adicionalmente, o aplicativo integra os seguintes SDKs e serviços da Google, sujeitos aos **Termos de Serviço do Google** e aos termos específicos de cada produto (não Apache License 2.0): Firebase Analytics, Firebase Crashlytics, Firebase Remote Config, Firebase App Check, Google Play Billing, Google Play In-App Review, Google Play Services (Identity Authorization API, usada na autorização do backup no Drive).
+
+As fontes tipográficas Bricolage Grotesque e Figtree são distribuídas sob a SIL Open Font License 1.1, cujo texto acompanha o aplicativo.
 
 ---
 

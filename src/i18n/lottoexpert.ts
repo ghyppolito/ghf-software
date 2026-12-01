@@ -35,13 +35,16 @@
 //   Sorteio por Notificação" é APP:101@c6ed3e9b, o nome do perk em
 //   domain/journey/PremiumJourney.kt:61@c6ed3e9b; "Meu Desempenho (Gastos, Prêmios e Evolução)" é
 //   APP:158@c6ed3e9b. As três em Title Case, como as outras linhas (decisão do usuário, 2026-11-29).
-//   `principais` acompanha a linha nova (índice 5).
+//   `principais` acompanha a linha nova (índice 5). "Compartilhar Link de Convite": política §4.8
+//   @v2.08.00, que tirou o QR code do convite (aprovado em 2026-12-01, WP-42).
 //   "Filtros Avançados" (D38) é o nome em PaywallBottomSheet.kt:156@v2.08.00; "Advanced Filters" é texto
 //   aprovado pelo usuário em 2026-12-01, sem origem no app.
 //   Scanner (WP-37, textos aprovados pelo usuário em 2026-12-01): ASO:67@v2.08.00 no grátis e
 //   README.md:180@v2.08.00 no pago; "por loteria" nos jogos salvos é HelpScreen.kt:178@v2.08.00.
-// - `privacidade`: LC:35 (com o "Premium" de origem, D38).
-// - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais (com o "Premium" de origem, D38).
+// - `privacidade`: LC:35 (com o "Premium" de origem, D38), com a exceção do link de convite da política
+//   do app §1/§2/§4.8 @v2.08.00, texto aprovado pelo usuário em 2026-12-01 (WP-42).
+// - `faq`: LC §12 (LC:558, :561, :567, :570, :579), respostas literais (com o "Premium" de origem, D38),
+//   menos a dos dados no celular, com a exceção da política §2/§4.8 @v2.08.00 (aprovada em 2026-12-01, WP-42).
 // - `aviso`: ASO:74.
 //
 // Jogo responsável: tools/check_site.py §5 (COPY_PROIBIDA) lê este arquivo (FONTES_LOTTO). A regra
@@ -203,7 +206,7 @@ export const lottoexpert = {
           ["PDF Limpo (Sem marca d'água)", 'Não incluído', 'Incluído'],
           ['Bolões Simultâneos', '1 Ativo', 'Ilimitado'],
           ['Participantes por Bolão', 'Até 10', 'Ilimitado'],
-          ['Compartilhar Link Mágico + QR Code', 'Incluído', 'Incluído'],
+          ['Compartilhar Link de Convite', 'Incluído', 'Incluído'],
           ['Copiar Bolão & Bolão Recorrente', 'Não incluído', 'Incluído'],
           ['Backup no Google Drive', 'Não incluído', 'Incluído'],
           ['Widget de Tela Inicial', 'Incluído', 'Incluído'],
@@ -211,7 +214,7 @@ export const lottoexpert = {
       },
     },
     privacidade:
-      'Seus jogos, estratégias e histórico de apostas ficam no seu celular (ou no Google Drive da sua própria conta, se você ativar o backup Premium) e nunca são enviados para servidores do desenvolvedor.',
+      'Seus jogos, estratégias e histórico de apostas ficam no seu celular (ou no Google Drive da sua própria conta, se você ativar o backup Premium) e não são enviados para servidores do desenvolvedor. A exceção são os dados de um bolão que você decide compartilhar por link de convite, que chegam à página do convite hospedada pelo desenvolvedor quando o link é aberto no navegador.',
     faq: [
       {
         pergunta: 'O app garante ganhos na loteria?',
@@ -221,7 +224,7 @@ export const lottoexpert = {
       {
         pergunta: 'Meus jogos ficam seguros no app?',
         resposta:
-          'Sim. Tickets, bolões e histórico de apostas ficam no seu celular (ou na sua própria conta do Google Drive, se você ativar o backup Premium). O app nunca envia esses dados para servidores do desenvolvedor.',
+          'Sim. Tickets, bolões e histórico de apostas ficam no seu celular (ou na sua própria conta do Google Drive, se você ativar o backup Premium). O app não envia esses dados para servidores do desenvolvedor, com uma exceção: quando você compartilha um bolão por link de convite e o link é aberto no navegador, o nome do bolão, a loteria, o concurso, o custo, as cotas e as dezenas dos jogos chegam ao servidor da página do convite. O link não contém nomes de participantes.',
       },
       {
         pergunta: 'Posso usar o app sem internet?',
@@ -392,7 +395,7 @@ export const lottoexpert = {
           ['Clean PDF (No watermark)', 'Not included', 'Included'],
           ['Simultaneous Sweepstakes', '1 Active', 'Unlimited'],
           ['Participants per Sweepstake', 'Up to 10', 'Unlimited'],
-          ['Share Magic Link + QR Code', 'Included', 'Included'],
+          ['Share Invite Link', 'Included', 'Included'],
           ['Copy Sweepstake & Recurrent Sweepstakes', 'Not included', 'Included'],
           ['Google Drive Backup', 'Not included', 'Included'],
           ['Home Screen Widget', 'Included', 'Included'],
@@ -400,7 +403,7 @@ export const lottoexpert = {
       },
     },
     privacidade:
-      "Your tickets, strategies and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup) and are never sent to the developer's servers.",
+      'Your tickets, strategies and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup) and are not sent to the developer\'s servers. The exception is the data of a sweepstake you choose to share by invite link, which reaches the invite page hosted by the developer when the link is opened in a browser.',
     faq: [
       {
         pergunta: 'Does the app guarantee gains?',
@@ -410,7 +413,7 @@ export const lottoexpert = {
       {
         pergunta: 'Are my tickets safe in the app?',
         resposta:
-          "Yes. Tickets, sweepstakes and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup). The app never sends this data to the developer's servers.",
+          'Yes. Tickets, sweepstakes and bet history stay on your phone (or in your own Google Drive account, if you turn on Premium backup). The app does not send this data to the developer\'s servers, with one exception: when you share a sweepstake by invite link and the link is opened in a browser, the sweepstake name, the lottery, the draw, the cost, the shares and the numbers of the games reach the server of the invite page. The link does not contain participants\' names.',
       },
       {
         pergunta: 'Can I use the app without internet?',

@@ -2,7 +2,7 @@
 id: WP-37
 titulo: A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00
 area: landing
-status: doing
+status: done
 depende_de: [WP-38]
 adr: [ADR-006, ADR-007]
 spec: ""
@@ -226,3 +226,5 @@ anúncios; código do app; texto legal; convite (WP-23, WP-29); páginas de cont
 - Resolvidos aqui: `LOTTO-HERO-SELO-PRO-01`, `LOTTO-README-FILTROS-PRO-01`, `PLANOSNIVEIS-COMENTARIO-PRO-01`. Novos, em `achados-novos.md`: `LEGAL-LOTTO-ESPELHO-ATRASADO-01` (Alta, aguarda o usuário), `SYNC-LEGAL-REF-LOCAL-01`, `LOTTO-FAQ-SERVIDORES-BOLAO-01`, `RELEASE-SEM-CONFIRMACAO-100-01`, `WP37-BAIXOS-AUDITORIA-01`.
 - Falta: PR para a integração e o CI do #37. Segue `doing`.
 
+**Fechado (2026-12-01):** PR #85 mesclado pelo usuário (`f776e48`); CI do #37 verde (run 46713438111: `plano`, `site` com lychee, `lighthouse`).
+Pós-deploy, no handoff: conferência no aparelho com a 2.08.00 da Play em plano grátis. `/release` só com os 100% do rollout confirmados (D45).

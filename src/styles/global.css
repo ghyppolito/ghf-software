@@ -268,10 +268,11 @@
    * no `data-doc` do LegalLayout. O §12 do tools/check_site.py (CAIXAS_LEGAIS, mesma tabela) confere
    * que cada caixa cai no parágrafo certo: "Nota sobre"/"Note on", "Dado local"/"Local data" e o
    * item com o CVV 188. Mudou um seletor aqui, muda lá.
-   * Privacidade do LottoExpert, §2: as 3 notas depois da lista, com barra. */
+   * Privacidade do LottoExpert, §2: as 4 notas depois da lista, com barra. */
   .legal-corpo[data-doc='lottoexpert-privacy'] [id='secao-2'] + p + ul + p,
   .legal-corpo[data-doc='lottoexpert-privacy'] [id='secao-2'] + p + ul + p + p,
-  .legal-corpo[data-doc='lottoexpert-privacy'] [id='secao-2'] + p + ul + p + p + p {
+  .legal-corpo[data-doc='lottoexpert-privacy'] [id='secao-2'] + p + ul + p + p + p,
+  .legal-corpo[data-doc='lottoexpert-privacy'] [id='secao-2'] + p + ul + p + p + p + p {
     @apply mb-4 px-4 py-3 rounded-ctl bg-paper-chip border-l-4 border-app-acc-light;
   }
 

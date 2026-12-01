@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**41 WPs** · 29 concluídos · 1 em andamento
+**42 WPs** · 30 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -24,9 +24,9 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | # | WP | Status | Nota |
 |---|---|---|---|
-| 1 | [WP-39 — O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert](wps/WP-39-teste-automatico-do-link-do-convite.md) | `blocked` | teste automático do link do convite do bolão (D40): tokens do código do app, 1.x à 2.08.00, sobre `dist/` sem rede, no `pr.yml` e no `deploy.yml`; 9 ícones em `contrato.sha256`; roteiro no aparelho. M, risco alto (URL contratual, deploy), visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico` |
-| 2 | [WP-41 — A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | `todo` | imagem nova na prévia do convite atual (D42, D43): só os bytes do mockup, 1024×1024, tela do bolão da 2.08.00 em tema claro; o agente compõe, o usuário aprova. M, risco alto (URL fixa, contrato), visual · no deploy único se pronta, sem travá-lo; senão `/release` próprio · ⏳ aguarda WP-39 |
-| 3 | [WP-37 — A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00](wps/WP-37-scanner-livre-na-landing-do-lottoexpert.md) | `doing` | scanner livre na Mega-Sena e na Lotofácil na landing do LottoExpert, pt e en (D39): textos do WP-225 do app, aprovados no passo 2. M, visual · código entra na integração já (D45); o `/release` exige a 2.08.00 na Play a 100% do rollout, confirmada pelo usuário (D44, D45) |
+| 1 | [WP-42 — Política e termos do LottoExpert no site são os da 2.08.00](wps/WP-42-legal-lottoexpert-2-08-00.md) | `doing` | política e termos do LottoExpert da 2.08.00 (D46): origem = tag `v2.08.00` com `--ref` explícito, en traduzido; frases da landing sobre servidores e bolão aprovadas pelo usuário antes do código. Legal, M, risco alto, visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico` |
+| 2 | [WP-39 — O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert](wps/WP-39-teste-automatico-do-link-do-convite.md) | `blocked` | teste automático do link do convite do bolão (D40): tokens do código do app, 1.x à 2.08.00, sobre `dist/` sem rede, no `pr.yml` e no `deploy.yml`; 9 ícones em `contrato.sha256`; roteiro no aparelho. M, risco alto (URL contratual, deploy), visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico` |
+| 3 | [WP-41 — A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | `todo` | imagem nova na prévia do convite atual (D42, D43): só os bytes do mockup, 1024×1024, tela do bolão da 2.08.00 em tema claro; o agente compõe, o usuário aprova. M, risco alto (URL fixa, contrato), visual · no deploy único se pronta, sem travá-lo; senão `/release` próprio · ⏳ aguarda WP-39 |
 | 4 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
 | 5 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
 | 6 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
@@ -76,11 +76,12 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-34](wps/WP-34-capturas-do-lottoexpert-em-tema-claro.md) | As capturas da landing do LottoExpert mostram o app 2.07.02 em tema claro | landing | S | medio | 🖥️ | — | ADR-006, ADR-007 | `done` |
 | [WP-35](wps/WP-35-logo-da-ghf-inteiro-e-sem-since-1996.md) | Logo da GHF inteiro, sem "since 1996" e legível no escuro | design | M | medio | 🖥️ | WP-20 | ADR-002, ADR-006, ADR-009 | `done` |
 | [WP-36](wps/WP-36-original-sem-consumidor-nao-vai-ao-ar.md) | Arquivo de dist/_astro sem consumidor não vai ao ar | infra | S | baixo |  | WP-35 | ADR-002, ADR-006 | `done` |
-| [WP-37](wps/WP-37-scanner-livre-na-landing-do-lottoexpert.md) | A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00 | landing | M | medio | 🖥️ | WP-38 | ADR-006, ADR-007 | `doing` |
+| [WP-37](wps/WP-37-scanner-livre-na-landing-do-lottoexpert.md) | A landing do LottoExpert diz que o scanner é livre na Mega-Sena e na Lotofácil, como o app 2.08.00 | landing | M | medio | 🖥️ | WP-38 | ADR-006, ADR-007 | `done` |
 | [WP-38](wps/WP-38-nome-do-plano-pago-do-lottoexpert.md) | O plano pago do LottoExpert tem na landing o nome decidido na D38 | landing | S | medio | 🖥️ | — | ADR-007 | `done` |
 | [WP-39](wps/WP-39-teste-automatico-do-link-do-convite.md) | O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `blocked` |
 | [WP-40](wps/WP-40-convite-com-o-d-no-fragmento.md) | A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-005, ADR-006 | `todo` |
 | [WP-41](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-006 | `todo` |
+| [WP-42](wps/WP-42-legal-lottoexpert-2-08-00.md) | Política e termos do LottoExpert no site são os da 2.08.00 | legal | M | alto | 🖥️ | WP-37 | ADR-001, ADR-004, ADR-007, ADR-010 | `doing` |
 
 ## Bloqueios ativos
 

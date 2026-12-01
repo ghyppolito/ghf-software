@@ -872,7 +872,7 @@ VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "m
 # = último item da lista daquele índice).
 CAIXAS_LEGAIS = {
     "lottoexpert-privacy": [
-        ("secao-2", ["p", "ul", "p", "p", "p"], [2, 3, 4], r"^(Nota sobre|Note on)\b"),
+        ("secao-2", ["p", "ul", "p", "p", "p", "p"], [2, 3, 4, 5], r"^(Nota sobre|Note on)\b"),
         ("secao-9-2", ["p", "ul", "p", "p"], [3], r"^(Dado local|Local data)\b"),
     ],
     "lottoexpert-terms": [
