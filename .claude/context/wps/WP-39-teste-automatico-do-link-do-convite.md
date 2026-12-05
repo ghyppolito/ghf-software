@@ -6,7 +6,7 @@ status: blocked
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
-decisoes: [D13, D40]
+decisoes: [D13, D40, D48, D49]
 tamanho: M
 risco: alto
 visual: true
