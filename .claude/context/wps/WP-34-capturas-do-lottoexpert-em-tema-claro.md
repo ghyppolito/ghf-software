@@ -174,3 +174,5 @@ localmente. Falta o CI do #37 depois do merge do PR do WP para fechar (`done`).
 
 **Fechamento (2026-11-29):** PR #65 mesclado (`5232a5f`); CI do #37 verde nesse commit (run 46333944071: `plano`,
 `site`, `lighthouse`). WP fechado (`done`).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

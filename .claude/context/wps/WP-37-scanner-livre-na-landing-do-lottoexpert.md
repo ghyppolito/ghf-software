@@ -228,3 +228,5 @@ anúncios; código do app; texto legal; convite (WP-23, WP-29); páginas de cont
 
 **Fechado (2026-12-01):** PR #85 mesclado pelo usuário (`f776e48`); CI do #37 verde (run 46713438111: `plano`, `site` com lychee, `lighthouse`).
 Pós-deploy, no handoff: conferência no aparelho com a 2.08.00 da Play em plano grátis. `/release` só com os 100% do rollout confirmados (D45).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

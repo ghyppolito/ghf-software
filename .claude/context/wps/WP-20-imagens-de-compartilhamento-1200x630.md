@@ -191,3 +191,5 @@ a 360 px e a 1200 px. Pergunta: "As 5 imagens estão ok a 360 px?". Resposta lit
 
 Os itens 3 a 5 (WhatsApp, X/LinkedIn, convite) são pós-deploy único e seguem **não verificados**; estão no checklist do
 deploy único em `handoff.md` §3, como no WP-11 e no WP-21, e não seguram o `done`. Integrado, não publicado (D13).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

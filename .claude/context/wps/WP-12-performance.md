@@ -393,3 +393,5 @@ cumprido. Falta o vermelho provocado no CI.
 verde no PR. O vermelho provocado ficou só na prova local (seção "Job `lighthouse`"), sem PR
 descartável no CI: é o mesmo script, e o run do #37 mostrou que o runner mede igual ao local.
 O `lighthouse` é check obrigatório em `develop` desde 2026-10-16 e entra em `master` no deploy único (D22).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

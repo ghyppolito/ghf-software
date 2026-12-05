@@ -257,3 +257,5 @@ commit → auditoria em paralelo (`site-ux` AUDITAR, `site-qa`, `site-seo-perf`)
 - A frase nova do hero, as áreas de domínio ou o rótulo da tabela entram sem origem (D25).
 - A Home volta a falar dos apps no hero, contra a correção do usuário.
 - A aprovação demora e empurra o deploy único (D13, D33 (g)).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

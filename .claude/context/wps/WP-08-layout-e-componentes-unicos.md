@@ -205,3 +205,5 @@ convite com link real gerado pelo app, logo depois do deploy único (D13).
 troca de modo do Pages deixa de existir a partir do deploy único (D13). URLs não mudam.
 
 **Risco:** alto por volume e pelas URLs; médio por página.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

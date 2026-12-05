@@ -851,3 +851,5 @@ Papel das legais, acento `-light`: `lotto-light` 6,62 sobre paper (5,96 chip, 7,
 Foco por Tab real (971 paradas em 31 páginas): anel 2 px (3 px na tabela rolável a 360 e no `summary`) com 7,76 a 9,29 no tema escuro e 5,13 a 6,62 no papel; todo elemento focável mostrou anel.
 
 Menor razão de texto por família de página (360 / 1280): `/` 6,24; `/404.html` 6,92; EclipseGo 6,24; LottoExpert 5,42 / 5,06; TopoWalk 5,60; Pole Position 6,73; legais 5,13 a 6,62. Exceções decorativas: texto em gradiente do h1 da Home (>= 9,29 nas pontas), "2004" (`aria-hidden`), bordas `border`, `paper-border` e `app-*-edge` (1,19 a 3,31, sempre acompanhando texto).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).
