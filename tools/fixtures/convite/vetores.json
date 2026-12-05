@@ -1,6 +1,6 @@
 {
   "leia": "Gerado por GeraVetores.kt (regenerar.md). Só bolão inventado, nunca link real de alguém.",
-  "aparelho": "pendente",
+  "aparelho": "presente",
   "blobs": {
     "d0ec1ab1bfc8dc8aa6b9d7300bf9c9cd5f0b2cb2": {
       "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
@@ -38,6 +38,7 @@
     "bae4bf7f05168355c3493d4049b4aa544efdc098": {
       "caminho": "app/src/main/java/br/com/ghfsoftware/lottoexpert/domain/model/SweepstakeCoder.kt",
       "refs": [
+        "v2.08.01",
         "v2.08.00",
         "v2.07.00",
         "v2.06.00",
@@ -2295,6 +2296,40 @@
         "cotas": "10",
         "jogos": "1",
         "valor": "R$ 18,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v1-aparelho",
+      "caso": "aparelho",
+      "ref": "v2.08.01",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "origem": "aparelho",
+      "formato": "v1",
+      "token": "H4sIAAAAAAAAAC3KOwqFMBAF0K3IrS9iJhk_sw47sYopBDFFwmvEvT8R63MuRJjvJiViLhXmpO2IAybECcOcSk3NlpuYz99eE4gCC8Rzl-sti9IJxdMHBqX2K25-5DnSTZSBwVHHR9b7D7tSeVR0AAAA",
+      "esperado": {
+        "l": 2,
+        "nome": "Teste do convite",
+        "concurso": "3095",
+        "cotas": "4",
+        "jogos": "2",
+        "valor": "R$ 12,00"
+      }
+    },
+    {
+      "id": "bae4bf7f-v2-aparelho",
+      "caso": "aparelho",
+      "ref": "v2.08.01",
+      "blob": "bae4bf7f05168355c3493d4049b4aa544efdc098",
+      "origem": "aparelho",
+      "formato": "v2",
+      "token": "2.H4sIAAAAAAAAAAFDALz_AgUADb8XhAcFEFRlc3RlIGRvIGNvbnZpdGUAAzrKCvugwH1u4uGqugj6IMGm4GwzsaAn-XMPlCMui1Z_SVKcss0WDu-OuGtDAAAA",
+      "esperado": {
+        "l": 5,
+        "nome": "Teste do convite",
+        "concurso": "3007",
+        "cotas": "5",
+        "jogos": "3",
+        "valor": "R$ 9,00"
       }
     }
   ]
