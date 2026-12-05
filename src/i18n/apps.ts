@@ -53,13 +53,13 @@ export const apps = {
   lottoexpert: {
     nome: 'LottoExpert', id: 'br.com.ghfsoftware.lottoexpert', categoria: 'UtilitiesApplication', play: `${PLAY}br.com.ghfsoftware.lottoexpert`,
     pagina: 'lottoexpert.html', privacidade: 'lottoexpert-privacy.html', termos: 'lottoexpert-terms.html',
-    icone: '/assets/lottoexpert_favicon_v3.png', tag: 'v2.08.00', atualizadoEm: '2026-12-01',
+    icone: '/assets/lottoexpert_favicon_v3.png', tag: 'v2.08.01', atualizadoEm: '2026-12-04',
   },
   // Play: TOOLS
   topowalk: {
     nome: 'TopoWalk', id: 'br.com.ghfsoftware.topowalk', categoria: 'UtilitiesApplication', play: `${PLAY}br.com.ghfsoftware.topowalk`,
     pagina: 'topowalk.html', privacidade: 'topowalk-privacy.html', termos: 'topowalk-terms.html',
-    icone: '/assets/topo-walk.png', tag: 'v4.4.0', atualizadoEm: '2026-10-29',
+    icone: '/assets/topo-walk.png', tag: 'v4.5.0', atualizadoEm: '2026-12-04',
   },
   // Play: SPORTS (repositório ../pole-position-app)
   poleposition: {
