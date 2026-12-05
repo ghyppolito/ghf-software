@@ -241,3 +241,4 @@ Commits: `a35f3c1` (implementação), `426533d` (trava de ‹preencher› no §4
 
 **Achado de origem:** o texto dos termos mudou em `c584d19` sem data nova (`TOPO-APP-TERMOS-SEM-DATA-NOVA-01`, `nota` do repositório do app).
 
+Publicado em 2026-12-05 (PR #96, `develop → master`).

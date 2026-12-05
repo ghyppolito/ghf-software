@@ -200,3 +200,5 @@ Commits: 4fdc621 início · 87f829c veredito · af37c9b D19 decidida (usuário: 
 **`visual: false`.** O card do WhatsApp/LinkedIn (título com travessão e descrição curta em `/`, `/en/`, `/lottoexpert.html`, `/en/topowalk.html`) está no checklist do deploy único em `handoff.md` §3.
 
 **Pendências do usuário (D19, fora do site):** registrar o en do LottoExpert (título e curta) no `ASO_METADATA.md` do app; criar a ficha do EclipseGo no app. A D19 fica aberta nesses dois pontos.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

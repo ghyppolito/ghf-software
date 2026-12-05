@@ -180,3 +180,5 @@ Convite"), pt e en como na lista acima; a Q entra neste WP e fecha `LOTTO-LANDIN
 **Status:** segue `doing` até o merge do PR e o CI do #37.
 
 **Fechado (2026-12-01):** PR #86 mesclado pelo usuário (`d4849c3`); CI do #37 verde (run 46719279110: `plano`, `site` com lychee, `lighthouse`).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

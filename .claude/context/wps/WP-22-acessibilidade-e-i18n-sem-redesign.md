@@ -221,7 +221,7 @@ no item 2 do roteiro.
 ## Registro de execução (2026-10-16)
 
 **Status: `done` (2026-10-16).** Implementado, auditado, integrado em `feat/wp-08-layout-unico` (41e3b56), CI do #37 verde
-(run 38971448793) e checklist de navegador rodado pelo usuário. Publicado em: ainda não (D13).
+(run 38971448793) e checklist de navegador rodado pelo usuário. Publicado em 2026-12-05 (PR #96, `develop → master`).
 
 **Commits:** `e2bffea` (início); `2d0524d..8f37d41` (9 commits do site-dev, um por passo); `316d6db` (auditoria:
 `check_site` §17 pega `hl`/`locale=pt` e `pt-BR`; fecha-tag sem par não esvazia a pilha); `12cdac7` (regressão do

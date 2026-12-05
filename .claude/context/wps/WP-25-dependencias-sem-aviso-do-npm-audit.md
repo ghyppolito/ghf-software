@@ -180,3 +180,5 @@ os passos e o último critério dizem. É exceção à regra dos 14 dias, por de
 - `lychee` não está instalado localmente e não rodou.
 - Os jobs `plano`, `site` e `lighthouse` no Node 22.23.5 só rodam quando a branch entrar na
   integração e atualizar o PR #37. Ao ver verde, fechar o WP e o último critério passa a citar 22.23.5.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

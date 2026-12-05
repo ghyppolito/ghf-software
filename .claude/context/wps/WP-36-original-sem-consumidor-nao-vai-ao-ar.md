@@ -115,3 +115,5 @@ para a integração; a prova do lychee e do Lighthouse veio do #37. Nada visual.
   `.css` não UTF-8 dentro de `_astro/` estão em `achados-novos.md` (`nota`).
 - **Achados fechados:** `GHFSOFTWARE-VOLTA-AO-SRC-01` e `ECLIPSE-ORIGINAL-EM-ASTRO-01` (`resolvido`); no ar só no
   deploy único (D13).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

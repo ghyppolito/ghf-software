@@ -821,4 +821,4 @@ rodapé; reduced-motion sem animação; menu do celular por cima da faixa; Chrom
 e com "Ver em português" em `/en/`; seletor pt/en igual ao anterior. O seletor com 3+ línguas fica no
 checklist do WP-16.
 
-Publicado em: ainda não (D13, deploy único em `master`).
+Publicado em 2026-12-05 (PR #96, `develop → master`).

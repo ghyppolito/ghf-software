@@ -318,3 +318,5 @@ bloqueante; sitemap e hreflang recíprocos nas 20 páginas; HTML +0,9 %. `site-u
 
 **Movido para o checklist do deploy único (D13), `handoff.md` §3, e não prende o `done`:** Search Console (sitemap enviado e
 lido) e preview no WhatsApp de um convite real e de uma landing, sobre o site no ar.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

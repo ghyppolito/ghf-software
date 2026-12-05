@@ -142,3 +142,5 @@ tela que ainda não tem: aceito pelo usuário (D43 (b)); (e) a arte não ficar p
 
 **Fechado (2026-12-01):** PR #89 mesclado pelo usuário (`5c066d7`); CI do #37 verde (run 46731468281: `plano`, `site` com lychee, `lighthouse`). A parte B (depois do
 `/release`, com link nunca enviado) é do usuário e está no `handoff.md`.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).
