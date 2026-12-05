@@ -2,7 +2,7 @@
 id: WP-39
 titulo: O CI prova que o link do convite do bolão abre com as versões antigas e a nova do LottoExpert
 area: infra
-status: blocked
+status: done
 depende_de: []
 adr: [ADR-001, ADR-002, ADR-006]
 spec: ""
@@ -278,3 +278,17 @@ isso cobre o item "CI do #37" acima, e o `"aparelho": "presente"` em `vetores.js
   - Lotomania, v2: concurso 3006, 5 cotas, 3 jogos de 50 dezenas (surpresinha), R$ 9,00. Token `2.H4sIAAAAAAAAAGNiZeDdJ97CzioQklpckqqQkq-QnJ9XllmSysDc4SxfVSQRufSUfN5Uvoc-7Idi9tcLneqZ-JKtVjcs09UtQzSgeNN8XgACYT7zQwAAAA`
 - **Por decisão do usuário (D47) estes tokens não viram vetor `aparelho`**; `vetores.json` segue `"pendente"`. Faltam, no celular com a versão da Play: um link de cada
   formato, `pm get-app-links`, os fingerprints no Play Console e a versão antiga.
+
+**Emenda 2026-12-05 (fecho; roteiro A feito; D48, D49):** o status passou a `done`. Publicado no PR #92 (commit `5e8878a`); CI do #37 verde no run 47477349969 (plano, site e lighthouse), em `9b344cc`.
+
+- **Aparelho.** O agente rodou o roteiro A no emulador `pole-play34` (imagem `google_apis_playstore`, D48). O usuário entrou com a conta Google e instalou o app pela Play, que trouxe a **2.08.01** (versionCode 70, instalador `com.android.vending`), com o mesmo blob `bae4bf7f` do `SweepstakeCoder` da 2.08.00.
+- **Passo 1.** Dois bolões inventados "Teste do convite", lacrados e com as cotas pagas, compartilhados por "Compartilhar Bolão":
+  - v1, Mega-Sena: concurso 3095, 4 cotas, 2 jogos (05 12 23 34 45 56; 03 08 19 27 41 58), R$ 12,00;
+  - v2, Lotomania: concurso 3007, 5 cotas, 3 jogos de surpresinha, R$ 9,00.
+  Viraram vetores `aparelho` no PR #92 (`5e8878a`), com `"aparelho": "presente"` e a ref `v2.08.01` acrescentada ao blob `bae4bf7f`. Os links https abertos no emulador foram direto ao app, na tela "Convite Recebido!", com os mesmos dados.
+- **Passo 3.** `dist/` servido em 8080 e aberto no Chrome headless (a extensão Claude in Chrome estava desconectada): mesmos dados nos dois links.
+- **Passo 4.** `pm get-app-links`: `ghfsoftware.com: verified`. A assinatura do app instalado é o 2º fingerprint do `assetlinks.json` (`9A:2A:…:3D:3A`). O usuário conferiu o 1º (`7B:27:…:24:61`) no Play Console em 2026-12-05 e disse "está ok".
+- **Passo 5.** `--producao` falha só no mockup, o esperado até o deploy (D47).
+- **Passo 2** saiu dos portões pela D49, que também tira a versão antiga do passo 8 do roteiro B (PR #93). Resíduo: `LOTTO-VERSAO-ANTIGA-CONVITE-01`, roteado ao repositório do app.
+- `npm run test:convite`: 175/175.
+- **Fica para depois do deploy:** roteiro B, passos 6, 7 e 8 (convite novo da versão da Play e instalação nova). Não segura o `done`.
