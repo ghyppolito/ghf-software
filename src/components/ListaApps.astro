@@ -1,0 +1,57 @@
+---
+// Lista compacta de apps (WP-10, fatia 10a; APPS-LISTA-DUPLICADA-01): a da 404 e a "Todos os apps
+// GHF" da Home (VerTodasApps.astro). Uma linha por app: ícone, nome (link da landing) e o link da
+// política de privacidade (URL contratual, ADR-001). Dados de src/i18n/apps.ts e
+// src/assets/icones-apps.ts, na ordem de `chaves`.
+// App `indisponivel` (D12): nome sem link e só o link da política.
+// Um desenho só (WP-10, fatia 10b-7; LISTAAPPS-VARIANTES-01). O nome da lista vem do título que a
+// página aponta em `rotuladaPor`; `acimaDaDobra` carrega os ícones já; `selo` mostra
+// "Publicado"/"Indisponível" (home.ts), só na Home.
+import { Image } from 'astro:assets';
+import { apps, type App, type ChaveApp } from '../i18n/apps';
+import { home } from '../i18n/home';
+import { t } from '../i18n/ui';
+import { link, type Idioma } from '../i18n/idiomas';
+import { iconesApps } from '../assets/icones-apps';
+
+interface Props {
+  lang: Idioma;
+  chaves: readonly ChaveApp[];
+  /** `id` do título que dá nome à lista (`aria-labelledby`) */
+  rotuladaPor: string;
+  acimaDaDobra?: boolean;
+  selo?: boolean;
+}
+
+const { lang, chaves, rotuladaPor, acimaDaDobra = false, selo = false } = Astro.props;
+const x = home[lang];
+const privacidade = t(lang, 'footer_privacy');
+---
+<ul aria-labelledby={rotuladaPor} class="border border-border rounded-card bg-surface overflow-hidden">
+  {chaves.map((c) => {
+    const a: App = apps[c];
+    return (
+      <li class="border-t first:border-t-0 border-border px-4 py-3 flex flex-wrap items-center gap-3.5">
+        <Image src={iconesApps[c]} alt="" width={40} height={40} densities={[1, 2]} loading={acimaDaDobra ? 'eager' : 'lazy'} class="size-10 flex-none rounded-[10px] object-cover bg-raised" />
+        {a.indisponivel ? (
+          <span class="flex-1 min-h-11 min-w-[120px] flex items-center font-bold text-text">{a.nome}</span>
+        ) : (
+          <a {...link(lang, a.pagina)} class="flex-1 min-h-11 min-w-[120px] flex items-center font-bold text-text no-underline hover:underline anel-foco-interno">
+            {a.nome}
+          </a>
+        )}
+        {selo && (a.indisponivel ? (
+          <span class="text-[12px] leading-4 text-text-2">{x.selo_indisponivel}</span>
+        ) : (
+          <span class="text-[12px] leading-4 text-text-2 flex items-center gap-1.5">
+            <span aria-hidden="true" class="font-extrabold text-success">✓</span>
+            {x.selo_publicado}
+          </span>
+        ))}
+        <a {...link(lang, a.privacidade)} class="min-h-11 inline-flex items-center text-small text-text-2 underline decoration-border-strong underline-offset-4 anel-foco-interno">
+          {privacidade}<span class="sr-only"> — {a.nome}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>

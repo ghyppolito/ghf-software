@@ -17,10 +17,10 @@ Você mede e aponta. Leia `CLAUDE.md` e o WP; `docs/AVALIACAO.md` §1 e §2 têm
 **Estrutura:** um `<h1>`; headings em ordem; links com texto descritivo; JSON-LD válido quando
 existir (WP-11: `Organization` na home, `MobileApplication` por app).
 
-**Performance (o que pesa hoje):** Tailwind CDN (~300 KB JS, compila no cliente), Font Awesome
-CDN inteiro por 10 ícones, Google Fonts sem `font-display` controlado, PNG sem dimensão nem
-formato moderno. Diff que **adiciona** script externo, fonte, peso de fonte ou imagem sem
-`width/height` é achado. Hero sem `fetchpriority="high"` é achado.
+**Performance:** o site já publica o CSS do Tailwind 4 compilado no build (tokens em
+`src/styles/tokens.css`), ícones SVG inline, Inter local e imagens pelo `astro:assets` (ADR-006,
+ADR-008), sem CDN (salvo o convite congelado, D13); o orçamento é `tools/orcamento-lighthouse.json`. Diff que **adiciona** script
+externo, fonte, peso de fonte ou imagem sem `width/height` é achado. Hero sem `fetchpriority="high"` é achado.
 
 **Medição:** quando houver Lighthouse disponível (`npx lighthouse <url> --output=json --quiet
 --chrome-flags="--headless"` sobre `python3 -m http.server 8080`), cole as 4 notas e LCP/CLS/TBT.

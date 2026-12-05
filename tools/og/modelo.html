@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Modelo das imagens de compartilhamento 1200×630 (WP-20, D16) e da 1024×1024 do convite (WP-41). Preenchido por tools/og/gerar.mjs:
+     {{tokens}} são as --color-* de src/styles/tokens.css usadas aqui; {{fonte}} é a Inter de
+     src/assets/fonts/. Nenhuma cor literal e nenhum recurso de rede. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url("{{fonte}}"); font-weight: 100 900; }
+:root { {{tokens}} }
+* { box-sizing: border-box; margin: 0; }
+body {
+  --a: var({{acento}});
+  --x: {{centro}};
+  width: 1200px; height: 630px; position: relative; overflow: hidden;
+  background: var(--color-bg); color: var(--color-text); font-family: Inter;
+}
+/* fundo: luz do acento, anéis e pontos */
+.b { position: absolute; inset: 0; }
+.g { background: radial-gradient(620px 520px at var(--x) 50%, color-mix(in oklab, var(--a) 30%, transparent), transparent 70%); }
+.r { background: repeating-radial-gradient(circle at var(--x) 50%, transparent 0 88px, color-mix(in oklab, var(--a) 16%, transparent) 88px 89px); }
+.p {
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-text) 14%, transparent) 1px, transparent 1.6px) 0 0 / 24px 24px;
+  mask-image: linear-gradient(to right, black, transparent 60%);
+}
+h1 { font-size: 72px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
+/* app com captura: ícone e nome à esquerda, aparelho (moldura só em CSS, D33 b) à direita */
+.t { position: absolute; left: 72px; top: 0; width: 700px; height: 630px; display: flex; align-items: center; gap: 24px; }
+.t img { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; }
+.d { position: absolute; right: 72px; width: 300px; top: 0; height: 630px; display: flex; align-items: center; justify-content: center; }
+.f {
+  border: 10px solid var(--color-raised); border-radius: 36px; background: var(--color-raised);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--a) 40%, transparent), 0 14px 56px -10px color-mix(in oklab, var(--a) 40%, transparent);
+}
+.f img { display: block; border-radius: 26px; }
+/* quadrada (convite, 1024×1024): nome em cima, aparelho embaixo */
+.t.q { left: 0; top: 48px; width: 100%; height: 96px; justify-content: center; }
+.d.q { left: 0; right: 0; width: 100%; top: 172px; height: 812px; }
+/* composição centrada: marca, e app sem captura (.linha) */
+.m { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+.m.linha { flex-direction: row; }
+.m.linha img { width: 120px; border-radius: 28px; }
+/* só o símbolo de GHFSoftware.png, no tamanho nativo (677 px): a janela esconde o texto do logo */
+.s { position: relative; width: 312px; height: 122px; overflow: hidden; }
+.s img { position: absolute; left: -178px; top: -94px; width: 677px; filter: brightness(1.9); }
+.l { font-size: 32px; font-weight: 600; color: var(--color-text-2); }
+</style>
+</head>
+<body><div class="b g"></div><div class="b r"></div><div class="b p"></div>{{corpo}}</body>
+</html>
