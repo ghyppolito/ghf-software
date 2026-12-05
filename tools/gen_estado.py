@@ -32,24 +32,44 @@ SEQUENCIA = [
         ("WP-14", "README e `docs/ARQUITETURA.md` refletem a stack nova; `CLAUDE.md` seção Comandos atualizada. S, fecha a trilha B"),
     ]),
     ("C · evolução — design, SEO, performance e medição; WP-06 e WP-19 podem rodar a qualquer momento (são sessões do usuário no Claude Design)", [
+        ("WP-42", "política e termos do LottoExpert da 2.08.00 (D46): origem = tag `v2.08.00` com `--ref` explícito, en traduzido; frases da landing sobre servidores e bolão aprovadas pelo usuário antes do código. Legal, M, risco alto, visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico`"),
         ("WP-06", "brief de design (`design/BRIEF.md`) e sessão no Claude Design (D4): tokens, nav, footer, hero, card de app, seção de features, página legal; export em `design/handoff/<data>/`. Independe da stack"),
         ("WP-19", "export da rodada 3 entregue e auditado; falta o usuário: checklist de navegador da rodada 3 (visual: true)"),
-        ("WP-10", "redesign da home e das landings de app com o handoff: hierarquia por app, anatomia única de landing, página legal legível. L, depois do WP-06 e WP-08"),
+        ("WP-22", "a11y e i18n sem redesign: 26 achados da varredura de 2026-10-16 (360 px nas legais primeiro, <main>, headings, foco/alvo, contraste do rodapé, rótulos pt na /en/); M, visual, antes do WP-10 e do deploy único (D13)"),
+        ("WP-25", "dependências sem aviso do npm audit: Astro 7.4.7, Node 22.23.4, satteri 0.4.7; S, risco alto (deploy); entre as fatias 1 e 2 do WP-10 (usuário, 2026-11-21)"),
+        ("WP-30", "revisão visual antes do deploy único (D33): direção + Home do estúdio → LottoExpert → propagação; pausa as fatias 7/8/9/10b do WP-10. L, visual"),
+        ("WP-10", "redesign da home e das landings de app com o handoff: hierarquia por app, anatomia única de landing, página legal legível; aceite final feito (CI do #37 verde, a11y 100 em 27 páginas, contraste AA, navegador A a E aprovado), Safari e Firefox só depois do deploy. L, `visual`"),
+        ("WP-32", "lab do Lighthouse com gzip, como o Pages (emenda da D20); recalibra `bytes_total` com o transferido comprimido antes da fatia 10b do WP-10. S, risco médio (gate de CI); sai de `feat/wp-08-layout-unico`"),
+        ("WP-33", "copy do LottoExpert na régua de publicidade do app 2.07.02 (D36 decidida: literal do app, 'Pro'): conferência deixa de ser vendida como paga, sem ROI; regra `COPY_PUBLICIDADE_LOTTO` no `check_site.py`. M, visual; sai de `feat/wp-08-layout-unico`, vai no deploy único"),
+        ("WP-27", "termos de uso do EclipseGo (UE, D28 B) e `origemCommit` da política apontando para a `main` do app. Pré-condição cumprida (`docs/TERMS_OF_USE.md`, app `5cd6b83`); EclipseGo ainda sem ficha na Play (D19 e). Legal, risco alto, URL nova"),
+        ("WP-26", "termos de uso do TopoWalk (exigência da UE para comerciante, prazo 2027; D28 B: vai no deploy único). Pré-condição: `TERMS_OF_SERVICE.md` na `master` do app, escrito pelo humano. Legal, risco alto, URL nova"),
+        ("WP-28", "termos de uso do Pole Position (UE, D28 B). Pré-condição: texto na `master` do app; corrige a origem `../pole-position-app` (PP-ORIGEM-CAMINHO-01). Legal, risco alto, URL nova"),
         ("WP-11", "SEO técnico: sitemap, robots, canonical, hreflang pt/en, JSON-LD (Organization, MobileApplication), OG por página. M, depois do WP-08"),
+        ("WP-34", "capturas da landing do LottoExpert em tema claro, app 2.07.02 (D35): troca hero, fechamento e bolão. S, visual; capturas do emulador feitas e auditadas, checklist do navegador ok, CI do #37 verde"),
+        ("WP-20", "imagens de compartilhamento 1200×630 (D16 A): marca para home e legais, uma por app, `twitter:card` e `og:image:alt`; 5 JPEG aprovadas (a 360 px também), CI do #37 verde. M, `visual`; prévias no WhatsApp/X/LinkedIn só no deploy único (D13)"),
+        ("WP-35", "logo da GHF inteiro, sem 'since 1996' e legível no escuro (D37): símbolo recortado inteiro, logo quadrado do JSON-LD e favicon, `image` do EclipseGo (emenda ao ADR-009 §2); arte e navegador aprovados, CI do #37 verde. M, `visual`; resultados avançados do Google só no deploy único (D13)"),
+        ("WP-36", "arquivo de `dist/_astro` sem consumidor não vai ao ar: regra no `check_site.py` (original que nenhuma página transforma, como `eclipse-go.*.png`, e `GHFSoftware.png` de volta a `src/assets/img/`); CI do #37 verde. S, risco baixo"),
+        ("WP-21", "title e description de compartilhamento vêm da ficha da Play, em pt e en (copy de produto, passa pelo usuário). M, antes do deploy único (D13)"),
+        ("WP-39", "teste automático do link do convite do bolão (D40): tokens do código do app, 1.x à 2.08.00, sobre `dist/` sem rede, no `pr.yml` e no `deploy.yml`; 9 ícones em `contrato.sha256`; roteiro no aparelho. M, risco alto (URL contratual, deploy), visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico`"),
+        ("WP-41", "imagem nova na prévia do convite atual (D42, D43): só os bytes do mockup, 1024×1024, tela do bolão da 2.08.00 em tema claro; o agente compõe, o usuário aprova. M, risco alto (URL fixa, contrato), visual · no deploy único se pronta, sem travá-lo; senão `/release` próprio"),
+        ("WP-38", "nome do plano pago do LottoExpert na landing, pt e en (D38: Premium, e Filtros Avançados no lugar de Filtros Pro). S, visual; antes do WP-37 para não mexer duas vezes na mesma copy"),
+        ("WP-37", "scanner livre na Mega-Sena e na Lotofácil na landing do LottoExpert, pt e en (D39): textos do WP-225 do app, aprovados no passo 2. M, visual · código entra na integração já (D45); o `/release` exige a 2.08.00 na Play a 100% do rollout, confirmada pelo usuário (D44, D45)"),
+        ("WP-31", "conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio"),
         ("WP-15", "i18n N-línguas: mapa único página → línguas (`src/i18n/idiomas.ts`), pt na raiz e demais em `/<lang>/`, seletor só com as línguas da página, hreflang/x-default das existentes, check_site compara data, seções e tokens entre versões legais; não publica língua nova. D8, ADR-003. M, risco alto, depois do WP-11"),
         ("WP-16", "política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor"),
         ("WP-17", "política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16"),
         ("WP-18", "landings TopoWalk (7 línguas) e Pole Position (6) com copy das fichas da Play; só se D8 (a2/a3), depois do WP-10 para não traduzir duas vezes"),
         ("WP-12", "performance: fontes self-hosted, ícones SVG inline no lugar do Font Awesome, imagens WebP/AVIF com dimensões, Lighthouse ≥ 90 nas 4 categorias em todas as páginas. M, depois do WP-08"),
         ("WP-13", "medição com consentimento ou sem cookie (D3: Plausible/Umami vs GA4 Consent Mode); evento de clique na Play por app. M, depois do WP-08"),
+        ("WP-40", "página nova `convite.html` (D41, ADR-060 do app): lê `#d=` e `?d=`, já sem terceiros, ADR-011 antes do código; a antiga não muda. M, risco alto (URL contratual), visual · ⏳ depois do deploy único (D13), branch de `develop`, `/release` próprio, no ar antes do WP-209 do app na Play"),
+        ("WP-23", "convite sem terceiros: pako 2.1.0 (sha256 do tarball do npm) e Inter servidos ao lado do convite, `<main>`, `contrato.sha256` novo, convite entra no §15 (a)/(b) e §17 do check_site e no Lighthouse; teste com `?d=` real v1 e v2. M, risco alto (URL contratual), visual · ⏳ só depois do deploy único (D13), branch de `develop`, `/release` próprio"),
+        ("WP-29", "imagem da prévia do convite do bolão (D32: caminho novo, 1200×630, tela do bolão da 2.06.00, arte no Claude Design). M, risco alto (URL contratual), visual · ⏳ depois do deploy único e do WP-23, `/release` próprio"),
     ]),
 ]
 
 # Bloqueios ativos: (WP, motivo, desde). Lista escrita à mão; entrada de WP `done`
 # é filtrada, para a tabela seguir o front-matter.
-BLOQUEIOS = [
-    ("WP-19", "export da rodada 3 entregue e auditado; falta o usuário: checklist de navegador da rodada 3 (visual: true)", "2026-10-13"),
-]
+BLOQUEIOS = []
 
 wps = []
 for caminho in glob.glob(f"{CONTEXTO}/wps/WP-*.md"):

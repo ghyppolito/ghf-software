@@ -1,0 +1,42 @@
+---
+// Logo da GHF (WP-10, fatia 2): um componente só para o Nav e o Footer. A imagem é o símbolo da GHF sem
+// o texto, com a cor já fixada para fundo escuro (WP-35, D37), na caixa 52×22 do handoff
+// (`Site Nav.dc.html:24`, `Site Footer.dc.html:14`). ghf-simbolo.png (312×132) sai de
+// public/assets/GHFSoftware.png por tools/logo/gerar.mjs.
+// O recorte diverge da janela do handoff (imagem a 122 px, deslocada em -34/-17 px) porque ela corta
+// o ponto direito do símbolo; 312×132 o contém inteiro e tem a proporção 52:22 exata, então o
+// redimensionamento não apara nada.
+//
+// O nome acessível é do link: com `texto`, o "GHF Software" visível; sem ele, `aria-label`. A imagem
+// tem `alt=""`. Logotipo é exceção do 1.4.3 (contraste), sem medida. Sem `fetchpriority`: a 52×22
+// o logo deixa de ser o LCP da home (o `site-seo-perf` re-mede; se voltar a ser, a prop volta).
+import { Image } from 'astro:assets';
+import logo from '../assets/img/ghf-simbolo.png';
+
+interface Props {
+  /** atributos do link (`atributosLink`/`link` de src/i18n/idiomas.ts, D23) */
+  link: { href: string; hreflang?: string; lang?: string };
+  /** mostra "GHF Software" ao lado do símbolo (o handoff mostra quando a página não tem app) */
+  texto?: boolean;
+  /** `lazy` no rodapé (fora da primeira dobra, ADR-006); no nav, `eager` */
+  carregamento?: 'eager' | 'lazy';
+}
+
+const { link, texto = false, carregamento = 'eager' } = Astro.props;
+---
+<a
+  {...link}
+  aria-label={texto ? undefined : 'GHF Software'}
+  class="flex flex-none items-center gap-2.5 min-h-11 rounded-ctl text-text anel-foco"
+>
+  <Image
+    src={logo}
+    width={52}
+    height={22}
+    densities={[1, 2]}
+    alt=""
+    loading={carregamento}
+    class="block w-[52px] aspect-[52/22] flex-none"
+  />
+  {texto && <span class="text-[16px] font-bold tracking-[-0.01em] whitespace-nowrap">GHF Software</span>}
+</a>

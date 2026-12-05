@@ -1,0 +1,252 @@
+{
+  "imagens": [
+    "tela",
+    "laudo"
+  ],
+  "conteudo": {
+    "pt": {
+      "meta": {
+        "title": "Título",
+        "description": "Descrição"
+      },
+      "resumo": {
+        "tag": "Etiqueta",
+        "descricao": "Resumo",
+        "curta": "Curta"
+      },
+      "hero": {
+        "kicker": "Chamada",
+        "titulo": "Título",
+        "lead": "Abertura",
+        "alt": "Tela do app"
+      },
+      "funcionalidades": [
+        {
+          "titulo": "Com imagem",
+          "descricao": "Texto",
+          "imagem": "tela",
+          "alt": "Tela"
+        },
+        {
+          "titulo": "Documento",
+          "descricao": "Texto",
+          "imagem": "laudo",
+          "imagemTipo": "documento",
+          "alt": "Página",
+          "etiqueta": {
+            "texto": "Pro",
+            "pro": true
+          }
+        },
+        {
+          "titulo": "Com ícone",
+          "descricao": "Texto",
+          "icone": "receipt"
+        }
+      ],
+      "todas": [
+        {
+          "titulo": "Grupo",
+          "itens": [
+            {
+              "nome": "Item",
+              "descricao": "Texto",
+              "etiqueta": {
+                "texto": "Pro",
+                "pro": true
+              }
+            }
+          ]
+        }
+      ],
+      "prova": [
+        {
+          "titulo": "Fato 1",
+          "texto": "Texto"
+        },
+        {
+          "titulo": "Fato 2",
+          "texto": "Texto"
+        }
+      ],
+      "planos": {
+        "lead": "Planos",
+        "nota": {
+          "texto": "Nota",
+          "selo": "18",
+          "termos": "lottoexpert-terms.html"
+        },
+        "tipo": "niveis",
+        "niveis": [
+          {
+            "nome": "Grátis",
+            "preco": "0",
+            "descricao": "Texto"
+          },
+          {
+            "nome": "Pro",
+            "preco": "1",
+            "periodo": "mês",
+            "descricao": "Texto",
+            "destaque": true
+          }
+        ],
+        "comparacao": {
+          "colRecurso": "Recurso",
+          "colGratis": "Grátis",
+          "colPago": "Pro",
+          "colPagoSub": "por mês",
+          "linhas": [
+            [
+              "Linha 1",
+              "1",
+              "2"
+            ],
+            [
+              "Linha 2",
+              "1",
+              "2"
+            ]
+          ],
+          "principais": [
+            0
+          ]
+        }
+      },
+      "privacidade": "Frase",
+      "faq": [
+        {
+          "pergunta": "Pergunta 1?",
+          "resposta": "Resposta"
+        },
+        {
+          "pergunta": "Pergunta 2?",
+          "resposta": "Resposta"
+        }
+      ],
+      "aviso": "Aviso"
+    },
+    "en": {
+      "meta": {
+        "title": "Title",
+        "description": "Description"
+      },
+      "resumo": {
+        "tag": "Tag",
+        "descricao": "Summary",
+        "curta": "Short"
+      },
+      "hero": {
+        "kicker": "Kicker",
+        "titulo": "Title",
+        "lead": "Lead",
+        "alt": "App screen"
+      },
+      "funcionalidades": [
+        {
+          "titulo": "With image",
+          "descricao": "Text",
+          "imagem": "tela",
+          "alt": "Screen"
+        },
+        {
+          "titulo": "Document",
+          "descricao": "Text",
+          "imagem": "laudo",
+          "imagemTipo": "documento",
+          "alt": "Page",
+          "etiqueta": {
+            "texto": "Pro",
+            "pro": true
+          }
+        },
+        {
+          "titulo": "With icon",
+          "descricao": "Text",
+          "icone": "receipt"
+        }
+      ],
+      "todas": [
+        {
+          "titulo": "Group",
+          "itens": [
+            {
+              "nome": "Item",
+              "descricao": "Text",
+              "etiqueta": {
+                "texto": "Pro",
+                "pro": true
+              }
+            }
+          ]
+        }
+      ],
+      "prova": [
+        {
+          "titulo": "Fact 1",
+          "texto": "Text"
+        },
+        {
+          "titulo": "Fact 2",
+          "texto": "Text"
+        }
+      ],
+      "planos": {
+        "lead": "Plans",
+        "nota": {
+          "texto": "Note",
+          "selo": "18",
+          "termos": "lottoexpert-terms.html"
+        },
+        "tipo": "niveis",
+        "niveis": [
+          {
+            "nome": "Free",
+            "preco": "0",
+            "descricao": "Text"
+          },
+          {
+            "nome": "Pro",
+            "preco": "1",
+            "periodo": "month",
+            "descricao": "Text",
+            "destaque": true
+          }
+        ],
+        "comparacao": {
+          "colRecurso": "Feature",
+          "colGratis": "Free",
+          "colPago": "Pro",
+          "colPagoSub": "per month",
+          "linhas": [
+            [
+              "Row 1",
+              "1",
+              "2"
+            ],
+            [
+              "Row 2",
+              "1",
+              "2"
+            ]
+          ],
+          "principais": [
+            0
+          ]
+        }
+      },
+      "privacidade": "Sentence",
+      "faq": [
+        {
+          "pergunta": "Question 1?",
+          "resposta": "Answer"
+        },
+        {
+          "pergunta": "Question 2?",
+          "resposta": "Answer"
+        }
+      ],
+      "aviso": "Notice"
+    }
+  }
+}

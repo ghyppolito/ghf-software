@@ -3,75 +3,48 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2026-10-14.** Escrito na branch `docs/publicacao-wp-07` (de `origin/develop`, sem push; vai a `develop`
-por PR). A branch `feat/wp-08-f1-infra-e-home` tem outra versão deste arquivo: **no conflito, vale esta.**
+**Sessão de 2026-12-05.** Branch `chore/fecha-wp-39` (de `origin/feat/wp-08-layout-unico`, `9b344cc`): um commit local de docs, sem push, precisa de PR para a integração. O PR #37 (integração → `develop`) **nunca se mescla antes do deploy único** (D13).
 
 ## 1. Onde parei
 
-- **WP-07 `done`, publicado em 2026-10-14.** PR #39 (`develop → master`, merge 075469f); Pages em "GitHub Actions"
-  (`build_type: workflow`), `PAGES_VIA_ACTIONS=true`, Deploy `success`. Provas e checklist de navegador (inclusive o
-  bolão com link real: Android abre o app) estão no corpo do WP-07.
-- **Relógio da R1 do WP-08 começa em 2026-10-14.** Pela regra do usuário, a R1 só sai depois de alguns dias sem
-  incidente com o WP-07 no ar, com convite real testado (feito hoje) e a tag `pre-wp-08` em `master` antes.
-- **WP-08** `doing`, integração `feat/wp-08-layout-unico` (PR rascunho #37, "NÃO FAZER MERGE" — o aviso do WP-07 já
-  não vale; segue rascunho até a R1). Fatia 1 (home em `/` e `/en/`) está em `feat/wp-08-f1-infra-e-home`,
-  **local, sem push, não integrada**. O arquivo do WP-08 não foi tocado aqui, para não conflitar.
-- **WP-19** `blocked`: falta o checklist de navegador da rodada 3 (seção 3). Já está publicado (`design/` não vai ao ar).
+WP-39 `done` (PR #92, CI do #37 verde, run 47477349969). 33 de 42 WPs `done`. Nada na rota do deploy único bloqueia além do `/release` do usuário: a 2.08.00 está a 100% (D45, confirmada em 2026-12-05). Decisões D48 e D49 em `decisoes.md`. Achado novo: `LOTTO-VERSAO-ANTIGA-CONVITE-01` (repositório do app).
 
 ## 2. Quebrado ou pela metade agora
 
-Nada quebrado no ar. Pela metade:
-- **Fatia 1 não integrada.** O agente não tem permissão de `git merge`. Usuário roda:
-  `git switch feat/wp-08-layout-unico && git merge --no-ff feat/wp-08-f1-infra-e-home -m "WP-08: fatia 1 — infra, layout único e home" && git push`
-  e, na branch da fatia, `git push`.
-- **Push desta branch** (escrituração do WP-07): é do usuário, ou peça ao agente.
-- Tag `pre-wp-08` em `master`: ainda não criada (só antes da R1).
-- `CONFIG-YML-ORFAO-01`: `_config.yml` já não é lido; sai no WP-08.
-- Branches locais antigas (`feat/wp-01…02…04…05`, `docs/publicacao-trilha-a`, `feature/invite-bolao`, `main`): podem
-  sair, se integradas. Conferir com `git branch`.
+- Nada quebrado no site. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado).
+- Emulador `pole-play34` (porta 5600) ligado, com a conta Google do usuário e os dois bolões de teste. `lychee` não está instalado localmente (o CI cobre).
+- **Sem resposta do usuário:** `OVERFLOW-LANDING-1PX` (nota ou WP); `CONVITE-LINK-PRE-TAG-404-01`; trocar `unshare -rn` por `bwrap`; D13 "2.06.00" valer como "ou posterior"; WP-24 fora da `SEQUENCIA`; arte do WP-29; termos de TopoWalk e Pole Position nas outras línguas (nenhum WP cobre).
+- Onboarding do app escondeu o convite recebido na 1ª abertura: `LOTTO-ONBOARDING-ESCONDE-CONVITE-01` (repositório do app).
+- Cuidado: `git merge` do agente foi negado; o usuário atualiza a branch com `!`. Não contornar.
 
-## 3. O que só o navegador prova (usuário ainda não viu)
+## 3. O que só o navegador prova (pendente)
 
-- **WP-19, rodada 3:** `python3 -m http.server 8080 -d design/handoff/2026-10-13-rodada-3`. `Landing App.dc.html?app=topo&lang=ru`
-  a 360; `?app=topo`, `?app=pole`, `?app=eclipse` a 1280; `Home.dc.html`, `Landing App.dc.html` e `Legal LottoExpert.dc.html`
-  a 768; troca pt/en na legal (en é stub); `?app=pole&suggest=de` (a faixa fecha e não volta na sessão); Tab com foco
-  em "Ver todas" e nos sociais do footer; selo "Publicado" distinto do verde do Pole. Escrever o que viu no WP-19.
-- **WP-08 fatia 1 (home):** `/`, `/en/` e `/404.html`, a 360 e 1280, no Chrome e no Safari (checklist no WP-08). Não feito.
-- **Convite do bolão em tema escuro** (nota `CONVITE-TEMA-ESCURO-01`, sem WP): o código é só tema claro; hipótese de
-  escurecimento forçado do navegador (Samsung Internet / Chrome auto-dark). Opções: `color-scheme: only light` ou tema
-  escuro desenhado (recomendado; exige Claude Design). Convite é URL contratual.
+- **WP-39, roteiro B, depois do `/release`:** `--producao` verde; os dois links pelo WhatsApp (app abre direto; sem app e no PC, a página com card e botão; prévia com o mockup novo); convite novo da versão da Play e instalação nova com `pm get-app-links` em `verified`.
+- **WP-37:** landing no aparelho com a 2.08.00 grátis.
+- **Card do convite no Firefox:** não provado (print saiu transparente, provável animação; HTML igual ao `master`). **360 px do card** e os viewports não detalhados nos avais do usuário: não provados.
+- Grupo F (Safari no iPhone, Firefox), seletor com 3+ línguas (WP-16), itens não medidos do WP-10 (contraste a 768, hover, impressão, `prefers-contrast`): seguem pendentes.
+- **Só depois do deploy único:** resultados avançados do Google, prévias do WhatsApp/X/LinkedIn, 404 em subcaminho, Search Console (WP-11, WP-21), URLs dos termos na Play (WP-26 a 28).
 
 ## 4. Próxima ação
 
-**Do usuário:**
-1. Integrar a fatia 1 (comando na seção 2) e fazer o checklist da home.
-2. Checklist do WP-19; escrever o resultado no WP.
-3. Decidir D11 (`--success`) e D12 (limiares de destaque), ambas só para o WP-10.
-4. Acompanhar o site no ar nos próximos dias; sem incidente, autorizar a R1 do WP-08.
+**Do agente:** nada pendente na rota do deploy. Depois do `/release`, ajudar no roteiro B do WP-39.
 
-**Do agente:** fatia 2 do WP-08 (landing LottoExpert), incluindo `HOME-EN-SEM-LANG-01` (gravar `ghf_lang` ao abrir
-`/en/`, sem redirect). Respostas do usuário ao plano do WP-08 (R1 das fatias 1–5, R2 legais 6–8, R3 `public/` e convite 9;
-sem redirect para `/en/` até o WP-15) estão no corpo do WP-08.
+**Do usuário, para o deploy único (nada além do `/release` o bloqueia):**
+1. `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos do `check_site.py`);
+2. `/release` com os portões de `release.md`: tag `pre-modernizacao`, política de tag do ambiente, ensaio do rollback, checklist de navegador (D13);
+3. logo depois, roteiro B do WP-39, passos 6 a 8;
+4. responder a §2. Recusado por ele: WP-31 antes do deploy.
 
-**Copy pendente do usuário antes do WP-10:** "chance matemática" → "probabilidade exata"; texto final do aviso de jogo
-responsável (o export traz "Texto provisório"); confirmar "Nada de cadastro, e-mail ou CPF" e "Nenhum SDK de
-publicidade". Rodada 3 é pré-condição das landings TopoWalk, Pole Position e EclipseGo no WP-10, não da home.
+## 5. Decisões não registradas
 
-## 5. Decisões fora de `decisoes.md` e ADR
+Nenhuma. D42 a D47 estão em `decisoes.md`. Fica só no WP o que é parâmetro local.
 
-- **Exceção de dependência do WP-08 e respostas ao plano:** registradas no WP-08, são decisões de execução daquele WP.
-- **`cssTarget` no `astro.config.mjs`** (`chrome87, edge88, firefox78, safari14`): complementa o ADR-003 e não está
-  nele. O ADR-003 só existe na branch do WP-08: acrescentar a linha quando a fatia 1 integrar.
-- **D10 resolvida sem mudar `_config.yml`:** o usuário fez `/release` e troca do Pages na mesma sessão; `design/` saiu
-  do ar pela troca. Está em `decisoes.md`.
-- O usuário não recusou nenhuma proposta.
+## 6. Esperando publicação
 
-## 6. Escrituração desta sessão
+Não há `develop` local. Contagens contra a origem:
+- `origin/master..origin/develop`: **8 commits**, só docs; sem texto legal.
+- `origin/master..origin/feat/wp-08-layout-unico`: contagem da sessão anterior era 377 commits (com merges); não refeita.
 
-- Publicação: `git log --oneline origin/master..origin/develop` vazio; `origin/develop..origin/master` tem só o
-  merge 075469f (#39). Nada espera publicação. Esta branch ainda não está em `develop`.
-- Resolvidos e tachados: `PAGES-ENV-MAIN-01`, `DESIGN-PUBLICO-JEKYLL-01`, `DESIGN-NAO-EXCLUIDO-JEKYLL-02`.
-- "Publicado em 2026-10-14" nos WP-05, WP-06, WP-07 e WP-19.
-- Os achados da fatia 1 (`INDEX-LOTTO-DESC-DIVERGE-01`, `HOME-*`, `ASSETS-PNG-LCP-01` etc.) vivem em `achados-novos.md`
-  da branch `feat/wp-08-f1-infra-e-home`. Ao integrar, o conflito em `achados-novos.md` e `handoff.md` se resolve
-  mantendo as linhas das duas versões (handoff: vale esta).
+**Texto legal na integração:** o diff de `src/content/legal` contra `origin/master` traz 16 arquivos (8 documentos em pt e en: política e termos de LottoExpert, TopoWalk, Pole Position e EclipseGo). `lastUpdated` pt: eclipsego-privacy 2026-07-13; eclipsego-terms 2026-11-24; lottoexpert-privacy 2026-11-24; lottoexpert-terms 2026-11-24; poleposition-privacy 2026-10; poleposition-terms 2026-11; topowalk-privacy 2026-11; topowalk-terms 2026-11. **Política e termos do LottoExpert de 24/11/2026 esperam o deploy por descreverem a 2.08.00.** Conferido com o diff, não com `sync_legal.py --check`.
+
+Deploy só pelo usuário, via `/release`. WP-39 `done` (D40) e 2.08.00 a 100% (D44): nada mais espera.
