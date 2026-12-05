@@ -27,7 +27,7 @@ O deploy único (D13) foi ao ar em 2026-12-05: PR #37 (integração → `develop
 ## 4. Próxima ação
 
 **Do usuário:**
-1. Decidir o push e o PR desta branch (`chore/pos-deploy-unico`) para `develop`. Na sessão de 2026-12-05 isso ficou sem resposta.
+1. Mesclar o PR desta branch (`chore/pos-deploy-unico`) em `develop`. O agente fez o push e abriu o PR em 2026-12-05.
 2. O que falta do roteiro B do WP-39: o link aberto sem o app e no PC, e a instalação nova com `pm get-app-links` em `verified`. Pode ser feito no emulador `pole-play34`: desinstalar, reinstalar pela Play e rodar `pm get-app-links`.
 
 **Próximo trabalho, que só dá depois do deploy:** resultados avançados do Google; prévias de WhatsApp, X e LinkedIn; 404 em subcaminho; Search Console (WP-11, WP-21); URLs dos termos na Play (WP-26 a 28); grupo F (Safari no iPhone). Depois, `/release` próprio para WP-23 e WP-29 (convite sem terceiros e prévia nova), e WP-31 (D13). Proposta, sem executar: a branch `feat/wp-08-layout-unico` cumpriu seu papel; apagá-la (local e remota) é decisão do usuário.
