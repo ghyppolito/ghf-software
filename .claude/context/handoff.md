@@ -19,7 +19,6 @@ Ambiente: emulador `topowalk-api34` desligado (`wm size` e modo demo restaurados
 - `lychee` não está instalado localmente (o CI cobre).
 - `git merge` do agente é negado; o usuário atualiza branches com `!`. Não contornar.
 - **Sem resposta do usuário, ainda valem:**
-  - `CONVITE-LINK-PRE-TAG-404-01`, único achado em `triagem`;
   - `OVERFLOW-LANDING-1PX` (hoje `nota`; vira WP só se o usuário vir rolagem horizontal);
   - trocar `unshare -rn` por `bwrap`;
   - WP-24 fora da `SEQUENCIA` de `tools/gen_estado.py`;
