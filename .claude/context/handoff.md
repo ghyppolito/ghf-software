@@ -7,7 +7,7 @@
 
 ## 1. Onde parei
 
-O deploy único (D13) está no ar desde 2026-12-05: PR #37 (integração → `develop`) e PR #96 (`develop → master`), `master` em `d66e0ce`, `deploy.yml` verde no run 47481683474. No ar: as 16 páginas conferidas respondem 200, `node tools/test_convite.mjs --producao` deu "tudo igual a dist/" e as datas legais batem. `lighthouse` é check obrigatório de `master`. Antes do deploy, na mesma sessão: 2.08.00 do LottoExpert a 100% (D45), roteiro A do WP-39 no emulador (WP-39 `done`, PRs #92 a #94), `apps.ts` em LottoExpert v2.08.01 e TopoWalk v4.5.0 (PR #95), tag `pre-modernizacao` (`15fca2f`) e rollback ensaiado. A escrituração do pós-deploy entrou pelo PR #97. 33 de 42 WPs `done`; nenhum `blocked`.
+WP-43 (landing do TopoWalk na 4.6.1) está `doing` na branch `feat/wp-43-landing-topowalk-4-6-1`: implementação em `4246709`, escrituração no commit seguinte, sem push e sem PR. A branch sai de `chore/handoff-2026-12-05`; o PR para `develop` leva também `32cbb2b` e `8db26e0` (docs). `/verify` e auditoria sem alto/médio. Espera do usuário: roteiro do navegador do WP, decisão de copy dos 4 baixos (Perímetro em Title Case, ressalvas do UTM, descrição longa, colunas 3/5/2) e confirmação da 4.6.1 a 100% na Play antes do `/release`.
 
 ## 2. Quebrado ou pela metade agora
 

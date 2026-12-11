@@ -164,3 +164,46 @@ produção.
 - `TOPO-CONTENT-PROXIMA-VERSAO-01`: `TopoWalkContent.md@v4.6.1` ainda marca como "a partir da próxima
   versão" funcionalidades que já estão em `v4.5.0` (UTM, Perímetro, Resultados). Como origem de copy,
   isso é ambíguo.
+
+## Execução (2026-12-10)
+
+**Pré-voo.** O usuário confirmou a versão-alvo `v4.6.1` (`287c83f`, 2026-12-09) e a base da branch.
+`sync_legal.py --todos --check`: "nada a fazer" para `topowalk-privacy` e `topowalk-terms`. Tag das
+funcionalidades "sem tag certa": Locação redesenhada, Locação sem posição confiável e exportações mais
+fiéis = 4.5.0 (`TopoWalkContent.md@v4.5.0` :188-192); telas inteiras em fonte grande = 4.6.0 (commit
+`31125bb`). Nenhuma entra (D50 a1). Os dois achados do app estão em `achados-novos.md` (`nota`).
+
+**Arquiteto.** Aprovado com restrições R1–R9: itens em `todas`, grupo "Visualização e exportação",
+porque `funcionalidades` e `prova` já estão no máximo de 4. "Perfil 2D" fica, com origem
+`README.md:27@cfbff63`; "(Pro)" fica no `help_a15`. UX DESENHAR não rodou: não há bloco novo.
+
+**Implementação `4246709`.** `topowalk.ts`: cabeçalho em `287c83f`, itens "Coordenadas dos pontos" e
+"Perímetro do Polígono" em pt e en, FAQ `help_a15` de `287c83f`. `apps.ts`: `v4.6.1`, `2026-12-09`.
+
+**/verify.** `gen_estado` e `check_plano` ok; `test:css` ok; `test:landing` 65/65; build 27 páginas;
+`check_site` "site consistente" (28 páginas, 812 links); unittest 52 OK; contrato ok; `test:convite` ok;
+html-validate ok. **lychee não instalado localmente: não verificado aqui** (o CI cobre). Lighthouse em
+`/topowalk.html`: 100/100/100/100, 182 KB contra orçamento de 228978 B; as 9 páginas dentro do orçamento.
+
+**Auditoria** (qa, seo-perf, ux): sem alto nem médio. Baixos em aberto, **decisão de copy do usuário**
+(não aplicados):
+- (a) "Perímetro do Polígono"/"Polygon Perimeter" em Title Case vem de `pdf_metric_perimeter`; a
+  alternativa é `metric_perimeter` ("Perímetro"/"Perimeter", `:95@287c83f`);
+- (b) a descrição do UTM não traz as ressalvas do `README.md:16`: "um fuso por levantamento (o de P1)" e
+  "sem conversão de referencial";
+- (c) a descrição do UTM é longa (~30 palavras), "E e N" lê mal e o en "your choice and free" soa torto;
+- (d) grupos de 3/5/2 itens desequilibram as colunas a 1280 px; rebalancear é decisão de design.
+
+Info do seo-perf, sem ação: tag e data de `apps.ts` não chegam ao JSON-LD (não há `softwareVersion`).
+
+**Pendente do usuário (navegador).** `python3 -m http.server 8080 -d dist`:
+- `/topowalk.html` e `/en/topowalk.html` a 360, 768 e 1280 px, com "Ver todas as funcionalidades"
+  aberto: itens novos sem estourar, UTM não lido como formato de exportação, equilíbrio das colunas;
+- FAQ "Camadas importadas" com "no topo da lista" / "at the top of the list";
+- `/` e `/en/`: card do TopoWalk com "9 de dez. de 2026" / "Dec 9, 2026"; en sem trecho em pt.
+
+**Pré-condição de publicação.** Aguarda o usuário confirmar a 4.6.1 a 100% na produção da Play. A
+confirmação fica registrada aqui antes do `/release`.
+
+**Status: `doing`.** Não fecha: `visual: true` sem relato do usuário e a pré-condição de publicação
+ainda não confirmada.
