@@ -13,7 +13,10 @@
 //   e sem o selo "de Bolso & RTK" (resposta do usuário: o RTK sai de destaque); `lead` = descrição
 //   curta + a 2ª frase da descrição longa da TW-ficha (sem superlativo); sem kicker (repetiria o
 //   começo do lead). `meta`: TW-README:5 ("Sem anúncios", "núcleo gratuito") e "Requisitos"
-//   (Android 7.0, API 24). O `alt` descreve a tela sem os números.
+//   (Android 7.0, API 24). O `alt` descreve a tela sem os números. Capturas (D26; WP-43, emenda da
+//   D50): `hero`, `exclusao`, `pontos-fotos` e `laudo-pdf` refeitas no emulador `topowalk-api34` com o
+//   app 4.6.1 (código de `287c83f`), levantamento de exemplo no Ibirapuera e identidade fictícia;
+//   `camadas` é a da fatia 7 do WP-10, porque a tela da camada importada não mudou até a 4.6.1.
 // - `funcionalidades` (ordem da especificação da fatia): LT `feat3_*` (importação; grátis por
 //   TW-README "Importação"), LT `feat2_*` (exclusão; "APPs" do en trocado pelo "protected strip" da
 //   TW-ficha en), LT `feat6_*` (laudo; a imagem é a página do PDF gerado pelo app, resposta do
@@ -63,7 +66,7 @@ export const topowalk = {
       titulo: 'TopoWalk: Topo e Altimetria',
       lead: 'Topografia de campo: pontos, área, declividade, vista 3D e exportação PDF. Caminhe pelo perímetro, capture os pontos e receba a área, o perímetro, a declividade e o relatório pronto para impressão, tudo no bolso.',
       meta: 'Sem anúncios · Android 7.0 ou superior · Núcleo grátis',
-      alt: 'Tela de resultados do TopoWalk: a área do polígono em hectares e, na aba Mapa, o polígono levantado desenhado sobre o mapa.',
+      alt: 'Detalhe de um levantamento no TopoWalk: as coordenadas dos pontos em UTM e, na aba Mapa, o polígono levantado sobre o mapa, com uma área de exclusão vazada e um ponto de interesse marcado.',
     },
     funcionalidades: [
       {
@@ -80,7 +83,7 @@ export const topowalk = {
           'Meça o talhão e desconte açudes, APPs ou benfeitorias: cálculo automático de área bruta, descontada e líquida, propagado para PDF, GeoJSON, KML, DXF e CSV.',
         etiqueta: { texto: 'Pro', pro: true },
         imagem: 'exclusao',
-        alt: 'Resultados de um levantamento no TopoWalk: distâncias, desnível, declividade, a área líquida em destaque, a área bruta e a área descontada, e as fotos de campo anexadas.',
+        alt: 'Resultados de um levantamento no TopoWalk: a área bruta em destaque, a área líquida e a área descontada logo abaixo, e depois o perímetro, as distâncias, o desnível e a declividade.',
       },
       {
         titulo: 'Laudo PDF Personalizado',
@@ -97,7 +100,7 @@ export const topowalk = {
           'Anexe até 5 fotos por levantamento e marque pontos de interesse (árvores, portões, erosões) com ícones e notas livres sem alterar a área. Fotos no laudo em PDF fazem parte do TopoWalk Pro.',
         etiqueta: { texto: 'Grátis' },
         imagem: 'pontosFotos',
-        alt: 'Resultados de um levantamento no TopoWalk: duas fotos de campo anexadas e, no mapa, o polígono com uma área de exclusão vazada e um ponto de interesse marcado.',
+        alt: 'Detalhe de um levantamento no TopoWalk: duas fotos de campo anexadas e as coordenadas dos pontos em UTM, com o fuso e o hemisfério.',
       },
     ],
     todas: [
@@ -269,7 +272,7 @@ export const topowalk = {
       titulo: 'TopoWalk: Survey & Altimeter',
       lead: 'Land surveying: points, area, slope %, 3D view, PDF export. Walk the perimeter, capture points, and get area, perimeter, slope and a print-ready report, all in your pocket.',
       meta: 'No ads · Android 7.0 or later · Free core',
-      alt: 'TopoWalk results screen: the polygon area in hectares and, on the Map tab, the surveyed polygon drawn over the map (app interface in Portuguese).',
+      alt: 'Survey details in TopoWalk: the point coordinates in UTM and, on the Map tab, the surveyed polygon over the map, with a hollow exclusion area and a marked point of interest (app interface in Portuguese).',
     },
     funcionalidades: [
       {
@@ -286,7 +289,7 @@ export const topowalk = {
           'Survey land plots and deduct ponds, protected strips, or structures: automatic calculation of gross, deducted, and net area, exported across PDF, GeoJSON, KML, DXF, and CSV.',
         etiqueta: { texto: 'Pro', pro: true },
         imagem: 'exclusao',
-        alt: 'Survey results in TopoWalk: distances, elevation change, slope, the net area highlighted, the gross area and the deducted area, and the attached field photos (app interface in Portuguese).',
+        alt: 'Survey results in TopoWalk: the gross area highlighted, the net area and the deducted area right below, followed by the perimeter, distances, elevation change, and slope (app interface in Portuguese).',
       },
       {
         titulo: 'Custom Branded PDF Reports',
@@ -303,7 +306,7 @@ export const topowalk = {
           'Attach up to 5 photos per survey and mark points of interest (trees, gates, erosion) with custom icons and notes without affecting area calculations. Photos in the PDF report are part of TopoWalk Pro.',
         etiqueta: { texto: 'Free' },
         imagem: 'pontosFotos',
-        alt: 'Survey results in TopoWalk: two attached field photos and, on the map, the polygon with a hollow exclusion area and a marked point of interest (app interface in Portuguese).',
+        alt: 'Survey details in TopoWalk: two attached field photos and the point coordinates in UTM, with the zone and hemisphere (app interface in Portuguese).',
       },
     ],
     todas: [
