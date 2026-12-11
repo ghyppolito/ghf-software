@@ -19,7 +19,7 @@ branch: feat/wp-43-landing-topowalk-4-6-1
 deste arquivo; o pré-voo os registra em `achados-novos.md`.
 
 **Base:** a branch sai de `develop` (o deploy único foi publicado em 2026-12-05, D13) e o PR mira
-`develop`. A publicação é pelo `/release`. Posição na `SEQUENCIA`: 1º da trilha C (usuário, 2026-12-10). **D50 decidida (2026-12-10):** UTM grátis e Perímetro como novidade, FAQ "Camadas importadas" corrigida, versão em `apps.ts`, sem captura nova; `/release` só com a versão-alvo a 100% na Play, confirmada pelo usuário.
+`develop`. A publicação é pelo `/release`. Posição na `SEQUENCIA`: 1º da trilha C (usuário, 2026-12-10). **D50 decidida (2026-12-10):** UTM grátis e Perímetro como novidade, FAQ "Camadas importadas" corrigida, versão em `apps.ts`, sem captura nova (**emenda de 2026-12-11:** o usuário autorizou o agente a tirar as capturas no emulador, ver `decisoes.md`); `/release` só com a versão-alvo a 100% na Play, confirmada pelo usuário.
 
 **Pedido do usuário (2026-12-10):** "o topowalk está com uma nova versão em testes internos pronta
 para sair; criar os WPs necessários para atualizar a landing do TopoWalk, a política de privacidade e
@@ -68,7 +68,7 @@ novidades que a D50 escolher. `apps.ts` passa a declarar essa versão e a data d
      `:513@v4.6.1`).
   2. As capturas `src/assets/img/topowalk/exclusao.png` e `pontos-fotos.png` mostram a tela de
      Resultados antiga (`alt` em `topowalk.ts:75` e `:92`). O redesenho da 4.5.0 as torna antigas. Trocar
-     a captura depende do usuário (D26).
+     a captura dependia do usuário (D26); pela emenda da D50 (2026-12-11), o agente as refez no emulador (ver Execução).
   3. `todas`, `topowalk.ts:120` e `:316`: "Perfil 2D". No README da `v4.6.1` a aba é "Perfil". É nome
      de aba, não é falso; a D50 decide se muda.
   - FAQ do backup, `topowalk.ts:220` e `:416`: "toque no menu do canto superior". O literal é o
@@ -99,7 +99,7 @@ novidades que a D50 escolher. `apps.ts` passa a declarar essa versão e a data d
 - `src/i18n/topowalk.ts`;
 - `src/i18n/apps.ts`: só `tag` e `atualizadoEm` do TopoWalk;
 - se a D50 trouxer capturas novas, os arquivos de `src/assets/img/topowalk/` que ela nomear, fornecidos
-  pelo usuário (D26).
+  pelo usuário (D26); pela emenda da D50 (2026-12-11), tiradas pelo agente no emulador.
 
 Nada em `src/content/legal/`, `public/`, `tools/contrato.sha256`, componentes ou layouts. Se a
 novidade escolhida pedir um bloco que `landing.ts` não tem, pare e reporte: é desenho, `site-ux`.
@@ -120,7 +120,7 @@ novidade escolhida pedir um bloco que `landing.ts` não tem, pare e reporte: é 
    base do cabeçalho (`:3`) passa à tag-alvo.
 4. `apps.ts`: `tag` e `atualizadoEm` do TopoWalk passam à tag-alvo e à data dela. Isso entra no mesmo
    commit da copy.
-5. Se a D50 incluir capturas: o usuário fornece, e os `alt` são reescritos sem números, em pt e en.
+5. Se a D50 incluir capturas: o usuário fornece (emenda de 2026-12-11: o agente tira no emulador), e os `alt` são reescritos sem números, em pt e en.
 6. `/verify`, depois o roteiro do navegador.
 
 **Critérios de aceite:**
@@ -196,11 +196,35 @@ html-validate ok. **lychee não instalado localmente: não verificado aqui** (o 
 
 Info do seo-perf, sem ação: tag e data de `apps.ts` não chegam ao JSON-LD (não há `softwareVersion`).
 
+**Capturas (emenda da D50, 2026-12-11).** Usuário: "sim, pode tirar as imagens do emulador". Emulador
+`topowalk-api34`, APK debug 4.6.1 de `../topo-walk` (código de app igual a `287c83f`; a licença Pro é
+falsa, do build debug), levantamento "Gleba 3" no Ibirapuera (mesmas coordenadas da captura da fatia 7),
+laudo com identidade fictícia (GHF Software, "Eng. Agrimensor", "CREA-SP 0000000"), barômetro calibrado.
+- `89b9d6c`: `hero`, `exclusao`, `pontos-fotos` e `laudo-pdf` novos; `camadas` mantida (a tela não mudou
+  até a 4.6.1; o fundo lilás é da bottom sheet do app). Auditoria qa/ux: hero sem área (alta, ux) e
+  fotos sem ponto de interesse (média, qa e ux).
+- Usuário escolheu: hero = topo dos Resultados; recapturar as fotos com o mapa. `343925e`: `hero` = topo
+  dos Resultados (área bruta/líquida/descontado, perímetro, desnível, declividade); `exclusao` = mapa
+  com exclusão vazada, ponto de interesse e cartão UTM recolhido; `pontos-fotos` = fotos e faixa do mapa
+  com o ponto de interesse. `alt` pt/en reescritos sem números (D26).
+- Verificação após `343925e`: `test:landing` 0 falhas, build ok, `check_site` "site consistente",
+  unittest ok, contrato ok, html-validate ok, Lighthouse `/topowalk.html` 100/100/100/100, LCP 1,58 s,
+  180 KB, orçamento cumprido.
+- Aceitos, para o usuário olhar (ux, baixo/médio): barra de ações fixa (Laudo PDF/GEO/DXF/CSV) no pé das
+  capturas novas (a D26 proíbe recorte); laudo com 2/3 da página em branco e logo pequeno; "CREA-SP
+  0000000" é placeholder visível; `camadas.png` com o tema da bottom sheet (lilás), diferente das outras.
+- **Pergunta ao usuário:** as fotos anexadas `trilha.jpg` e `arvore.jpg` já estavam na galeria do AVD
+  desde 2026-11-24. Origem e licença não estão registradas; confirmar que podem ir ao site.
+- O emulador segue ligado, com `wm size 1080x1920` e modo demo da barra de status.
+
 **Pendente do usuário (navegador).** `python3 -m http.server 8080 -d dist`:
 - `/topowalk.html` e `/en/topowalk.html` a 360, 768 e 1280 px, com "Ver todas as funcionalidades"
   aberto: itens novos sem estourar, UTM não lido como formato de exportação, equilíbrio das colunas;
 - FAQ "Camadas importadas" com "no topo da lista" / "at the top of the list";
 - `/` e `/en/`: card do TopoWalk com "9 de dez. de 2026" / "Dec 9, 2026"; en sem trecho em pt.
+- As 4 capturas novas (`hero`, `exclusao`, `pontos-fotos`, `laudo-pdf`) a 360, 768 e 1280 px, em pt e en,
+  sem distorção; no hero, o botão "Laudo PDF" dentro do aparelho compete com o CTA da Play?; o laudo é
+  legível; `camadas` ao lado das outras é coerente?
 
 **Pré-condição de publicação.** Aguarda o usuário confirmar a 4.6.1 a 100% na produção da Play. A
 confirmação fica registrada aqui antes do `/release`.

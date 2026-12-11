@@ -7,7 +7,8 @@
 
 ## 1. Onde parei
 
-WP-43 (landing do TopoWalk na 4.6.1) está `doing` na branch `feat/wp-43-landing-topowalk-4-6-1`: implementação em `4246709`, escrituração no commit seguinte, sem push e sem PR. A branch sai de `chore/handoff-2026-12-05`; o PR para `develop` leva também `32cbb2b` e `8db26e0` (docs). `/verify` e auditoria sem alto/médio. Espera do usuário: roteiro do navegador do WP, decisão de copy dos 4 baixos (Perímetro em Title Case, ressalvas do UTM, descrição longa, colunas 3/5/2) e confirmação da 4.6.1 a 100% na Play antes do `/release`.
+WP-43 (landing do TopoWalk na 4.6.1) está `doing` na branch `feat/wp-43-landing-topowalk-4-6-1`, sem push e sem PR: copy em `4246709`, capturas novas do emulador em `89b9d6c` e `343925e` (emenda da D50). A branch sai de `chore/handoff-2026-12-05`; o PR para `develop` leva também `32cbb2b` e `8db26e0` (docs). `/verify` verde. Espera do usuário: roteiro do navegador (inclui as 4 capturas), decisão dos 4 baixos de copy, origem/licença de `trilha.jpg` e `arvore.jpg`, e a 4.6.1 a 100% na Play antes do `/release`.
+O emulador `topowalk-api34` segue ligado (`wm size 1080x1920`, modo demo).
 
 ## 2. Quebrado ou pela metade agora
 
