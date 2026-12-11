@@ -215,6 +215,7 @@ laudo com identidade fictícia (GHF Software, "Eng. Agrimensor", "CREA-SP 000000
   0000000" é placeholder visível; `camadas.png` com o tema da bottom sheet (lilás), diferente das outras.
 - **Pergunta ao usuário:** as fotos anexadas `trilha.jpg` e `arvore.jpg` já estavam na galeria do AVD
   desde 2026-11-24. Origem e licença não estão registradas; confirmar que podem ir ao site.
+  **Resposta do usuário (2026-12-11):** "são livres". Podem ir ao site.
 - O emulador segue ligado, com `wm size 1080x1920` e modo demo da barra de status.
 
 **Pendente do usuário (navegador).** `python3 -m http.server 8080 -d dist`:
