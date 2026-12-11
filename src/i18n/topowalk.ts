@@ -66,7 +66,7 @@ export const topowalk = {
       titulo: 'TopoWalk: Topo e Altimetria',
       lead: 'Topografia de campo: pontos, área, declividade, vista 3D e exportação PDF. Caminhe pelo perímetro, capture os pontos e receba a área, o perímetro, a declividade e o relatório pronto para impressão, tudo no bolso.',
       meta: 'Sem anúncios · Android 7.0 ou superior · Núcleo grátis',
-      alt: 'Detalhe de um levantamento no TopoWalk: as coordenadas dos pontos em UTM e, na aba Mapa, o polígono levantado sobre o mapa, com uma área de exclusão vazada e um ponto de interesse marcado.',
+      alt: 'Resultados de um levantamento no TopoWalk: a área bruta em destaque, a área líquida e a área descontada logo abaixo, e depois o perímetro, as distâncias, o desnível e a declividade.',
     },
     funcionalidades: [
       {
@@ -83,7 +83,7 @@ export const topowalk = {
           'Meça o talhão e desconte açudes, APPs ou benfeitorias: cálculo automático de área bruta, descontada e líquida, propagado para PDF, GeoJSON, KML, DXF e CSV.',
         etiqueta: { texto: 'Pro', pro: true },
         imagem: 'exclusao',
-        alt: 'Resultados de um levantamento no TopoWalk: a área bruta em destaque, a área líquida e a área descontada logo abaixo, e depois o perímetro, as distâncias, o desnível e a declividade.',
+        alt: 'Detalhe de um levantamento no TopoWalk: na aba Mapa, o polígono levantado sobre o mapa com uma área de exclusão vazada e um ponto de interesse marcado e, acima, as coordenadas dos pontos em UTM.',
       },
       {
         titulo: 'Laudo PDF Personalizado',
@@ -100,7 +100,7 @@ export const topowalk = {
           'Anexe até 5 fotos por levantamento e marque pontos de interesse (árvores, portões, erosões) com ícones e notas livres sem alterar a área. Fotos no laudo em PDF fazem parte do TopoWalk Pro.',
         etiqueta: { texto: 'Grátis' },
         imagem: 'pontosFotos',
-        alt: 'Detalhe de um levantamento no TopoWalk: duas fotos de campo anexadas e as coordenadas dos pontos em UTM, com o fuso e o hemisfério.',
+        alt: 'Detalhe de um levantamento no TopoWalk: duas fotos de campo anexadas e, na aba Mapa, o polígono levantado com um ponto de interesse marcado.',
       },
     ],
     todas: [
@@ -272,7 +272,7 @@ export const topowalk = {
       titulo: 'TopoWalk: Survey & Altimeter',
       lead: 'Land surveying: points, area, slope %, 3D view, PDF export. Walk the perimeter, capture points, and get area, perimeter, slope and a print-ready report, all in your pocket.',
       meta: 'No ads · Android 7.0 or later · Free core',
-      alt: 'Survey details in TopoWalk: the point coordinates in UTM and, on the Map tab, the surveyed polygon over the map, with a hollow exclusion area and a marked point of interest (app interface in Portuguese).',
+      alt: 'Survey results in TopoWalk: the gross area highlighted, the net area and the deducted area right below, followed by the perimeter, distances, elevation change, and slope (app interface in Portuguese).',
     },
     funcionalidades: [
       {
@@ -289,7 +289,7 @@ export const topowalk = {
           'Survey land plots and deduct ponds, protected strips, or structures: automatic calculation of gross, deducted, and net area, exported across PDF, GeoJSON, KML, DXF, and CSV.',
         etiqueta: { texto: 'Pro', pro: true },
         imagem: 'exclusao',
-        alt: 'Survey results in TopoWalk: the gross area highlighted, the net area and the deducted area right below, followed by the perimeter, distances, elevation change, and slope (app interface in Portuguese).',
+        alt: 'Survey details in TopoWalk: on the Map tab, the surveyed polygon over the map with a hollow exclusion area and a marked point of interest and, above it, the point coordinates in UTM (app interface in Portuguese).',
       },
       {
         titulo: 'Custom Branded PDF Reports',
@@ -306,7 +306,7 @@ export const topowalk = {
           'Attach up to 5 photos per survey and mark points of interest (trees, gates, erosion) with custom icons and notes without affecting area calculations. Photos in the PDF report are part of TopoWalk Pro.',
         etiqueta: { texto: 'Free' },
         imagem: 'pontosFotos',
-        alt: 'Survey details in TopoWalk: two attached field photos and the point coordinates in UTM, with the zone and hemisphere (app interface in Portuguese).',
+        alt: 'Survey details in TopoWalk: two attached field photos and, on the Map tab, the surveyed polygon with a marked point of interest (app interface in Portuguese).',
       },
     ],
     todas: [
