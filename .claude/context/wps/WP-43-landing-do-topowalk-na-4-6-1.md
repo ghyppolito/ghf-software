@@ -2,7 +2,7 @@
 id: WP-43
 titulo: A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-007]
 spec: ""

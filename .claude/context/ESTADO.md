@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**43 WPs** · 33 concluídos · 0 em andamento
+**43 WPs** · 33 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -24,7 +24,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | # | WP | Status | Nota |
 |---|---|---|---|
-| 1 | [WP-43 — A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | `todo` | landing do TopoWalk na régua da 4.6.1 (D50 decidida: UTM grátis e Perímetro, FAQ "Camadas importadas" corrigida, versão em `apps.ts`; sem captura nova). M, visual; PR para `develop`, `/release` só com a versão a 100% na Play |
+| 1 | [WP-43 — A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | `doing` | landing do TopoWalk na régua da 4.6.1 (D50 decidida: UTM grátis e Perímetro, FAQ "Camadas importadas" corrigida, versão em `apps.ts`; sem captura nova). M, visual; PR para `develop`, `/release` só com a versão a 100% na Play |
 | 2 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
 | 3 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
 | 4 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
@@ -80,7 +80,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-40](wps/WP-40-convite-com-o-d-no-fragmento.md) | A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-005, ADR-006 | `todo` |
 | [WP-41](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `done` |
 | [WP-42](wps/WP-42-legal-lottoexpert-2-08-00.md) | Política e termos do LottoExpert no site são os da 2.08.00 | legal | M | alto | 🖥️ | WP-37 | ADR-001, ADR-004, ADR-007, ADR-010 | `done` |
-| [WP-43](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção | landing | M | medio | 🖥️ | — | ADR-007 | `todo` |
+| [WP-43](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção | landing | M | medio | 🖥️ | — | ADR-007 | `doing` |
 
 ## Bloqueios ativos
 

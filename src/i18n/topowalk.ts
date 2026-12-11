@@ -1,7 +1,7 @@
 // Conteúdo da landing do TopoWalk (topowalk.html), pt e en, no formato único de landing.ts (WP-10,
 // fatia 7; D29), na direção visual do WP-30. Origem de cada frase (D25), com as respostas do
-// usuário de 2026-11-24 registradas no WP-10 (fatia 7). Base: a master do app (v4.4.0, `cfbff63`),
-// lida só por `git show origin/master:` (as versões em andamento saem depois do site). Siglas:
+// usuário de 2026-11-24 registradas no WP-10 (fatia 7). Base: a tag v4.6.1 do app (`287c83f`), lida
+// por `git show 287c83f:` (WP-43, D50; as versões em andamento saem depois do site). Siglas:
 // TW-README = README.md; TW-ficha = docs/store_listing_texts.md (pt-BR e English); TW-str =
 // app/src/main/res/values-pt-rBR/strings.xml (pt) e values/strings.xml (en); LT = este arquivo antes
 // da fatia 7 (dicionário transportado da página antiga, WP-08); POL = a política publicada,
@@ -23,7 +23,13 @@
 // - `todas`: TW-str `help_q5`/`help_a5` (receptor, com "(Beta)" e sem "centimétrica"), `help_a2`
 //   (barômetro), `capture_mode_high_detail` (captura Alta, Pro por `capture_mode_high_pro`);
 //   TW-README "Visualizações" e "Exportação" (DXF e CSV são Pro, os outros grátis); LT `feat4_*`
-//   (locação); TW-README "Histórico" e TW-str `help_a7` (histórico e backup).
+//   (locação); TW-README "Histórico" e TW-str `help_a7` (histórico e backup). "Perfil 2D" vem de
+//   README.md:27@cfbff63; o README da 4.6.1 diz só "Perfil" (README.md:28@287c83f), e a D50 manteve o
+//   nome. Acrescentados no WP-43 (D50), sem etiqueta, depois de "Perfil 2D, vista 3D e mapa":
+//   "Coordenadas dos pontos" = nome de TW-str `coordinates_title` (pt :677, en :669@287c83f) e
+//   descrição de README.md:16@287c83f (grátis, só na tela; laudo e exportações em lat/lon; exportar em
+//   UTM não existe, docs/TopoWalkContent.md:90@287c83f); "Perímetro do Polígono" = nome de TW-str
+//   `pdf_metric_perimeter` (pt e en :181@287c83f) e descrição de docs/TopoWalkContent.md:52@287c83f.
 // - `prova`: TW-README "Altitude"; TW-README "Importação" e "Fotos de campo" (não diz "nada sai do
 //   aparelho": há Firebase Analytics e Crashlytics, POL §4); TW-str `capture_mode_honest` e
 //   `help_a18` ("precisão inventada"); TW-str `help_a9` (rascunho).
@@ -33,9 +39,11 @@
 // - `privacidade`: a landing antiga não tinha frase de privacidade; é a de POL §1 (pt:17, en:17), sem
 //   a exceção da migração do Pro, que não toca no levantamento.
 // - `faq`: TW-str `help_q1`, `help_q7`, `help_q8`, `help_q15`, `help_q16` e `help_q9`, literais (pt e
-//   en do app). Dois desvios do literal, por decisão do usuário (2026-11-24): "seqüencialmente" →
-//   "sequencialmente" em `help_a1`, e "(Pro)" depois da tela de locação em `help_a15` (pt e en), porque
-//   a locação é Pro; a correção da string no app fica como achado (TOPO-APP-STRINGS-FAQ-01).
+//   en do app). `help_a15` é o de 287c83f (pt :513, en :508; WP-43: desde a 4.5.0 o botão fica "no
+//   topo da lista", não no menu); as outras strings citadas são iguais em cfbff63 e 287c83f. Dois
+//   desvios do literal, por decisão do usuário (2026-11-24): "seqüencialmente" → "sequencialmente" em
+//   `help_a1`, e "(Pro)" depois da tela de locação em `help_a15` (pt e en), porque a locação é Pro; a
+//   correção da string no app fica como achado (TOPO-APP-STRINGS-FAQ-01).
 import type { Idioma } from './idiomas';
 import type { ConteudoApp } from './landing';
 
@@ -118,6 +126,16 @@ export const topowalk = {
         titulo: 'Visualização e exportação',
         itens: [
           { nome: 'Perfil 2D, vista 3D e mapa', descricao: 'Perfil de elevação, vista isométrica do polígono e o mapa OpenStreetMap.' },
+          {
+            nome: 'Coordenadas dos pontos',
+            descricao:
+              'Em latitude/longitude ou UTM (fuso, hemisfério, E e N), à escolha e grátis, em Resultados e no detalhe do Histórico. Só na tela: o laudo e as exportações seguem em latitude/longitude.',
+          },
+          {
+            nome: 'Perímetro do Polígono',
+            descricao:
+              'A soma dos lados, incluindo o fechamento, do último ponto de volta ao primeiro. Só aparece quando há área (≥ 3 pontos).',
+          },
           {
             nome: 'GeoJSON, KML e GPX',
             descricao: 'Para QGIS e ArcGIS, para o Google Earth e para OsmAnd, Wikiloc e Garmin.',
@@ -222,7 +240,7 @@ export const topowalk = {
       {
         pergunta: 'Posso carregar o KML do meu CAR e caminhar até os vértices?',
         resposta:
-          'Pode. No Histórico, abra o menu e toque em "Camadas importadas" e depois em "Importar arquivo". KML, KMZ, GeoJSON, GPX e CSV funcionam — o arquivo do CAR, do SIGEF ou o que o cliente mandou entra como camada de referência, desenhada no mapa sem mexer nos seus levantamentos. Toque em qualquer ponto da camada para caminhar até ele pela tela de locação (Pro). O arquivo é copiado para dentro do app, então a camada continua lá mesmo que você apague ou mova o original.',
+          'Pode. No Histórico, toque em "Camadas importadas", no topo da lista, e depois em "Importar arquivo". KML, KMZ, GeoJSON, GPX e CSV funcionam — o arquivo do CAR, do SIGEF ou o que o cliente mandou entra como camada de referência, desenhada no mapa sem mexer nos seus levantamentos. Toque em qualquer ponto da camada para caminhar até ele pela tela de locação (Pro). O arquivo é copiado para dentro do app, então a camada continua lá mesmo que você apague ou mova o original.',
       },
       {
         pergunta: 'Como desconto um açude ou uma benfeitoria da área?',
@@ -314,6 +332,16 @@ export const topowalk = {
         titulo: 'Views & export',
         itens: [
           { nome: '2D profile, 3D view, and map', descricao: 'Elevation profile, isometric view of the polygon, and the OpenStreetMap map.' },
+          {
+            nome: 'Point coordinates',
+            descricao:
+              'In latitude/longitude or UTM (zone, hemisphere, E and N), your choice and free, in Results and in the History details. On screen only: the report and the exports stay in latitude/longitude.',
+          },
+          {
+            nome: 'Polygon Perimeter',
+            descricao:
+              'The sum of the sides, including the closing one, from the last point back to the first. Shown only when there is an area (≥ 3 points).',
+          },
           {
             nome: 'GeoJSON, KML, and GPX',
             descricao: 'For QGIS and ArcGIS, for Google Earth, and for OsmAnd, Wikiloc, and Garmin.',
@@ -418,7 +446,7 @@ export const topowalk = {
       {
         pergunta: 'Can I load the KML of my property and walk to the corners?',
         resposta:
-          'Yes. In History, open the menu and tap "Imported layers", then "Import file". KML, KMZ, GeoJSON, GPX and CSV all work — the file from your land registry or from your client comes in as a reference layer, drawn on the map without touching your surveys. Tap any point of the layer to walk to it with the stake-out screen (Pro). The file is copied into the app, so it stays there even if you delete or move the original.',
+          'Yes. In History, tap "Imported layers" at the top of the list, then "Import file". KML, KMZ, GeoJSON, GPX and CSV all work — the file from your land registry or from your client comes in as a reference layer, drawn on the map without touching your surveys. Tap any point of the layer to walk to it with the stake-out screen (Pro). The file is copied into the app, so it stays there even if you delete or move the original.',
       },
       {
         pergunta: 'How do I subtract a pond or a building from the area?',
