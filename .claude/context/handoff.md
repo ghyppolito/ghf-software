@@ -51,6 +51,8 @@ Nenhuma. A emenda da D50 (capturas do emulador) está em `decisoes.md`. A base d
 
 ## 6. Esperando publicação
 
-`git log --oneline origin/master..origin/develop` (13 commits, com os merges `ba03674` e `dc1e39b`): `bce3188`, `31ec82b`, `343925e`, `89b9d6c`, `a884baa`, `4246709` (WP-43), `8db26e0` (WP-43 e D50), `32cbb2b`, `6302c7d`, `ef212d6`, `3fec89a`. Sobem no `/release` do PR #99.
+Nada de código. **Publicado em 2026-12-12:** PR #99 `develop → master` (merge `63178db` do usuário, run `Deploy` 48934890196 verde), com o WP-43 (agora `done`). Conferido no ar com `curl -sI` (200) e `node tools/test_convite.mjs --producao` ("tudo igual a dist/").
 
-Texto legal: `git diff origin/master origin/develop -- src/content/legal` vazio. **Risco:** o app TopoWalk tem a tarefa T-104 (política lista três permissões implícitas). Se o app publicar política nova antes do release, rodar `/legal topowalk` antes do merge do #99 (achado `TOPO-POLITICA-PERMISSOES-T104-01`).
+Esperam o próximo `/release` só os commits de docs desta branch (`chore/handoff-2026-12-11`), que ainda não chegaram a `develop`.
+
+Texto legal: `sync_legal.py --todos --check` diz "nada a fazer" nos 8 documentos (2026-12-12). O risco da T-104 do TopoWalk continua: se o app publicar a política nova, rodar `/legal topowalk` (achado `TOPO-POLITICA-PERMISSOES-T104-01`).
