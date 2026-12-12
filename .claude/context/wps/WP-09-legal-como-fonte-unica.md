@@ -364,3 +364,5 @@ mutação. `site-seo-perf` não foi invocado (o HTML não muda); `site-ux` não 
 
 **Nota para o WP-10:** a página legal do redesign consome `src/content/legal/`, não o stub do export
 (`LOTTO-EN-ESPELHO-AUSENTE-01`).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

@@ -149,3 +149,5 @@ antes (item 2: cabeçalho "Premi" a 360 px). No ar só no deploy único (D44).
   `TABELA-PLANOS-360-CABECALHO-01`, aceito no relato do usuário (2026-12-01).
 - **Resíduos roteados** (`achados-novos.md`): `LOTTO-HERO-SELO-PRO-01`, `LOTTO-README-FILTROS-PRO-01`, `PLANOSNIVEIS-COMENTARIO-PRO-01`
   (WP-37); `TABELA-PLANOS-360-CABECALHO-01` (este WP); `OVERFLOW-LANDING-1PX` (WP-10 é `done`: ver a tabela).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

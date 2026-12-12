@@ -160,3 +160,5 @@ mal, ficha apontando antes da página existir dá 404 ao revisor da loja.
 - Verificação: build, check_site (raiz e dist) ✅, sync_legal --todos --check "nada a fazer",
   unittest 43 OK, html-validate e contrato ok. Pendente: navegador (/poleposition-terms.html e /en/) e,
   depois do deploy, a URL na ficha da Play.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

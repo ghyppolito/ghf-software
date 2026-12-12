@@ -230,3 +230,5 @@ Publicação: no deploy único (D13); ainda não publicado.
 **Risco:** médio. O logo está em todas as páginas geradas. O que não volta: o logo e a prévia que os
 buscadores e o WhatsApp guardam pela URL; por isso os arquivos são novos e os antigos ficam. Nenhuma URL
 contratual, texto legal ou workflow de deploy.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

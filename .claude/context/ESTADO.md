@@ -4,7 +4,7 @@
 > front-matter de cada WP em `wps/` — altere lá e regenere este arquivo.
 > Status: `todo` · `doing` · `blocked` · `done` · `adiado`
 
-**42 WPs** · 33 concluídos · 0 em andamento
+**43 WPs** · 33 concluídos · 1 em andamento
 
 ## Sequência recomendada
 
@@ -24,14 +24,15 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | # | WP | Status | Nota |
 |---|---|---|---|
-| 1 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
-| 2 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
-| 3 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
-| 4 | [WP-18 — As landings do TopoWalk e do Pole Position existem nas línguas que cada app fala](wps/WP-18-landings-topowalk-e-poleposition-nas-linguas-dos-apps.md) | `todo` | landings TopoWalk (7 línguas) e Pole Position (6) com copy das fichas da Play; só se D8 (a2/a3), depois do WP-10 para não traduzir duas vezes |
-| 5 | [WP-13 — O site mede visitas, origem e cliques na Play sem ferir a régua de privacidade](wps/WP-13-medicao.md) | `adiado` | medição com consentimento ou sem cookie (D3: Plausible/Umami vs GA4 Consent Mode); evento de clique na Play por app. M, depois do WP-08 |
-| 6 | [WP-40 — A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor](wps/WP-40-convite-com-o-d-no-fragmento.md) | `todo` | página nova `convite.html` (D41, ADR-060 do app): lê `#d=` e `?d=`, já sem terceiros, ADR-011 antes do código; a antiga não muda. M, risco alto (URL contratual), visual · ⏳ depois do deploy único (D13), branch de `develop`, `/release` próprio, no ar antes do WP-209 do app na Play |
-| 7 | [WP-23 — O convite do bolão abre sem terceiros (pako e Inter servidos pelo site, com `<main>`)](wps/WP-23-convite-sem-terceiros.md) | `todo` | convite sem terceiros: pako 2.1.0 (sha256 do tarball do npm) e Inter servidos ao lado do convite, `<main>`, `contrato.sha256` novo, convite entra no §15 (a)/(b) e §17 do check_site e no Lighthouse; teste com `?d=` real v1 e v2. M, risco alto (URL contratual), visual · ⏳ só depois do deploy único (D13), branch de `develop`, `/release` próprio · ⏳ aguarda WP-40 |
-| 8 | [WP-29 — A prévia do convite do bolão mostra o LottoExpert 2.06.00 em 1200×630](wps/WP-29-imagem-de-previa-do-convite-do-bolao.md) | `todo` | imagem da prévia do convite do bolão (D32: caminho novo, 1200×630, tela do bolão da 2.06.00, arte no Claude Design). M, risco alto (URL contratual), visual · ⏳ depois do deploy único e do WP-23, `/release` próprio · ⏳ aguarda WP-40 |
+| 1 | [WP-43 — A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | `doing` | landing do TopoWalk na régua da 4.6.1 (D50 decidida: UTM grátis e Perímetro, FAQ "Camadas importadas" corrigida, versão em `apps.ts`; sem captura nova). M, visual; PR para `develop`, `/release` só com a versão a 100% na Play |
+| 2 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
+| 3 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
+| 4 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
+| 5 | [WP-18 — As landings do TopoWalk e do Pole Position existem nas línguas que cada app fala](wps/WP-18-landings-topowalk-e-poleposition-nas-linguas-dos-apps.md) | `todo` | landings TopoWalk (7 línguas) e Pole Position (6) com copy das fichas da Play; só se D8 (a2/a3), depois do WP-10 para não traduzir duas vezes |
+| 6 | [WP-13 — O site mede visitas, origem e cliques na Play sem ferir a régua de privacidade](wps/WP-13-medicao.md) | `adiado` | medição com consentimento ou sem cookie (D3: Plausible/Umami vs GA4 Consent Mode); evento de clique na Play por app. M, depois do WP-08 |
+| 7 | [WP-40 — A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor](wps/WP-40-convite-com-o-d-no-fragmento.md) | `todo` | página nova `convite.html` (D41, ADR-060 do app): lê `#d=` e `?d=`, já sem terceiros, ADR-011 antes do código; a antiga não muda. M, risco alto (URL contratual), visual · ⏳ depois do deploy único (D13), branch de `develop`, `/release` próprio, no ar antes do WP-209 do app na Play |
+| 8 | [WP-23 — O convite do bolão abre sem terceiros (pako e Inter servidos pelo site, com `<main>`)](wps/WP-23-convite-sem-terceiros.md) | `todo` | convite sem terceiros: pako 2.1.0 (sha256 do tarball do npm) e Inter servidos ao lado do convite, `<main>`, `contrato.sha256` novo, convite entra no §15 (a)/(b) e §17 do check_site e no Lighthouse; teste com `?d=` real v1 e v2. M, risco alto (URL contratual), visual · ⏳ só depois do deploy único (D13), branch de `develop`, `/release` próprio · ⏳ aguarda WP-40 |
+| 9 | [WP-29 — A prévia do convite do bolão mostra o LottoExpert 2.06.00 em 1200×630](wps/WP-29-imagem-de-previa-do-convite-do-bolao.md) | `todo` | imagem da prévia do convite do bolão (D32: caminho novo, 1200×630, tela do bolão da 2.06.00, arte no Claude Design). M, risco alto (URL contratual), visual · ⏳ depois do deploy único e do WP-23, `/release` próprio · ⏳ aguarda WP-40 |
 
 ## Todos os WPs
 
@@ -79,6 +80,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-40](wps/WP-40-convite-com-o-d-no-fragmento.md) | A página convite.html abre o convite do bolão pelo fragmento, sem mandar os dados ao servidor | infra | M | alto | 🖥️ | WP-39 | ADR-001, ADR-002, ADR-005, ADR-006 | `todo` |
 | [WP-41](wps/WP-41-imagem-nova-na-previa-do-convite-atual.md) | A prévia do convite atual mostra a tela nova do LottoExpert, só com a troca dos bytes do mockup | infra | M | alto | 🖥️ | — | ADR-001, ADR-002, ADR-006 | `done` |
 | [WP-42](wps/WP-42-legal-lottoexpert-2-08-00.md) | Política e termos do LottoExpert no site são os da 2.08.00 | legal | M | alto | 🖥️ | WP-37 | ADR-001, ADR-004, ADR-007, ADR-010 | `done` |
+| [WP-43](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção | landing | M | medio | 🖥️ | — | ADR-007 | `doing` |
 
 ## Bloqueios ativos
 

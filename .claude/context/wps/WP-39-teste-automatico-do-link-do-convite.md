@@ -292,3 +292,5 @@ isso cobre o item "CI do #37" acima, e o `"aparelho": "presente"` em `vetores.js
 - **Passo 2** saiu dos portões pela D49, que também tira a versão antiga do passo 8 do roteiro B (PR #93). Resíduo: `LOTTO-VERSAO-ANTIGA-CONVITE-01`, roteado ao repositório do app.
 - `npm run test:convite`: 175/175.
 - **Fica para depois do deploy:** roteiro B, passos 6, 7 e 8 (convite novo da versão da Play e instalação nova). Não segura o `done`.
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

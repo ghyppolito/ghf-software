@@ -246,3 +246,4 @@ Commits: `2d06c2d` (termos pt espelhados, en traduzido, `origemCommit` da polít
 
 **Pendente, só do usuário:** checklist de navegador de `/eclipsego-terms.html` e `/en/eclipsego-terms.html` a 360 e 1280. O caminho de reancoragem não tem unittest (`SYNC-REANCORAGEM-SEM-TESTE-01`, backlog).
 
+Publicado em 2026-12-05 (PR #96, `develop → master`).

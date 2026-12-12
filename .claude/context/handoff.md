@@ -3,48 +3,52 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2026-12-05.** Branch `chore/fecha-wp-39` (de `origin/feat/wp-08-layout-unico`, `9b344cc`): um commit local de docs, sem push, precisa de PR para a integração. O PR #37 (integração → `develop`) **nunca se mescla antes do deploy único** (D13).
+**Sessão de 2026-12-05.** Branch `chore/handoff-2026-12-05` (de `origin/develop`, `dc1e39b`): um commit local de docs, sem push e sem PR.
 
 ## 1. Onde parei
 
-WP-39 `done` (PR #92, CI do #37 verde, run 47477349969). 33 de 42 WPs `done`. Nada na rota do deploy único bloqueia além do `/release` do usuário: a 2.08.00 está a 100% (D45, confirmada em 2026-12-05). Decisões D48 e D49 em `decisoes.md`. Achado novo: `LOTTO-VERSAO-ANTIGA-CONVITE-01` (repositório do app).
+WP-43 (landing do TopoWalk na 4.6.1) está `doing` na branch `feat/wp-43-landing-topowalk-4-6-1`, sem push e sem PR: copy em `4246709`, capturas novas do emulador em `89b9d6c` e `343925e` (emenda da D50). A branch sai de `chore/handoff-2026-12-05`; o PR para `develop` leva também `32cbb2b` e `8db26e0` (docs). `/verify` verde. Espera do usuário: roteiro do navegador (inclui as 4 capturas), decisão dos 4 baixos de copy, origem/licença de `trilha.jpg` e `arvore.jpg`, e a 4.6.1 a 100% na Play antes do `/release`.
+O emulador `topowalk-api34` segue ligado (`wm size 1080x1920`, modo demo).
 
 ## 2. Quebrado ou pela metade agora
 
-- Nada quebrado no site. `test_convite.mjs --producao` acusa só o mockup até o deploy (esperado).
-- Emulador `pole-play34` (porta 5600) ligado, com a conta Google do usuário e os dois bolões de teste. `lychee` não está instalado localmente (o CI cobre).
-- **Sem resposta do usuário:** `OVERFLOW-LANDING-1PX` (nota ou WP); `CONVITE-LINK-PRE-TAG-404-01`; trocar `unshare -rn` por `bwrap`; D13 "2.06.00" valer como "ou posterior"; WP-24 fora da `SEQUENCIA`; arte do WP-29; termos de TopoWalk e Pole Position nas outras línguas (nenhum WP cobre).
-- Onboarding do app escondeu o convite recebido na 1ª abertura: `LOTTO-ONBOARDING-ESCONDE-CONVITE-01` (repositório do app).
-- Cuidado: `git merge` do agente foi negado; o usuário atualiza a branch com `!`. Não contornar.
+- Nada quebrado no site. Rollback: `gh workflow run deploy.yml --ref pre-modernizacao` (run de ensaio 47480390216).
+- **Roteiro B do WP-39 incompleto.** O WP segue `done` porque o roteiro B não segura o `done`. Faltam o link aberto sem o app e no PC, e o passo 8 (instalação nova com `pm get-app-links`).
+- O emulador `pole-play34` está desligado. O AVD guarda a conta Google do usuário e os dois bolões de teste.
+- `lychee` não está instalado localmente (o CI cobre).
+- **Sem resposta do usuário, ainda valem:**
+  - `CONVITE-LINK-PRE-TAG-404-01`, único achado em `triagem` (builds do app anteriores a 2026-04-20 emitem link que dá 404; o destino depende de saber se algum circulou fora de teste);
+  - `OVERFLOW-LANDING-1PX` (hoje `nota`; vira WP só se o usuário vir rolagem horizontal);
+  - trocar `unshare -rn` por `bwrap`;
+  - WP-24 fora da `SEQUENCIA` de `tools/gen_estado.py`;
+  - arte do WP-29;
+  - termos de TopoWalk e Pole Position nas outras línguas (nenhum WP cobre).
+- Fora do site, no repositório do app: `LOTTO-ONBOARDING-ESCONDE-CONVITE-01` e `LOTTO-VERSAO-ANTIGA-CONVITE-01` (D49).
+- `git merge` do agente é negado; o usuário atualiza branches com `!`. Não contornar.
 
 ## 3. O que só o navegador prova (pendente)
 
-- **WP-39, roteiro B, depois do `/release`:** `--producao` verde; os dois links pelo WhatsApp (app abre direto; sem app e no PC, a página com card e botão; prévia com o mockup novo); convite novo da versão da Play e instalação nova com `pm get-app-links` em `verified`.
-- **WP-37:** landing no aparelho com a 2.08.00 grátis.
-- **Card do convite no Firefox:** não provado (print saiu transparente, provável animação; HTML igual ao `master`). **360 px do card** e os viewports não detalhados nos avais do usuário: não provados.
-- Grupo F (Safari no iPhone, Firefox), seletor com 3+ línguas (WP-16), itens não medidos do WP-10 (contraste a 768, hover, impressão, `prefers-contrast`): seguem pendentes.
-- **Só depois do deploy único:** resultados avançados do Google, prévias do WhatsApp/X/LinkedIn, 404 em subcaminho, Search Console (WP-11, WP-21), URLs dos termos na Play (WP-26 a 28).
+- **WP-39, roteiro B:** o usuário relatou "testei o bolão e funcionou". A prévia do WhatsApp saiu embaçada por cache do WhatsApp de quem envia (guarda pela URL da imagem); depois de limpar o cache, "atualizou". **Não relatado:** link sem o app, link no PC, passo 8.
+- Grupo F (Safari no iPhone), seletor com 3+ línguas (WP-16), itens não medidos do WP-10 (contraste a 768, hover, impressão, `prefers-contrast`): seguem sem relato.
+- Já relatado, ok: Firefox, WP-37, WP-41 (360 px e desktop), WP-42.
 
 ## 4. Próxima ação
 
-**Do agente:** nada pendente na rota do deploy. Depois do `/release`, ajudar no roteiro B do WP-39.
+**Do usuário, sem pressa:**
+1. Fechar o roteiro B (itens da seção 3). Pode ser no emulador: desinstalar, reinstalar pela Play, rodar `pm get-app-links`.
+2. Decidir se apaga a branch `feat/wp-08-layout-unico` (local e remota); cumpriu seu papel.
+3. Responder os itens "sem resposta" da seção 2.
 
-**Do usuário, para o deploy único (nada além do `/release` o bloqueia):**
-1. `git -C ../lotto-expert fetch origin master:master` (zera os 2 avisos do `check_site.py`);
-2. `/release` com os portões de `release.md`: tag `pre-modernizacao`, política de tag do ambiente, ensaio do rollback, checklist de navegador (D13);
-3. logo depois, roteiro B do WP-39, passos 6 a 8;
-4. responder a §2. Recusado por ele: WP-31 antes do deploy.
+**Do agente:** `/wp` sem número propõe o próximo. Candidatos, agora que o deploy saiu: resultados avançados do Google, prévias de WhatsApp, X e LinkedIn, 404 em subcaminho, Search Console (WP-11, WP-21), URLs dos termos na Play (WP-26 a 28) e grupo F. Depois, `/release` próprio para WP-23 e WP-29.
+
+**Sugestão para o WP-29 (não é decisão):** quem recebeu convite antes do deploy vê a prévia antiga até o cache expirar. Um caminho novo de imagem no `og:image` resolve, e troca bytes do convite, então pede `/release` próprio.
 
 ## 5. Decisões não registradas
 
-Nenhuma. D42 a D47 estão em `decisoes.md`. Fica só no WP o que é parâmetro local.
+Nenhuma. D48 e D49 já estão em `decisoes.md`, e a D13 tem a nota de cumprida.
 
 ## 6. Esperando publicação
 
-Não há `develop` local. Contagens contra a origem:
-- `origin/master..origin/develop`: **8 commits**, só docs; sem texto legal.
-- `origin/master..origin/feat/wp-08-layout-unico`: contagem da sessão anterior era 377 commits (com merges); não refeita.
+`git log --oneline origin/master..origin/develop` lista 3 commits, todos de docs: `3fec89a`, `ef212d6`, `6302c7d`. O merge do PR #97 (`dc1e39b`) é o quarto da cadeia de `develop` e traz os mesmos três; o `git log` não o mostra. Sobem no próximo `/release`.
 
-**Texto legal na integração:** o diff de `src/content/legal` contra `origin/master` traz 16 arquivos (8 documentos em pt e en: política e termos de LottoExpert, TopoWalk, Pole Position e EclipseGo). `lastUpdated` pt: eclipsego-privacy 2026-07-13; eclipsego-terms 2026-11-24; lottoexpert-privacy 2026-11-24; lottoexpert-terms 2026-11-24; poleposition-privacy 2026-10; poleposition-terms 2026-11; topowalk-privacy 2026-11; topowalk-terms 2026-11. **Política e termos do LottoExpert de 24/11/2026 esperam o deploy por descreverem a 2.08.00.** Conferido com o diff, não com `sync_legal.py --check`.
-
-Deploy só pelo usuário, via `/release`. WP-39 `done` (D40) e 2.08.00 a 100% (D44): nada mais espera.
+Texto legal: nenhum arquivo de `src/content/legal/` mudou entre `master` e `develop`. Os dois `.md` com "legal" no nome do diff são WPs (`WP-09`, `WP-42`) que ganharam a linha "Publicado em 2026-12-05". Os 8 documentos pt e en no ar seguem com a política e os termos do LottoExpert de 24/11/2026 (2.08.00).

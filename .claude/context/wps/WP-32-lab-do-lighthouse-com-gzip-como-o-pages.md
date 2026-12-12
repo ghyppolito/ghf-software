@@ -163,3 +163,5 @@ Se o workflow precisar mudar, parar e reportar.
   `APPS-TAG-LOTTO-01` → WP-33.
 
 **CI (2026-11-29):** job `lighthouse` verde no PR #37 depois do merge do #62 (`6608fbc`), run 46306923527: "✅ orçamento cumprido", perf 100 nas 9 páginas. WP fechado (`done`).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).

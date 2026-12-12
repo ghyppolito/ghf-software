@@ -241,3 +241,5 @@ base; `/lottoexpert.html` +355 B cru / +184 B gzip (12033); en +73 B gzip; orça
 **Fechamento (2026-11-29):** PR #63 mesclado (`c917459`); CI do #37 verde (run 46320473400: `plano`,
 `site` com `lychee`, `lighthouse`). O usuário navegou o site todo servido de `dist/` no `c917459` e reportou o
 checklist acima ok. WP fechado (`done`).
+
+Publicado em 2026-12-05 (PR #96, `develop → master`).
