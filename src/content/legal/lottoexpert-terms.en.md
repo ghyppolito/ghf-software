@@ -1,9 +1,9 @@
 ---
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-31"
 ---
 # Terms of Use — LottoExpert
 
-**Last updated:** November 24, 2026
+**Last updated:** December 31, 2026
 
 Welcome to **LottoExpert**. By downloading, installing, or using the application, you agree to the terms below. If you do not agree, do not use the application.
 
@@ -11,7 +11,7 @@ Welcome to **LottoExpert**. By downloading, installing, or using the application
 
 ## 1. About the Service
 
-LottoExpert is a **statistical and mathematical analysis** application for Brazilian lotteries. It offers wheeling (closings and reductions) with mathematical guarantee, mathematical filters, historical backtesting, ticket checking (manual and, for Premium subscribers, automatic), frequency/delay statistics, financial tracking of user games ("My Performance"), registration of the same game across several consecutive draws ("Teimosinha"), and sweepstakes organization among participants, with a settlement statement of the prize division.
+LottoExpert is a **statistical and mathematical analysis** application for Brazilian lotteries. It offers wheeling (closings and reductions) with mathematical guarantee, mathematical filters, historical backtesting, ticket checking (manual and automatic; for Premium subscribers, also with a summary by notification), frequency/delay statistics, financial tracking of user games ("My Performance"), registration of the same game across several consecutive draws ("Teimosinha"), and sweepstakes organization among participants, with a settlement statement of the prize division.
 
 The application is developed and maintained by **GHF Software** ("developer", "we", "us").
 
@@ -46,6 +46,7 @@ LottoExpert Premium is offered in three plans, processed via **Google Play Billi
 | Annual | R$ 34.90/year | Automatic annual renewal, with 3 days free trial for new subscribers |
 | Lifetime | R$ 69.90 | One-time payment, no renewal |
 
+- The amounts in this section are for reference. The price displayed on Google Play at the time of purchase applies.
 - Amounts are charged by your Google Play account at the time of purchase confirmation.
 - New subscribers to the Annual plan get a **3-day free trial**. At the end of the trial, if not canceled, the subscription will automatically cost R$ 34.90/year.
 - Monthly and Annual plans **automatically renew** at the end of each period until you cancel.

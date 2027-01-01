@@ -32,6 +32,8 @@ SEQUENCIA = [
         ("WP-14", "README e `docs/ARQUITETURA.md` refletem a stack nova; `CLAUDE.md` seção Comandos atualizada. S, fecha a trilha B"),
     ]),
     ("C · evolução — design, SEO, performance e medição; WP-06 e WP-19 podem rodar a qualquer momento (são sessões do usuário no Claude Design)", [
+        ("WP-44", "política e termos do LottoExpert da 2.09.00: RTDN na política, preço de referência nos termos; origem = tag `v2.09.00` com `--ref` explícito, en traduzido. Legal, S, risco alto, visual · `/release` próprio, pode sair antes da versão na Play"),
+        ("WP-45", "landing do LottoExpert sem preço fixo (D51 b): vale o preço da Google Play; textos aprovados pelo usuário antes do código. S, visual · `/release` com a 2.09.00 em produção e antes da primeira troca de preço"),
         ("WP-42", "política e termos do LottoExpert da 2.08.00 (D46): origem = tag `v2.08.00` com `--ref` explícito, en traduzido; frases da landing sobre servidores e bolão aprovadas pelo usuário antes do código. Legal, M, risco alto, visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico`"),
         ("WP-06", "brief de design (`design/BRIEF.md`) e sessão no Claude Design (D4): tokens, nav, footer, hero, card de app, seção de features, página legal; export em `design/handoff/<data>/`. Independe da stack"),
         ("WP-19", "export da rodada 3 entregue e auditado; falta o usuário: checklist de navegador da rodada 3 (visual: true)"),

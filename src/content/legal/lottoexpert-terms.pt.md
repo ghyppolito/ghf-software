@@ -1,10 +1,10 @@
 ---
-lastUpdated: "2026-11-24"
-origemCommit: "9f5b67fe6a2d928d3f16d281776d9a278b30c12f"
+lastUpdated: "2026-12-31"
+origemCommit: "13801c8d49edca84f89457d787146aa54efbd6ea"
 ---
 # Termos de Uso — LottoExpert
 
-**Última atualização:** 24 de Novembro de 2026
+**Última atualização:** 31 de Dezembro de 2026
 
 Bem-vindo ao **LottoExpert**. Ao baixar, instalar ou utilizar o aplicativo, você concorda com os termos abaixo. Se não concordar, não utilize o aplicativo.
 
@@ -12,7 +12,7 @@ Bem-vindo ao **LottoExpert**. Ao baixar, instalar ou utilizar o aplicativo, voc�
 
 ## 1. Sobre o Serviço
 
-O LottoExpert é um aplicativo de **análise estatística e matemática** para loterias brasileiras. Ele oferece geração de fechamentos e desdobramentos com garantia matemática, filtros matemáticos, backtesting histórico, conferência de bilhetes (manual e, para assinantes Premium, automática), estatísticas de frequência/atraso, acompanhamento financeiro dos próprios jogos ("Meu desempenho"), registro do mesmo jogo em vários concursos seguidos (Teimosinha) e organização de bolões entre participantes, com prestação de contas da divisão do prêmio.
+O LottoExpert é um aplicativo de **análise estatística e matemática** para loterias brasileiras. Ele oferece geração de fechamentos e desdobramentos com garantia matemática, filtros matemáticos, backtesting histórico, conferência de bilhetes (manual e automática; para assinantes Premium, também com resumo por notificação), estatísticas de frequência/atraso, acompanhamento financeiro dos próprios jogos ("Meu desempenho"), registro do mesmo jogo em vários concursos seguidos (Teimosinha) e organização de bolões entre participantes, com prestação de contas da divisão do prêmio.
 
 O aplicativo é desenvolvido e mantido pela **GHF Software** ("desenvolvedor", "nós").
 
@@ -47,6 +47,7 @@ O LottoExpert Premium é oferecido em três planos, processados via **Google Pla
 | Anual | R$ 34,90/ano | Renovação automática anual, com 3 dias de teste grátis para novos assinantes |
 | Vitalício | R$ 69,90 | Pagamento único, sem renovação |
 
+- Os valores desta seção são de referência. Vale o preço exibido na Google Play no momento da compra.
 - Os valores são cobrados pela sua conta do Google Play no momento da confirmação da compra.
 - Novos assinantes do plano Anual têm **3 dias de teste grátis**. Ao fim do teste, se não for cancelado, a assinatura passa a custar R$ 34,90/ano automaticamente.
 - Os planos Mensal e Anual são **renovados automaticamente** ao fim de cada período até que você cancele.
