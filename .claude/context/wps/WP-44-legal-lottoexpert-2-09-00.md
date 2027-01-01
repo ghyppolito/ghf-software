@@ -125,3 +125,27 @@ retenção de 24 horas do identificador da compra.
 **Aprovado.** (1) URL contratual: muda o conteúdo de duas páginas, não o caminho. (2) Fonte única: o pt sai do commit
 do app pelo script (ADR-004). (3) Nenhuma marcação nova. (4) O deploy não muda. (5) pt e en no mesmo PR; `pendente`
 reprova o `check_site.py`. (6) Sem rastreador novo no site. Sem ADR novo: `--ref` explícito já é previsto no ADR-004 §1.
+
+## Execução (2027-01-01)
+
+Implementado em `3cecf3e` (planejamento em `790387f`). Nada foi enviado ao remoto. Status segue `doing`: falta o
+roteiro "Só no navegador" do usuário. Depois, PR para `develop` e `/release`, quando o usuário pedir.
+
+**Verificado:**
+- `gen_estado.py --check`, `check_plano.py`, `test:css`, `test:landing` e build (27 páginas) verdes.
+- `check_site.py`: "site consistente", 4 avisos (2 esperados, da `master` local do app; 2 de tag em `apps.ts`).
+- unittest (52), contrato byte a byte, `test:convite` e html-validate verdes.
+- `sync_legal.py lottoexpert --check --ref v2.09.00`: "nada a fazer".
+- `lychee` não rodou (não está instalado; o CI cobre).
+
+**Auditoria:**
+- `site-qa`: sem bloqueio; en fiel ao pt. Em Chrome headless a 360 e 1280, a tabela do §9.1 rola na própria caixa e a
+  troca de idioma mantém a seção. Não substitui o roteiro do usuário.
+- `site-seo-perf`: Lighthouse mobile 100/100/100/100 nas 4 páginas; LCP 1,43 s (política) e 1,28 s (termos), dentro
+  do orçamento.
+
+**Exceção ao critério de diff:** `tools/gen_estado.py` também mudou (2 linhas da `SEQUENCIA`, WP-44 e WP-45),
+autorizadas pelo usuário na D51.
+
+**Achados** (em `achados-novos.md`): 4 de texto legal, para o repositório do app; `OVERFLOW-LANDING-1PX` ampliado às
+legais.
