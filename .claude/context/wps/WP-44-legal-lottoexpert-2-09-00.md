@@ -149,3 +149,6 @@ autorizadas pelo usuário na D51.
 
 **Achados** (em `achados-novos.md`): 4 de texto legal, para o repositório do app; `OVERFLOW-LANDING-1PX` ampliado às
 legais.
+
+**Bloqueio (2027-01-01):** só por passos do usuário: confirmar o roteiro "Só no navegador" e pedir o `/release`. O PR #101
+foi mesclado em `develop`. Nenhum trabalho do agente pendente.

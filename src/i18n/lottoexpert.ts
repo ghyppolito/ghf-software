@@ -27,8 +27,10 @@
 //   parado em c7f11f0a (2026-08-08), antes da régua de publicidade do app 2.07.00–2.07.02
 //   (LOTTO-ASO-DESATUALIZADO-2-07-01, no repositório do app). A origem é o código do app.
 // - `prova`: ASO:62 e LC:36; LC:47; ASO:63 e ASO:72.
-// - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; preços e textos de ASO:68-72; a nota
-//   de idade de TERMOS (pt:34, en:33); a tabela é a `price_*` de LT, com a coluna paga "Premium" (D38),
+// - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; o preço saiu: a frase do `lead` sobre ele e os
+//   textos do Mensal e do Anual têm origem em Termos §4 @v2.09.00 e foram aprovados pelo usuário em
+//   2027-01-01 (WP-45, D51); o texto do Vitalício é de ASO:68-72; a nota de idade de TERMOS (pt:34,
+//   en:33); a tabela é a `price_*` de LT, com a coluna paga "Premium" (D38),
 //   com a linha do fechamento (8 modalidades) e a da Teimosinha (FC:43-44; TEIMOSINHA-FORA-DA-TABELA-01).
 //   Conferência e resumo (WP-33): a conferência é de todos (LottoExpertContent.md:17 @7826e93e); a
 //   linha usa o nome do item de `todas` ("Conferência dos Jogos" / "Ticket Checking"). "Resumo do
@@ -159,20 +161,16 @@ export const lottoexpert = {
     ],
     planos: {
       tipo: 'niveis',
-      lead: 'Planos flexíveis para se adequar ao seu estilo de aposta. Cancele quando quiser. Disponível para compra no app.',
+      lead: 'Planos flexíveis para se adequar ao seu estilo de aposta. Cancele quando quiser. Disponível para compra no app: o preço de cada plano é o exibido na Google Play no momento da compra.',
       niveis: [
-        { nome: 'Mensal', preco: 'R$ 7,90', periodo: '/mês', descricao: 'Acesso completo. Cancele quando quiser.' },
+        { nome: 'Mensal', descricao: 'Assinatura mensal. Acesso completo. Cancele quando quiser.' },
         {
           nome: 'Anual',
-          preco: 'R$ 34,90',
-          periodo: '/ano',
-          descricao: 'Menos de R$ 3 por mês. Acesso completo por um ano inteiro. (~R$ 2,91/mês)',
+          descricao: 'Assinatura anual. Acesso completo por um ano inteiro.',
           destaque: true,
         },
         {
           nome: 'Vitalício',
-          preco: 'R$ 69,90',
-          periodo: 'pago uma vez',
           descricao: 'Pague uma vez. Use para sempre. Sem renovação automática.',
         },
       ],
@@ -348,20 +346,16 @@ export const lottoexpert = {
     ],
     planos: {
       tipo: 'niveis',
-      lead: 'Flexible plans to fit your betting style. Cancel anytime. Available for purchase in-app.',
+      lead: 'Flexible plans to fit your betting style. Cancel anytime. Available for purchase in-app: the price of each plan is the one displayed on Google Play at the time of purchase.',
       niveis: [
-        { nome: 'Monthly', preco: 'R$ 7.90', periodo: '/month', descricao: 'Full access. Cancel anytime.' },
+        { nome: 'Monthly', descricao: 'Monthly subscription. Full access. Cancel anytime.' },
         {
           nome: 'Annual',
-          preco: 'R$ 34.90',
-          periodo: '/year',
-          descricao: 'Under R$ 3 per month. Full access for a whole year. (~R$ 2.91/month)',
+          descricao: 'Annual subscription. Full access for a whole year.',
           destaque: true,
         },
         {
           nome: 'Lifetime',
-          preco: 'R$ 69.90',
-          periodo: 'paid once',
           descricao: 'Pay once. Use forever. No automatic renewal.',
         },
       ],

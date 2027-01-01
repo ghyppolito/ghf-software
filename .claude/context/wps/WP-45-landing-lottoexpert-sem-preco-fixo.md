@@ -2,7 +2,7 @@
 id: WP-45
 titulo: A landing do LottoExpert não afirma um preço que a Play pode mudar
 area: landing
-status: todo
+status: doing
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -48,7 +48,7 @@ errado como se fosse o cobrado.
 **Arquivos-alvo:**
 - `src/i18n/lottoexpert.ts` (`planos.lead`, `planos.niveis` e o comentário de origem em `:30`, nas 2 línguas)
 - `src/i18n/apps.ts` (só `tag` e `atualizadoEm` do LottoExpert)
-- só na opção (b): `src/i18n/landing.ts` (tipo `niveis`, `:63`), `src/components/landing/PlanosNiveis.astro` e o
+- só na opção (b): `src/i18n/landing.ts` (tipo `niveis`, `:63`, e o espelho, `:184`), `tools/fixtures/landing/` (`casos.json`, `valido.json`), `src/components/landing/PlanosNiveis.astro` e o
   comentário de `src/components/landing/Planos.astro:3`
 
 **Fora:** a tabela de preços dos Termos (texto legal, nasce no app); a ficha da Play e o `ASO_METADATA.md` (H101, no
@@ -73,9 +73,11 @@ se divergir, a frase volta ao usuário.
 - Anual pt: "Acesso completo por um ano inteiro." · en: "Full access for a whole year."
 - Os três valores ficam. Mensal e Vitalício não mudam.
 
-*Opção (b), sem valores (recomendada)*
+*Opção (b), sem valores: **escolhida e aprovada*** (2027-01-01). O agente mostrou os textos abaixo, pt e en, com "displayed"
+no lugar de "shown" para igualar os Termos do WP-44, e pediu aprovação; resposta literal do usuário: "do lado de ca pode deixar
+turo pronto ja vou criar o wp la".
 - `lead` pt: "Planos flexíveis para se adequar ao seu estilo de aposta. Cancele quando quiser. Disponível para compra no app: o preço de cada plano é o exibido na Google Play no momento da compra."
-- `lead` en: "Flexible plans to fit your betting style. Cancel anytime. Available for purchase in-app: the price of each plan is the one shown on Google Play at the time of purchase."
+- `lead` en: "Flexible plans to fit your betting style. Cancel anytime. Available for purchase in-app: the price of each plan is the one displayed on Google Play at the time of purchase."
 - Mensal pt: "Assinatura mensal. Acesso completo. Cancele quando quiser." · en: "Monthly subscription. Full access. Cancel anytime."
 - Anual pt: "Assinatura anual. Acesso completo por um ano inteiro." · en: "Annual subscription. Full access for a whole year."
 - Vitalício não muda: "Pague uma vez. Use para sempre. Sem renovação automática." · "Pay once. Use forever. No automatic renewal."
@@ -88,6 +90,7 @@ se divergir, a frase volta ao usuário.
 - Em (b), `grep -cE "7[,.]90|34[,.]90|69[,.]90"` nas mesmas páginas dá 0.
 - `npm run build && python3 tools/check_site.py` sai 0, sem o aviso "LottoExpert: tag v2.09.00". `npm run
   test:landing`, html-validate e contrato byte a byte verdes.
+- Em (b), `npm run test:landing` passa com 64 casos: sai "niveis.periodo só no pt", que só testava o campo removido.
 - `git diff --stat` contra `develop` só toca os arquivos-alvo e `.claude/context/`.
 
 **Só no navegador:** `/lottoexpert.html` e `/en/lottoexpert.html`, seção de planos, a 360, 768 e 1280. Em (b), ver se os três
@@ -100,3 +103,16 @@ WP-44, que vai antes.
 
 **Risco:** médio. Página de venda: em (a), o valor antigo continua à vista depois da troca, com a nota; em (b), o cartão
 perde o elemento de maior peso visual e o `site-ux` precisa olhar a hierarquia.
+
+## Veredito de arquitetura (2027-01-01, `site-arquiteto`)
+
+**Aprovado, sem ADR novo** (D51 e ADR-007 cobrem). Nenhuma URL, rota, língua ou deploy muda; sitemap e JSON-LD também não.
+Na Home muda só a data do LottoExpert. **Ordem:** o PR só é mesclado em `develop` depois do `/release` do WP-44 e da 2.09.00
+em produção, confirmada pelo usuário, porque todo release leva `develop` inteira. Se a 2.09.00 demorar, `apps.ts` sai do PR
+e o texto sem preço pode ir antes.
+
+## Desenho (2027-01-01, `site-ux`)
+
+Sem referência no handoff para cartão de nível sem preço: adaptação com tokens existentes, no molde do `PlanosGratisPro.astro`.
+Nome em `<h3>` com `text-h2`; descrição em `text-body text-text-2 text-pretty`. Padding, gap, grid e o destaque do Anual não
+mudam. Se os cartões parecerem vazios no navegador, a decisão volta ao usuário.

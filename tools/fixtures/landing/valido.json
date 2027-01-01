@@ -80,13 +80,10 @@
         "niveis": [
           {
             "nome": "Grátis",
-            "preco": "0",
             "descricao": "Texto"
           },
           {
             "nome": "Pro",
-            "preco": "1",
-            "periodo": "mês",
             "descricao": "Texto",
             "destaque": true
           }
@@ -202,13 +199,10 @@
         "niveis": [
           {
             "nome": "Free",
-            "preco": "0",
             "descricao": "Text"
           },
           {
             "nome": "Pro",
-            "preco": "1",
-            "periodo": "month",
             "descricao": "Text",
             "destaque": true
           }

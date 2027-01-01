@@ -1,6 +1,6 @@
 ---
 // Planos em níveis (WP-10, fatia 5; WP-30, fatia 2 na direção "engenharia luminosa"): cartões de
-// preço, nota e a comparação. O nível destacado é `cartao-brilho` com o halo do acento
+// plano, nota e a comparação. O nível destacado é `cartao-brilho` com o halo do acento
 // (`shadow-brilho`).
 // Comparação: a tabela principal são as linhas de `comparacao.principais` (na ordem de `linhas`),
 // numa região rolável com foco (`<section>` com nome; a tabela tem 400 px de largura mínima, a
@@ -35,9 +35,6 @@ const rotuloTabela = `${titulo}: ${c.colGratis}, ${c.colPago}`;
 const rotuloResto = rotuloRegiaoCompleta;
 const principais = c.linhas.filter((_, i) => c.principais.includes(i));
 const resto = c.linhas.filter((_, i) => !c.principais.includes(i));
-// Período colado no preço quando começa por "/" ("R$ 7,90/mês"); por extenso, com espaço ("R$ 69,90
-// pago uma vez"), como a página antiga (WP-10, fatia 9: o primeiro app com planos em níveis).
-const sep = (periodo: string) => (periodo.startsWith('/') ? '' : ' ');
 const tabelas = [
   { linhas: principais, rotulo: rotuloTabela },
   { linhas: resto, rotulo: rotuloResto },
@@ -52,12 +49,8 @@ const tabelas = [
           n.destaque ? 'cartao-brilho shadow-brilho' : 'bg-surface border border-border',
         ]}
       >
-        <span class:list={['text-h3', n.destaque ? 'text-app-acc' : 'text-text']}>{n.nome}</span>
-        <span class="text-h1 tabular-nums text-text">
-          {n.preco}
-          {n.periodo && <span class="text-small font-medium text-text-2">{sep(n.periodo)}{n.periodo}</span>}
-        </span>
-        <span class="text-small text-text-2 text-pretty">{n.descricao}</span>
+        <h3 class:list={['text-h2', n.destaque ? 'text-app-acc' : 'text-text']}>{n.nome}</h3>
+        <span class="text-body text-text-2 text-pretty">{n.descricao}</span>
       </div>
     ))
   }

@@ -60,7 +60,7 @@ export type Planos = {
 } & (
   | {
       tipo: 'niveis';
-      niveis: { nome: string; preco: string; periodo?: string; descricao: string; destaque?: boolean }[];
+      niveis: { nome: string; descricao: string; destaque?: boolean }[];
       comparacao: {
         colRecurso: string;
         colGratis: string;
@@ -181,7 +181,7 @@ function forma(c: ConteudoApp): unknown {
           tipo: c.planos.tipo,
           nota: c.planos.nota ? { selo: c.planos.nota.selo !== undefined, termos: c.planos.nota.termos ?? null } : null,
           ...(c.planos.tipo === 'niveis'
-            ? { niveis: c.planos.niveis.map((n) => ({ d: !!n.destaque, p: n.periodo !== undefined })), linhas: c.planos.comparacao.linhas.length, principais: c.planos.comparacao.principais }
+            ? { niveis: c.planos.niveis.map((n) => ({ d: !!n.destaque })), linhas: c.planos.comparacao.linhas.length, principais: c.planos.comparacao.principais }
             : { gratis: c.planos.gratis.itens.length, pro: c.planos.pro.itens.length, notaPro: c.planos.pro.nota !== undefined }),
         }
       : null,
