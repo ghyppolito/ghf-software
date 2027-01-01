@@ -2,7 +2,7 @@
 id: WP-45
 titulo: A landing do LottoExpert não afirma um preço que a Play pode mudar
 area: landing
-status: doing
+status: blocked
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -116,3 +116,22 @@ e o texto sem preço pode ir antes.
 Sem referência no handoff para cartão de nível sem preço: adaptação com tokens existentes, no molde do `PlanosGratisPro.astro`.
 Nome em `<h3>` com `text-h2`; descrição em `text-body text-text-2 text-pretty`. Padding, gap, grid e o destaque do Anual não
 mudam. Se os cartões parecerem vazios no navegador, a decisão volta ao usuário.
+
+## Execução (2027-01-01)
+
+Implementado em `0afda52`, mais o ajuste de dois comentários de origem (`src/i18n/lottoexpert.ts:30-32`, `Planos.astro:2-4`) pedido pela auditoria.
+
+**Verificação:** build com 27 páginas; `check_site.py` consistente, com 3 avisos (2 da `master` local do app, 1 do TopoWalk, já em
+`TOPO-TAG-4-6-3-01`); `test:landing` 64, `test:convite` 175, `test:css` 21, unittest 52; contrato byte a byte e html-validate verdes.
+`lychee` não rodou (o CI cobre).
+
+**Auditoria:** `site-ux` sem bloqueio (contraste de 6,52:1 ou mais; os cartões não parecem vazios); `site-qa` sem bloqueio, com os dois
+comentários corrigidos; `site-seo-perf`: Lighthouse 100/100/100/100 em `/lottoexpert.html`, LCP 1,65 s, 219237 bytes de 242117.
+
+**Residuais, para decisão do usuário:**
+- destaque discreto do Anual sem o valor grande: o `site-ux` recomenda manter como está;
+- a nota "18" e as tabelas ficam sob o h3 "Vitalício" na navegação por headings (baixa; corrigir exigiria heading com texto novo).
+  Registrado em `achados-novos.md`.
+
+**Por que `blocked`:** restam só passos do usuário: o roteiro "Só no navegador", o `/release` do WP-44 e a 2.09.00 em produção na Play,
+tudo antes de mesclar. Push e PR ainda não autorizados.

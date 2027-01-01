@@ -76,6 +76,7 @@ SEQUENCIA = [
 BLOQUEIOS = [
     ("WP-44", "usuário: roteiro do navegador e `/release` (PR #101 já em `develop`)", "2027-01-01"),
     ("WP-46", "usuário: roteiro do navegador, merge do PR e `/release` junto do WP-44", "2027-01-01"),
+    ("WP-45", "usuário: roteiro do navegador, `/release` do WP-44 e LottoExpert 2.09.00 em produção na Play, antes de mesclar", "2027-01-01"),
 ]
 
 wps = []
