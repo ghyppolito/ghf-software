@@ -43,7 +43,7 @@ LottoExpert Premium is offered in three plans, processed via **Google Play Billi
 | Plan | Billing |
 |---|---|
 | Monthly | Automatic monthly renewal |
-| Annual | Automatic annual renewal, with 3 days free trial for new subscribers |
+| Annual | Automatic annual renewal, with a 3-day free trial for new subscribers |
 | Lifetime | One-time payment, no renewal |
 
 - The price of each plan is the one displayed on Google Play at the time of purchase.

@@ -2,7 +2,7 @@
 id: WP-46
 titulo: Política e termos do LottoExpert no site são os da 2.09.01
 area: legal
-status: doing
+status: blocked
 depende_de: []
 adr: [ADR-001, ADR-004, ADR-007, ADR-010]
 spec: ""
@@ -124,3 +124,19 @@ deixar no en uma frase da 2.09.00 que o `check_site.py` não acusa; (c) sair da 
 publicação: vai pelo WP-45. (1) URL contratual: muda o conteúdo de duas páginas, não o caminho. (2) Fonte única: o pt sai
 do commit do app pelo script (ADR-004). (3) Nenhuma marcação nova. (4) O deploy não muda. (5) pt e en no mesmo PR. (6) Sem
 rastreador novo.
+
+## Execução (2027-01-01)
+
+**Autorização do usuário.** O agente propôs: este WP entre o WP-44 e o WP-45; o WP-45 passa para a 2.09.01; push das duas
+branches e dois PRs para `develop`; texto legal no ar antes da 2.09.01 na Play. Resposta literal: "pode montar a versao
+completa vou subir a versao atualizada agora".
+
+**Verificação:** build, `check_site.py` (4 avisos: 2 da `master` local do app, 2 de tag em `apps.ts`), `test:css`,
+`test:landing`, `test:convite`, unittest, contrato byte a byte, html-validate e `sync_legal --check --ref v2.09.01`
+verdes. `lychee` não rodou (o CI cobre).
+
+**Auditoria:** `site-qa` sem bloqueio, en fiel ao pt em todas as frases mudadas; corrigido "with a 3-day free trial" na
+tabela da §4. `site-seo-perf` sem achados, Lighthouse mobile 100 nas quatro categorias nas 4 páginas. Dois achados no texto
+do app foram para `achados-novos.md`.
+
+**Por que `blocked`:** restam só passos do usuário: o roteiro "Só no navegador", o merge e o `/release`.
