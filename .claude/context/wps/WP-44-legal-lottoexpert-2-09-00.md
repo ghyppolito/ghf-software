@@ -2,7 +2,7 @@
 id: WP-44
 titulo: Política e termos do LottoExpert no site são os da 2.09.00
 area: legal
-status: doing
+status: blocked
 depende_de: []
 adr: [ADR-001, ADR-004, ADR-007, ADR-010]
 spec: ""

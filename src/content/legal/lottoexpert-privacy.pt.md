@@ -1,10 +1,10 @@
 ---
-lastUpdated: "2026-12-31"
-origemCommit: "13801c8d49edca84f89457d787146aa54efbd6ea"
+lastUpdated: "2027-01-01"
+origemCommit: "3a499cb63d882fcd8593b733a049c7fd43ec0920"
 ---
 # Política de Privacidade — LottoExpert
 
-**Última atualização:** 31 de Dezembro de 2026
+**Última atualização:** 1 de Janeiro de 2027
 
 Esta Política de Privacidade descreve como o aplicativo **LottoExpert** coleta, usa e protege suas informações. Nosso compromisso fundamental é com a **privacidade** e a segurança dos dados dos usuários.
 
@@ -16,7 +16,7 @@ O LottoExpert é desenvolvido e mantido pela **GHF Software**, responsável pelo
 
 O LottoExpert é um aplicativo **Privacy-First**. Todo processamento de dados — geração de jogos, análise estatística, conferência de bilhetes, cálculo de desempenho financeiro e armazenamento do histórico — ocorre **exclusivamente no seu dispositivo**. Nenhuma informação pessoal, estratégia de aposta ou jogo criado por você é enviada aos servidores do desenvolvedor para o funcionamento do app.
 
-As exceções, todas descritas em detalhe adiante, são: as **métricas de uso pseudônimas** do serviço de análise, que podem ser desativadas dentro do app (Seção 4.7); os **relatórios técnicos de falha** (Seção 4.6); o **backup opcional no seu próprio Google Drive**, que só funciona mediante autorização explícita e ao qual o desenvolvedor não tem acesso (Seção 4.9); e os dados de um **bolão que você decide compartilhar por link de convite**, que chegam à página do convite hospedada pelo desenvolvedor quando o link é aberto no navegador (Seção 4.8).
+As exceções, todas descritas em detalhe adiante, são: as **métricas de uso pseudônimas** do serviço de análise, que podem ser desativadas dentro do app (Seção 4.7); os **relatórios técnicos de falha** (Seção 4.6); o **backup opcional no seu próprio Google Drive**, que só funciona mediante autorização explícita e ao qual o desenvolvedor não tem acesso (Seção 4.9); os dados de um **bolão que você decide compartilhar por link de convite**, que chegam à página do convite hospedada pelo desenvolvedor quando o link é aberto no navegador (Seção 4.8); e as **notificações de assinatura e de compra** que a Google Play envia ao servidor do desenvolvedor quando você assina, compra, cancela, é reembolsado ou contesta uma cobrança. Nessas notificações, o seu aparelho não participa e o aplicativo não envia nada (Seção 4.10).
 
 Para obter os resultados oficiais dos sorteios, o app comunica com servidores próprios do desenvolvedor hospedados no Google Cloud Platform (GCP) — descritos na Seção 4.1. Essas requisições não contêm dados pessoais nem dados dos seus jogos; como em qualquer conexão à internet, o endereço IP do aparelho e metadados técnicos da conexão chegam à infraestrutura que atende a requisição.
 
@@ -81,7 +81,7 @@ Para o funcionamento do app, comunicamos com os seguintes serviços externos:
 ### 4.3 Google Play Billing
 
 - **Finalidade:** Processar compras e assinaturas in-app para desbloqueio de recursos Premium. O app oferece três modalidades: assinatura mensal, assinatura anual e compra única vitalícia.
-- **Dados tratados pelo Google:** Dados de pagamento e histórico de compras gerenciados exclusivamente pelo Google Play. O LottoExpert recebe apenas a confirmação criptografada da transação para liberar os recursos Premium — sem acesso a dados de cartão, métodos de pagamento ou informações financeiras do usuário.
+- **Dados tratados pelo Google:** Dados de pagamento e histórico de compras gerenciados exclusivamente pelo Google Play. O LottoExpert recebe a confirmação criptografada da transação para liberar os recursos Premium e os dados descritos nas Seções 4.7 e 4.10 — sem acesso a dados de cartão, métodos de pagamento ou informações financeiras do usuário.
 - **Notificações de status da assinatura:** O Google Play envia à infraestrutura do desenvolvedor avisos automáticos sobre mudanças de estado da assinatura ou da compra. Esse fluxo é descrito na Seção 4.10.
 - **Política do Google:** Sujeita aos [Termos de Serviço do Google Play](https://play.google.com/about/play-terms/).
 
@@ -141,13 +141,13 @@ Para o funcionamento do app, comunicamos com os seguintes serviços externos:
 - **Como revogar e excluir:** O usuário pode revogar o acesso do app ao Drive a qualquer momento em [myaccount.google.com/connections](https://myaccount.google.com/connections) (Segurança → Acesso de terceiros). Os dados do backup podem ser excluídos gerenciando os dados de aplicativos ocultos nas configurações do Google Drive. Desinstalar o aplicativo **não** apaga o backup: ele permanece na sua conta Google, justamente para permitir a restauração num novo aparelho ou após reinstalar o app.
 - **Política do Google:** Sujeita à [Política de Privacidade do Google](https://policies.google.com/privacy) e aos [Termos de Serviço do Google Drive](https://www.google.com/drive/terms-of-service/).
 
-### 4.10 Notificações de Assinatura do Google Play (RTDN)
+### 4.10 Notificações de Assinatura e de Compra da Google Play (RTDN)
 
-- **Finalidade:** Medir, de forma agregada, a duração média e a taxa de cancelamento das assinaturas Premium, para orientar decisões de produto e de preço.
-- **Funcionamento:** Quando o estado de uma assinatura ou compra muda (compra, renovação, cancelamento, período de carência, suspensão, expiração), o Google Play envia uma notificação automática a um serviço do desenvolvedor hospedado no Google Cloud Platform. **Esse fluxo ocorre entre o Google Play e o servidor: o aplicativo instalado no seu aparelho não participa e não envia nada.**
-- **Dados recebidos:** O identificador do aplicativo, o plano, o tipo de evento, o momento em que ocorreu e o identificador da compra gerado pelo Google. **Não são recebidos nome, e-mail nem dados de pagamento.**
-- **Armazenamento:** A notificação original, com o identificador da compra, fica na fila de mensagens do Google Cloud (Pub/Sub) por até cerca de 24 horas. No registro técnico (log), o identificador da compra é substituído por um **código (hash)** que não permite recuperar o original. Os registros ficam no Google Cloud Logging pelo prazo padrão, hoje de 30 dias, e depois são descartados. Não há banco de dados, cruzamento com dados do aplicativo nem ação automatizada sobre a conta do usuário.
-- **Base legal (LGPD):** Legítimo interesse do desenvolvedor (Art. 7º, IX) para gestão e sustentabilidade do serviço, com dados pseudonimizados.
+- **Finalidade:** Medir, de forma agregada, a duração média e a taxa de cancelamento das assinaturas Premium, a quantidade de compras únicas (plano Vitalício) e a de compras anuladas, reembolsadas ou contestadas, para orientar decisões de produto e de preço.
+- **Funcionamento:** A Google Play envia uma notificação automática a um serviço do desenvolvedor hospedado no Google Cloud Platform quando o estado de uma assinatura muda (compra, renovação, cancelamento, período de carência, suspensão, expiração), quando uma compra única é feita ou cancelada, quando uma compra é anulada ou reembolsada e quando uma cobrança é contestada (chargeback). **Esse fluxo ocorre entre a Google Play e o servidor: o aplicativo instalado no seu aparelho não participa e não envia nada.**
+- **Dados recebidos:** O identificador do aplicativo, a categoria da notificação (assinatura, compra única, compra anulada, contestação de cobrança ou teste), o tipo de evento e o seu código, o momento em que ocorreu, a versão do formato, o identificador da compra gerado pela Google e, quando informado, o produto comprado (o plano). Nas compras anuladas, também o tipo de reembolso, o tipo de produto e o número do pedido na Google Play. Nas contestações de cobrança, em vez do identificador da compra e do produto, o número do pedido, o motivo e um código do pedido de reembolso. **Não são recebidos nome, e-mail nem dados de pagamento.**
+- **Armazenamento:** A notificação original, com o identificador da compra e, nas compras anuladas e nas contestações, o número do pedido, fica na fila de mensagens do Google Cloud (Pub/Sub) por até cerca de 24 horas. No registro técnico (log), o identificador da compra é substituído por um **código (hash)** que não permite recuperar o original, e o número do pedido não é gravado. De uma contestação de cobrança ou de uma notificação de tipo desconhecido, o registro guarda o identificador do aplicativo, o momento e os nomes dos campos recebidos, sem o conteúdo dos demais campos. Os registros ficam no Google Cloud Logging pelo prazo padrão, hoje de 30 dias, e depois são descartados. Não há banco de dados, cruzamento com dados do aplicativo nem ação automatizada sobre a conta do usuário.
+- **Base legal (LGPD):** Legítimo interesse do desenvolvedor (Art. 7º, IX) para gestão e sustentabilidade do serviço, com o identificador da compra pseudonimizado nos registros.
 - **Política do Google:** Sujeita à [Política de Privacidade do Google](https://policies.google.com/privacy) e aos [Termos de Serviço do Google Play](https://play.google.com/about/play-terms/).
 
 ---
@@ -186,7 +186,7 @@ O LottoExpert é destinado a usuários **maiores de 18 anos**, dada a natureza d
 - As requisições à infraestrutura do desenvolvedor (GCP) são autenticadas via Firebase App Check e transmitidas exclusivamente via HTTPS.
 - O bucket de dados no GCP possui acesso público bloqueado — somente o serviço de sincronização do desenvolvedor pode gravar, e somente o serviço de leitura autenticado por App Check pode servir dados ao app.
 - Utilizamos Firebase Analytics exclusivamente com eventos pseudônimos e agregados para fins de melhoria do produto, sem coleta de Advertising ID e sem identificadores pessoais (ver seção 4.7), com opção de desativação dentro do app.
-- As notificações de assinatura recebidas do Google Play (Seção 4.10) têm o identificador da compra convertido em hash antes do registro em log, com retenção padrão de 30 dias; a mensagem original fica na fila por até cerca de 24 horas.
+- As notificações de assinatura e de compra recebidas da Google Play (Seção 4.10) têm o identificador da compra convertido em hash antes do registro em log, com retenção padrão de 30 dias; a mensagem original fica na fila por até cerca de 24 horas.
 - O backup opcional no Google Drive (Seção 4.9) trafega via HTTPS diretamente entre o dispositivo do usuário e a sua própria conta Google, utilizando o escopo restrito `drive.appdata`, sem intermediação nem acesso do desenvolvedor.
 - Não utilizamos SDKs de publicidade ou rastreadores de comportamento para fins comerciais.
 
@@ -207,7 +207,7 @@ O LottoExpert respeita integralmente a **Lei nº 13.709/2018 (LGPD)**. Esta seç
 | Página do convite de bolão (dados do link aberto no navegador) | Legítimo interesse — exibir o convite a quem recebeu o link — Art. 7º, IX |
 | Firebase Analytics (uso agregado do app) | Legítimo interesse — melhoria do produto e otimização de campanhas próprias — Art. 7º, IX |
 | Firebase Remote Config (preços de apostas e parâmetros do app) | Legítimo interesse — Art. 7º, IX |
-| Notificações de assinatura do Google Play — RTDN (Seção 4.10) | Legítimo interesse — gestão e sustentabilidade do serviço, com dados pseudonimizados — Art. 7º, IX |
+| Notificações de assinatura e de compra da Google Play — RTDN (Seção 4.10) | Legítimo interesse — gestão e sustentabilidade do serviço, com dados pseudonimizados — Art. 7º, IX |
 | Backup no Google Drive do usuário (Premium, opcional) | Consentimento — Art. 7º, I (autorização OAuth explícita, revogável a qualquer momento) |
 | Dados locais (jogos, bolões, preferências) | Execução de contrato / consentimento implícito pelo uso — Art. 7º, V |
 
