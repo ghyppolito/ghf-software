@@ -140,3 +140,7 @@ tabela da §4. `site-seo-perf` sem achados, Lighthouse mobile 100 nas quatro cat
 do app foram para `achados-novos.md`.
 
 **Por que `blocked`:** restam só passos do usuário: o roteiro "Só no navegador", o merge e o `/release`.
+
+**Publicado em 2027-01-02** (PR #104, `0af8246`). No ar conferido: páginas iguais ao `dist/` do commit, datas novas nas 4
+legais, landing sem preço e `test_convite.mjs --producao` verde. O roteiro "Só no navegador" não foi relatado pelo usuário;
+por isso segue `blocked`.

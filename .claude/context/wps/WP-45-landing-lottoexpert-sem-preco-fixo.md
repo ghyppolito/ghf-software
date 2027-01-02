@@ -143,3 +143,7 @@ para ela; nenhum texto da landing muda, e nenhum contradiz os Termos novos. Onde
 vale 2.09.01. A branch foi rebaseada sobre a do WP-46, então o PR deste WP leva também os Termos e a Política. Push e PR
 autorizados pelo usuário: "pode montar a versao completa vou subir a versao atualizada agora". O merge espera a 2.09.01 em
 produção na Play.
+
+**Publicado em 2027-01-02** (PR #104, `0af8246`). No ar conferido: páginas iguais ao `dist/` do commit, datas novas nas 4
+legais, landing sem preço e `test_convite.mjs --producao` verde. O roteiro "Só no navegador" não foi relatado pelo usuário;
+por isso segue `blocked`.

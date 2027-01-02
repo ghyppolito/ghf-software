@@ -3,18 +3,15 @@
 > Reescrito do zero a cada sessão por `/handoff` (`site-docs`). Não acumule histórico aqui —
 > histórico é o git, `ESTADO.md` e os ADRs.
 
-**Sessão de 2027-01-01.** Branch `feat/wp-45-landing-lottoexpert-preco`: empilhada sobre `feat/wp-46-legal-lottoexpert-2-09-01`; um PR para cada, os dois para `develop`. WP-44 mesclado em `develop` pelo PR #101 (`181c326`).
+**Sessão de 2027-01-02.** LottoExpert 2.09.01 publicado no site pelo PR #104 (`0af8246`): WP-44, WP-45 e WP-46.
 
 ## 1. Onde parei
 
-WP-46 (política e termos da 2.09.01) e WP-45 (landing sem preço fixo, versão 2.09.01) prontos; `blocked` só por passos do usuário. Verificação e auditoria verdes, sem `lychee` local.
-WP-44 em `develop` (PR #101), `blocked`: faltam o relato do navegador e o `/release`.
-O PR do WP-45 contém o do WP-46: é a versão completa. Ordem na seção 4.
+Política, termos e landing do LottoExpert no ar, conferidos contra `dist/`; convite do bolão verde em produção. Os três WPs seguem `blocked` só pelo relato do roteiro do navegador (seção 3). Este registro está em `chore/publicacao-2027-01-02`.
 
 ## 2. Quebrado ou pela metade agora
 
 - Nada quebrado no site. Rollback: `gh workflow run deploy.yml --ref pre-modernizacao` (run de ensaio 47480390216).
-- **O site no ar está atrás do app:** os termos e a política do LottoExpert ainda são os de 24 de novembro, e a política não cita o RTDN, que já recebe eventos reais. Fecha com o `/release` do WP-44 e do WP-46.
 - **`sync_legal.py` sem `--ref` engana no LottoExpert:** a `master` local do app está atrasada. Usar `--ref v2.09.01`, nunca `--forca` (`SYNC-LEGAL-REF-LOCAL-01`).
 - **Roteiro B do WP-39 incompleto.** O WP segue `done` porque o roteiro B não segura o `done`. Faltam o link aberto sem o app, o link no PC e o passo 8 (instalação nova com `pm get-app-links`).
 - **Resíduos do WP-43 não decididos:** os 4 baixos de copy, o "Perfil 2D" (R4; a D50 manteve) e os aceitos visuais do ux.
@@ -44,9 +41,10 @@ O PR do WP-45 contém o do WP-46: é a versão completa. Ordem na seção 4.
 ## 4. Próxima ação
 
 **Do usuário, nesta ordem:**
-1. Roteiro do navegador do WP-46 e do WP-45 (seção 3) e reportar.
-2. Com a 2.09.01 em produção na Play: mesclar o PR do WP-45, que leva tudo, e `/release`. Se a Play demorar, mesclar só o PR do WP-46 e fazer o `/release` antes.
-3. Só então trocar o preço na loja, com a maioria na 2.09.01 e `LOTTO-TERMOS-RENOVACAO-PRECO-01` decidido.
+1. Roteiro do navegador do WP-46 e do WP-45 (seção 3), agora em https://ghfsoftware.com, e reportar. Com o relato, os três WPs viram `done`.
+2. Confirmar a 2.09.01 em produção na Play: a Home já mostra a data dela.
+3. Decidir `LOTTO-TERMOS-RENOVACAO-PRECO-01` no repositório do app; se o texto mudar, `/legal lottoexpert` pela tag nova.
+4. Só então trocar o preço na loja, com a maioria na 2.09.01.
 
 Quando puder: fechar o roteiro B do WP-39 e responder os itens "sem resposta" da seção 2.
 
@@ -56,6 +54,5 @@ Nenhuma. A D51 está em `decisoes.md`.
 
 ## 6. Esperando publicação
 
-- **WP-44:** em `develop` (PR #101, `181c326`), não em `master`.
-- **WP-46 e WP-45:** em PR para `develop`.
-- **Texto legal:** só o LottoExpert foi conferido hoje, contra a `v2.09.01`. Os outros apps foram conferidos em 2026-12-12 ("nada a fazer"). O risco da T-104 do TopoWalk continua: se o app publicar a política nova, rodar `/legal topowalk`.
+- Nenhum WP: `develop` e `master` têm o mesmo conteúdo do site.
+- **Texto legal:** conferido em 2027-01-02, "nada a fazer" nos quatro apps (LottoExpert contra a `v2.09.01`). O risco da T-104 do TopoWalk continua: se o app publicar a política nova, rodar `/legal topowalk`.
