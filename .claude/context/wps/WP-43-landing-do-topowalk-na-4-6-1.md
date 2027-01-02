@@ -2,7 +2,7 @@
 id: WP-43
 titulo: A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção
 area: landing
-status: doing
+status: done
 depende_de: []
 adr: [ADR-007]
 spec: ""
@@ -230,5 +230,16 @@ laudo com identidade fictícia (GHF Software, "Eng. Agrimensor", "CREA-SP 000000
 **Pré-condição de publicação.** Aguarda o usuário confirmar a 4.6.1 a 100% na produção da Play. A
 confirmação fica registrada aqui antes do `/release`.
 
-**Status: `doing`.** Não fecha: `visual: true` sem relato do usuário e a pré-condição de publicação
-ainda não confirmada.
+**Pré-condição confirmada (2026-12-12).** O usuário confirmou a 4.6.1 a 100% na produção da Play.
+
+**Relato do navegador (2026-12-12).** O usuário relatou "navegador ok" para o checklist "Só no
+navegador" (360/768/1280, FAQ "Camadas importadas", capturas nos dois temas, card da Home com
+"Atualizado:", en sem trecho em pt), em `dist/` de `ba03674`. Os 4 baixos de copy, o "Perfil 2D" (R4)
+e os aceitos visuais do ux seguem como estão; o usuário não pediu mudança.
+
+**Publicado em 2026-12-12** (PR #99 → `master`, merge `63178db` do usuário; run `Deploy`
+48934890196 verde). Conferido no ar: `/`, `/en/`, `/topowalk.html`, `/en/topowalk.html`, legais e
+`assetlinks.json` com 200; "Perímetro do Polígono" em `/topowalk.html`; card da Home com
+"9 de dez. de 2026"; `node tools/test_convite.mjs --producao` "tudo igual a dist/".
+
+**Status: `done`.**

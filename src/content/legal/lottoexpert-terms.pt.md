@@ -1,10 +1,10 @@
 ---
-lastUpdated: "2026-11-24"
-origemCommit: "9f5b67fe6a2d928d3f16d281776d9a278b30c12f"
+lastUpdated: "2027-01-01"
+origemCommit: "3a499cb63d882fcd8593b733a049c7fd43ec0920"
 ---
 # Termos de Uso — LottoExpert
 
-**Última atualização:** 24 de Novembro de 2026
+**Última atualização:** 1 de Janeiro de 2027
 
 Bem-vindo ao **LottoExpert**. Ao baixar, instalar ou utilizar o aplicativo, você concorda com os termos abaixo. Se não concordar, não utilize o aplicativo.
 
@@ -12,7 +12,7 @@ Bem-vindo ao **LottoExpert**. Ao baixar, instalar ou utilizar o aplicativo, voc�
 
 ## 1. Sobre o Serviço
 
-O LottoExpert é um aplicativo de **análise estatística e matemática** para loterias brasileiras. Ele oferece geração de fechamentos e desdobramentos com garantia matemática, filtros matemáticos, backtesting histórico, conferência de bilhetes (manual e, para assinantes Premium, automática), estatísticas de frequência/atraso, acompanhamento financeiro dos próprios jogos ("Meu desempenho"), registro do mesmo jogo em vários concursos seguidos (Teimosinha) e organização de bolões entre participantes, com prestação de contas da divisão do prêmio.
+O LottoExpert é um aplicativo de **análise estatística e matemática** para loterias brasileiras. Ele oferece geração de fechamentos e desdobramentos com garantia matemática, filtros matemáticos, backtesting histórico, conferência de bilhetes (manual e automática; para assinantes Premium, também com resumo por notificação), estatísticas de frequência/atraso, acompanhamento financeiro dos próprios jogos ("Meu desempenho"), registro do mesmo jogo em vários concursos seguidos (Teimosinha) e organização de bolões entre participantes, com prestação de contas da divisão do prêmio.
 
 O aplicativo é desenvolvido e mantido pela **GHF Software** ("desenvolvedor", "nós").
 
@@ -41,21 +41,23 @@ O aplicativo é desenvolvido e mantido pela **GHF Software** ("desenvolvedor", "
 
 O LottoExpert Premium é oferecido em três planos, processados via **Google Play Billing**:
 
-| Plano | Valor | Cobrança |
-|---|---|---|
-| Mensal | R$ 7,90/mês | Renovação automática mensal |
-| Anual | R$ 34,90/ano | Renovação automática anual, com 3 dias de teste grátis para novos assinantes |
-| Vitalício | R$ 69,90 | Pagamento único, sem renovação |
+| Plano | Cobrança |
+|---|---|
+| Mensal | Renovação automática mensal |
+| Anual | Renovação automática anual, com 3 dias de teste grátis para novos assinantes |
+| Vitalício | Pagamento único, sem renovação |
 
-- Os valores são cobrados pela sua conta do Google Play no momento da confirmação da compra.
-- Novos assinantes do plano Anual têm **3 dias de teste grátis**. Ao fim do teste, se não for cancelado, a assinatura passa a custar R$ 34,90/ano automaticamente.
+- O preço de cada plano é o exibido na Google Play no momento da compra.
+- O valor é cobrado na sua conta da Google Play no momento da confirmação da compra; no plano Anual com teste grátis, ao fim do teste.
+- Novos assinantes do plano Anual têm **3 dias de teste grátis**. Ao fim do teste, se não for cancelado, a assinatura é cobrada automaticamente pelo preço anual exibido na Google Play no momento da contratação.
 - Os planos Mensal e Anual são **renovados automaticamente** ao fim de cada período até que você cancele.
 - O plano Vitalício é uma **compra única** e não tem renovação nem cobrança recorrente.
 - Você pode **cancelar a qualquer momento** em Google Play › Assinaturas. Para não ser cobrado pelo plano Anual, cancele antes do fim do período de teste grátis.
 - O cancelamento encerra a renovação futura, mas **mantém o acesso Premium** até o fim do período já pago.
 - **Reembolsos** seguem exclusivamente a política do Google Play — o desenvolvedor não processa reembolsos diretamente.
 - O acesso Premium é confirmado periodicamente junto ao Google Play. Se o aplicativo ficar **mais de 14 dias** sem conseguir confirmar a assinatura ou a compra (por exemplo, sem conexão), os recursos Premium são suspensos até a próxima confirmação bem-sucedida, que os restabelece automaticamente — nenhuma compra válida é perdida.
-- Os preços exibidos no app (incluindo estimativas de custo de apostas) podem ser atualizados remotamente sem necessidade de nova versão do aplicativo (ver Política de Privacidade, Seção 4.4).
+- O preço dos planos Premium é definido na Google Play e pode mudar sem necessidade de nova versão do aplicativo. Se o app mostrar um valor diferente, vale o exibido na Google Play no momento da compra.
+- As estimativas de custo das apostas exibidas no app podem ser atualizadas remotamente, sem necessidade de nova versão do aplicativo (ver Política de Privacidade, Seção 4.4).
 
 ---
 

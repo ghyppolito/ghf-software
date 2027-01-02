@@ -824,18 +824,6 @@
     ]
   },
   {
-    "nome": "niveis.periodo só no pt",
-    "mudancas": [
-      {
-        "em": "en.planos.niveis.1.periodo",
-        "apaga": true
-      }
-    ],
-    "erros": [
-      "[en] não é espelho de [pt]: blocos, contagens, imagens ou etiquetas pro diferem"
-    ]
-  },
-  {
     "nome": "principais divergente, mesma contagem",
     "mudancas": [
       {
@@ -1082,7 +1070,6 @@
         "em": "en.planos.niveis.2",
         "valor": {
           "nome": "x",
-          "preco": "1",
           "descricao": "y"
         }
       }

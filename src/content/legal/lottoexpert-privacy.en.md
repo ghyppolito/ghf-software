@@ -1,9 +1,9 @@
 ---
-lastUpdated: "2026-11-24"
+lastUpdated: "2027-01-01"
 ---
 # Privacy Policy — LottoExpert
 
-**Last updated:** November 24, 2026
+**Last updated:** January 1, 2027
 
 This Privacy Policy describes how the **LottoExpert** application collects, uses, and protects your information. Our fundamental commitment is to **privacy** and data security.
 
@@ -15,7 +15,7 @@ LottoExpert is developed and maintained by **GHF Software**, responsible for the
 
 LottoExpert is a **Privacy-First** application. All data processing—game generation, statistical analysis, ticket checking, financial performance calculation, and history storage—occurs **exclusively on your device**. No personal information, betting strategy, or ticket created by you is sent to the developer's servers for the app to work.
 
-The exceptions, all described in detail below, are: the **pseudonymous usage metrics** from the analytics service, which can be disabled within the app (Section 4.7); the **technical failure reports** (Section 4.6); the **optional backup on your own Google Drive**, which only functions upon explicit authorization and to which the developer has no access (Section 4.9); and the data of a **sweepstake you choose to share by invite link**, which reaches the invite page hosted by the developer when the link is opened in a browser (Section 4.8).
+The exceptions, all described in detail below, are: the **pseudonymous usage metrics** from the analytics service, which can be disabled within the app (Section 4.7); the **technical failure reports** (Section 4.6); the **optional backup on your own Google Drive**, which only functions upon explicit authorization and to which the developer has no access (Section 4.9); the data of a **sweepstake you choose to share by invite link**, which reaches the invite page hosted by the developer when the link is opened in a browser (Section 4.8); and the **subscription and purchase notifications** that Google Play sends to the developer's server when you subscribe, purchase, cancel, are refunded, or dispute a charge. In these notifications, your device does not participate and the application does not send anything (Section 4.10).
 
 To retrieve official draw results, the app communicates with the developer's own servers hosted on Google Cloud Platform (GCP)—described in Section 4.1. These requests do not contain personal data or data from your games; as with any internet connection, the device's IP address and technical connection metadata reach the infrastructure that serves the request.
 
@@ -80,7 +80,8 @@ For the app to function, we communicate with the following external services:
 ### 4.3 Google Play Billing
 
 - **Purpose:** Process in-app purchases and subscriptions to unlock Premium features. The app offers three options: monthly subscription, annual subscription, and one-time lifetime purchase.
-- **Data processed by Google:** Payment details and purchase history are managed entirely by Google Play. LottoExpert only receives encrypted confirmation to unlock Premium features—without access to card details, payment methods, or user financial information.
+- **Data processed by Google:** Payment details and purchase history are managed entirely by Google Play. LottoExpert receives the encrypted confirmation of the transaction, to unlock Premium features, and the data described in Sections 4.7 and 4.10—without access to card details, payment methods, or user financial information.
+- **Subscription status notifications:** Google Play sends the developer's infrastructure automatic notices about changes in the status of the subscription or purchase. This flow is described in Section 4.10.
 - **Google Policy:** Subject to the [Google Play Terms of Service](https://play.google.com/about/play-terms/).
 
 ### 4.4 Firebase Remote Config (Google)
@@ -139,6 +140,15 @@ For the app to function, we communicate with the following external services:
 - **How to Revoke and Delete:** The user can revoke the app's access to Drive at any time at [myaccount.google.com/connections](https://myaccount.google.com/connections) (Security → Third-party access). Backup data can be deleted by managing hidden application data in Google Drive settings. Uninstalling the application does **not** delete the backup: it remains in your Google account, precisely to allow restoring on a new device or after reinstalling the app.
 - **Google Policy:** Subject to the [Google Privacy Policy](https://policies.google.com/privacy) and the [Google Drive Terms of Service](https://www.google.com/drive/terms-of-service/).
 
+### 4.10 Google Play Subscription and Purchase Notifications (RTDN)
+
+- **Purpose:** Measure, in aggregate form, the average duration and the cancellation rate of Premium subscriptions, the number of one-time purchases (Lifetime plan), and the number of voided, refunded, or disputed purchases, to guide product and pricing decisions.
+- **Operation:** Google Play sends an automatic notification to a developer service hosted on Google Cloud Platform when the status of a subscription changes (purchase, renewal, cancellation, grace period, suspension, expiration), when a one-time purchase is made or canceled, when a purchase is voided or refunded, and when a charge is disputed (chargeback). **This flow occurs between Google Play and the server: the application installed on your device does not participate and does not send anything.**
+- **Data received:** The app identifier, the notification category (subscription, one-time purchase, voided purchase, charge dispute, or test), the event type and its code, the time at which it occurred, the format version, the purchase identifier generated by Google, and, when provided, the product purchased (the plan). For voided purchases, also the refund type, the product type, and the Google Play order number. For charge disputes, instead of the purchase identifier and the product, the order number, the reason, and a code for the refund request. **No name, email, or payment data is received.**
+- **Storage:** The original notification, with the purchase identifier and, for voided purchases and disputes, the order number, remains in the Google Cloud message queue (Pub/Sub) for up to about 24 hours. In the technical record (log), the purchase identifier is replaced by a **code (hash)** that does not allow the original to be recovered, and the order number is not recorded. For a charge dispute or a notification of an unknown type, the record keeps the app identifier, the time, and the names of the fields received, without the content of the other fields. The records remain in Google Cloud Logging for the default period, currently 30 days, and are then discarded. There is no database, no cross-referencing with app data, and no automated action on the user's account.
+- **Legal basis (LGPD):** Developer's legitimate interest (Art. 7, IX) for the management and sustainability of the service, with the purchase identifier pseudonymized in the records.
+- **Google Policy:** Subject to the [Google Privacy Policy](https://policies.google.com/privacy) and the [Google Play Terms of Service](https://play.google.com/about/play-terms/).
+
 ---
 
 ## 5. Requested Permissions
@@ -175,6 +185,7 @@ LottoExpert is intended for users **over 18 years of age**, given the nature of 
 - Requests to the developer's infrastructure (GCP) are authenticated via Firebase App Check and transmitted exclusively via HTTPS.
 - The GCP data bucket has public access blocked—only the developer's sync service can write, and only the read service authenticated by App Check can serve data to the app.
 - We use Firebase Analytics exclusively with pseudonymous and aggregate events for product improvement purposes, without collecting the Advertising ID and without personal identifiers (see Section 4.7), with an opt-out setting inside the app.
+- Subscription and purchase notifications received from Google Play (Section 4.10) have the purchase identifier converted into a hash before being logged, with a default retention of 30 days; the original message remains in the queue for up to about 24 hours.
 - The optional backup on Google Drive (Section 4.9) travels via HTTPS directly between the user's device and their own Google account, using the restricted `drive.appdata` scope, without developer intervention or access.
 - We do not use advertising SDKs or behavior trackers for commercial purposes.
 
@@ -195,6 +206,7 @@ LottoExpert fully complies with the Brazilian **General Data Protection Law (Law
 | Sweepstake invite page (data from the link opened in a browser) | Legitimate interest — displaying the invite to whoever received the link — Art. 7, IX |
 | Firebase Analytics (aggregate app usage) | Legitimate interest — product improvement and self-campaign optimization — Art. 7, IX |
 | Firebase Remote Config (bet prices and app parameters) | Legitimate interest — Art. 7, IX |
+| Google Play subscription and purchase notifications — RTDN (Section 4.10) | Legitimate interest — management and sustainability of the service, with pseudonymized data — Art. 7, IX |
 | User backup on Google Drive (Premium, optional) | Consent — Art. 7, I (explicit OAuth authorization, revocable at any time) |
 | Local data (games, sweepstakes, preferences) | Contract execution / implied consent by usage — Art. 7, V |
 

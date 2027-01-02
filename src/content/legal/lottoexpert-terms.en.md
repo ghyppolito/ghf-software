@@ -1,9 +1,9 @@
 ---
-lastUpdated: "2026-11-24"
+lastUpdated: "2027-01-01"
 ---
 # Terms of Use — LottoExpert
 
-**Last updated:** November 24, 2026
+**Last updated:** January 1, 2027
 
 Welcome to **LottoExpert**. By downloading, installing, or using the application, you agree to the terms below. If you do not agree, do not use the application.
 
@@ -11,7 +11,7 @@ Welcome to **LottoExpert**. By downloading, installing, or using the application
 
 ## 1. About the Service
 
-LottoExpert is a **statistical and mathematical analysis** application for Brazilian lotteries. It offers wheeling (closings and reductions) with mathematical guarantee, mathematical filters, historical backtesting, ticket checking (manual and, for Premium subscribers, automatic), frequency/delay statistics, financial tracking of user games ("My Performance"), registration of the same game across several consecutive draws ("Teimosinha"), and sweepstakes organization among participants, with a settlement statement of the prize division.
+LottoExpert is a **statistical and mathematical analysis** application for Brazilian lotteries. It offers wheeling (closings and reductions) with mathematical guarantee, mathematical filters, historical backtesting, ticket checking (manual and automatic; for Premium subscribers, also with a summary by notification), frequency/delay statistics, financial tracking of user games ("My Performance"), registration of the same game across several consecutive draws ("Teimosinha"), and sweepstakes organization among participants, with a settlement statement of the prize division.
 
 The application is developed and maintained by **GHF Software** ("developer", "we", "us").
 
@@ -40,21 +40,23 @@ The application is developed and maintained by **GHF Software** ("developer", "w
 
 LottoExpert Premium is offered in three plans, processed via **Google Play Billing**:
 
-| Plan | Price | Billing |
-|---|---|---|
-| Monthly | R$ 7.90/month | Automatic monthly renewal |
-| Annual | R$ 34.90/year | Automatic annual renewal, with 3 days free trial for new subscribers |
-| Lifetime | R$ 69.90 | One-time payment, no renewal |
+| Plan | Billing |
+|---|---|
+| Monthly | Automatic monthly renewal |
+| Annual | Automatic annual renewal, with a 3-day free trial for new subscribers |
+| Lifetime | One-time payment, no renewal |
 
-- Amounts are charged by your Google Play account at the time of purchase confirmation.
-- New subscribers to the Annual plan get a **3-day free trial**. At the end of the trial, if not canceled, the subscription will automatically cost R$ 34.90/year.
+- The price of each plan is the one displayed on Google Play at the time of purchase.
+- The amount is charged to your Google Play account at the time of purchase confirmation; for the Annual plan with a free trial, at the end of the trial.
+- New subscribers to the Annual plan get a **3-day free trial**. At the end of the trial, if not canceled, the subscription is automatically charged at the annual price displayed on Google Play at the time of subscribing.
 - Monthly and Annual plans **automatically renew** at the end of each period until you cancel.
 - The Lifetime plan is a **one-time purchase** and has no recurring billing or renewal.
 - You can **cancel at any time** in Google Play › Subscriptions. To avoid being charged for the Annual plan, cancel before the free trial period ends.
 - Cancellation stops future renewals but **retains Premium access** until the end of the already paid period.
 - **Refunds** strictly follow Google Play's refund policy — the developer does not process refunds directly.
 - Premium access is periodically confirmed with Google Play. If the application goes **more than 14 days** without being able to confirm the subscription or purchase (for example, with no connection), Premium features are suspended until the next successful confirmation, which restores them automatically — no valid purchase is lost.
-- Prices displayed in the app (including bet cost estimations) can be updated remotely without requiring a new app release (see Privacy Policy, Section 4.4).
+- The price of the Premium plans is set on Google Play and may change without requiring a new app release. If the app shows a different amount, the one displayed on Google Play at the time of purchase applies.
+- The bet cost estimates displayed in the app can be updated remotely, without requiring a new app release (see Privacy Policy, Section 4.4).
 
 ---
 
