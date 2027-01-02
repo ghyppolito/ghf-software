@@ -152,3 +152,7 @@ legais.
 
 **Bloqueio (2027-01-01):** só por passos do usuário: confirmar o roteiro "Só no navegador" e pedir o `/release`. O PR #101
 foi mesclado em `develop`. Nenhum trabalho do agente pendente.
+
+**Publicado em 2027-01-02** (PR #104, `0af8246`). No ar conferido: páginas iguais ao `dist/` do commit, datas novas nas 4
+legais, landing sem preço e `test_convite.mjs --producao` verde. O roteiro "Só no navegador" não foi relatado pelo usuário;
+por isso segue `blocked`.

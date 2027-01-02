@@ -91,6 +91,6 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 
 | WP | Bloqueado por | Desde |
 |---|---|---|
-| WP-44 | usuário: roteiro do navegador e `/release` (PR #101 já em `develop`) | 2027-01-01 |
-| WP-46 | usuário: roteiro do navegador, merge do PR e `/release` junto do WP-44 | 2027-01-01 |
-| WP-45 | usuário: roteiro do navegador e LottoExpert 2.09.01 em produção na Play, antes de mesclar o PR (que já inclui o WP-46) | 2027-01-01 |
+| WP-44 | usuário: relatar o roteiro do navegador (publicado em 2027-01-02, PR #104) | 2027-01-02 |
+| WP-45 | usuário: relatar o roteiro do navegador (publicado em 2027-01-02, PR #104) | 2027-01-02 |
+| WP-46 | usuário: relatar o roteiro do navegador (publicado em 2027-01-02, PR #104) | 2027-01-02 |
