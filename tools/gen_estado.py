@@ -34,7 +34,7 @@ SEQUENCIA = [
     ("C · evolução — design, SEO, performance e medição; WP-06 e WP-19 podem rodar a qualquer momento (são sessões do usuário no Claude Design)", [
         ("WP-44", "política e termos do LottoExpert da 2.09.00: RTDN na política, preço de referência nos termos; origem = tag `v2.09.00` com `--ref` explícito, en traduzido. Legal, S, risco alto, visual · `/release` junto do WP-46, pode sair antes da versão na Play"),
         ("WP-46", "política e termos do LottoExpert da 2.09.01: sem valor de plano nos termos, compra e contestação na §4.10 da política; origem = tag `v2.09.01` com `--ref` explícito, en traduzido. Legal, S, risco alto, visual · `/release` junto do WP-44, antes da primeira troca de preço"),
-        ("WP-45", "landing do LottoExpert sem preço fixo (D51 b): vale o preço da Google Play; textos aprovados pelo usuário antes do código. S, visual · `/release` com a 2.09.00 em produção e antes da primeira troca de preço"),
+        ("WP-45", "landing do LottoExpert sem preço fixo (D51 b): vale o preço da Google Play; textos aprovados pelo usuário antes do código. S, visual · `/release` com a 2.09.01 em produção e antes da primeira troca de preço"),
         ("WP-42", "política e termos do LottoExpert da 2.08.00 (D46): origem = tag `v2.08.00` com `--ref` explícito, en traduzido; frases da landing sobre servidores e bolão aprovadas pelo usuário antes do código. Legal, M, risco alto, visual · trava o deploy único (D13); sai de `feat/wp-08-layout-unico`"),
         ("WP-06", "brief de design (`design/BRIEF.md`) e sessão no Claude Design (D4): tokens, nav, footer, hero, card de app, seção de features, página legal; export em `design/handoff/<data>/`. Independe da stack"),
         ("WP-19", "export da rodada 3 entregue e auditado; falta o usuário: checklist de navegador da rodada 3 (visual: true)"),
@@ -76,6 +76,7 @@ SEQUENCIA = [
 BLOQUEIOS = [
     ("WP-44", "usuário: roteiro do navegador e `/release` (PR #101 já em `develop`)", "2027-01-01"),
     ("WP-46", "usuário: roteiro do navegador, merge do PR e `/release` junto do WP-44", "2027-01-01"),
+    ("WP-45", "usuário: roteiro do navegador e LottoExpert 2.09.01 em produção na Play, antes de mesclar o PR (que já inclui o WP-46)", "2027-01-01"),
 ]
 
 wps = []

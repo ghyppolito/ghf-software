@@ -26,7 +26,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 |---|---|---|---|
 | 1 | [WP-44 — Política e termos do LottoExpert no site são os da 2.09.00](wps/WP-44-legal-lottoexpert-2-09-00.md) | `blocked` | política e termos do LottoExpert da 2.09.00: RTDN na política, preço de referência nos termos; origem = tag `v2.09.00` com `--ref` explícito, en traduzido. Legal, S, risco alto, visual · `/release` junto do WP-46, pode sair antes da versão na Play |
 | 2 | [WP-46 — Política e termos do LottoExpert no site são os da 2.09.01](wps/WP-46-lottoexpert-2-09-01.md) | `blocked` | política e termos do LottoExpert da 2.09.01: sem valor de plano nos termos, compra e contestação na §4.10 da política; origem = tag `v2.09.01` com `--ref` explícito, en traduzido. Legal, S, risco alto, visual · `/release` junto do WP-44, antes da primeira troca de preço |
-| 3 | [WP-45 — A landing do LottoExpert não afirma um preço que a Play pode mudar](wps/WP-45-landing-lottoexpert-sem-preco-fixo.md) | `todo` | landing do LottoExpert sem preço fixo (D51 b): vale o preço da Google Play; textos aprovados pelo usuário antes do código. S, visual · `/release` com a 2.09.00 em produção e antes da primeira troca de preço |
+| 3 | [WP-45 — A landing do LottoExpert não afirma um preço que a Play pode mudar](wps/WP-45-landing-lottoexpert-sem-preco-fixo.md) | `blocked` | landing do LottoExpert sem preço fixo (D51 b): vale o preço da Google Play; textos aprovados pelo usuário antes do código. S, visual · `/release` com a 2.09.01 em produção e antes da primeira troca de preço |
 | 4 | [WP-31 — O site tem páginas de conteúdo que trazem busca nova para os apps](wps/WP-31-conteudo-para-seo.md) | `todo` | conteúdo para SEO (D34): 2 páginas do LottoExpert em pt (fechamento da Lotofácil, bolão), rascunho do agente com origem e aprovação do usuário. M, visual · ⏳ depois do deploy único, `/release` próprio |
 | 5 | [WP-16 — A política de privacidade do Pole Position existe no site em pt, en, es, fr, it e de](wps/WP-16-politica-do-poleposition-em-6-linguas.md) | `todo` | política do Pole Position em pt/en/es/fr/it/de, traduzida do pt de origem; pré-condição: cláusula de prevalência do pt no app (D8 b1, `PREVALENCIA-PT-NOS-APPS-01`); o espelho pt fica em dia no WP-04. Texto legal, risco alto — prova o processo na política menor |
 | 6 | [WP-17 — A política de privacidade do TopoWalk existe no site em pt, en, es, fr, it, de e ru](wps/WP-17-politica-do-topowalk-em-7-linguas.md) | `todo` | política do TopoWalk em pt/en/es/fr/it/de/ru (5.842 palavras × 6 línguas além do pt); PR por língua. L, risco alto, depois do WP-16 · ⏳ aguarda WP-16 |
@@ -84,7 +84,7 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 | [WP-42](wps/WP-42-legal-lottoexpert-2-08-00.md) | Política e termos do LottoExpert no site são os da 2.08.00 | legal | M | alto | 🖥️ | WP-37 | ADR-001, ADR-004, ADR-007, ADR-010 | `done` |
 | [WP-43](wps/WP-43-landing-do-topowalk-na-4-6-1.md) | A landing do TopoWalk vende o que o app 4.6.1 vende, e só depois de a versão estar em produção | landing | M | medio | 🖥️ | — | ADR-007 | `done` |
 | [WP-44](wps/WP-44-legal-lottoexpert-2-09-00.md) | Política e termos do LottoExpert no site são os da 2.09.00 | legal | S | alto | 🖥️ | — | ADR-001, ADR-004, ADR-007, ADR-010 | `blocked` |
-| [WP-45](wps/WP-45-landing-lottoexpert-sem-preco-fixo.md) | A landing do LottoExpert não afirma um preço que a Play pode mudar | landing | S | medio | 🖥️ | — | ADR-007 | `todo` |
+| [WP-45](wps/WP-45-landing-lottoexpert-sem-preco-fixo.md) | A landing do LottoExpert não afirma um preço que a Play pode mudar | landing | S | medio | 🖥️ | — | ADR-007 | `blocked` |
 | [WP-46](wps/WP-46-lottoexpert-2-09-01.md) | Política e termos do LottoExpert no site são os da 2.09.01 | legal | S | alto | 🖥️ | — | ADR-001, ADR-004, ADR-007, ADR-010 | `blocked` |
 
 ## Bloqueios ativos
@@ -93,3 +93,4 @@ Próximo WP = o primeiro da trilha A cujas dependências estejam `done`. Reorden
 |---|---|---|
 | WP-44 | usuário: roteiro do navegador e `/release` (PR #101 já em `develop`) | 2027-01-01 |
 | WP-46 | usuário: roteiro do navegador, merge do PR e `/release` junto do WP-44 | 2027-01-01 |
+| WP-45 | usuário: roteiro do navegador e LottoExpert 2.09.01 em produção na Play, antes de mesclar o PR (que já inclui o WP-46) | 2027-01-01 |
