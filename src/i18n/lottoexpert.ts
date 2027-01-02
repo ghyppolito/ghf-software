@@ -28,7 +28,7 @@
 //   (LOTTO-ASO-DESATUALIZADO-2-07-01, no repositório do app). A origem é o código do app.
 // - `prova`: ASO:62 e LC:36; LC:47; ASO:63 e ASO:72.
 // - `planos`: LT `pricing_subtitle` + `plan_purchase_in_app`; o preço saiu: a frase do `lead` sobre ele e
-//   "Assinatura mensal/anual" derivam dos Termos §4 @v2.09.00; "Acesso completo…" é de ASO:68-69 e o
+//   "Assinatura mensal/anual" derivam dos Termos §4 @v2.09.01; "Acesso completo…" é de ASO:68-69 e o
 //   Vitalício, de ASO:70-72. Textos aprovados pelo usuário em 2027-01-01 (WP-45, D51); a nota de idade de TERMOS (pt:34,
 //   en:33); a tabela é a `price_*` de LT, com a coluna paga "Premium" (D38),
 //   com a linha do fechamento (8 modalidades) e a da Teimosinha (FC:43-44; TEIMOSINHA-FORA-DA-TABELA-01).

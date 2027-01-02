@@ -58,10 +58,10 @@ app); a tabela de comparação dos planos.
 1. **Pré-voo:** D51 decidida; senão, parar.
 2. **Parada: aprovação do usuário** do texto da opção escolhida, pt e en, caractere por caractere, antes do código.
    Registrar a resposta literal aqui.
-3. `site-dev` aplica. O comentário de origem passa a citar os Termos §4 @v2.09.00 e a aprovação do usuário.
+3. `site-dev` aplica. O comentário de origem passa a citar os Termos §4 @v2.09.01 e a aprovação do usuário.
    Em (b), saem os campos `preco` e `periodo`, que só `PlanosNiveis.astro` lê, e a função `sep`.
-4. `apps.ts`: `tag: 'v2.09.00'`, `atualizadoEm: '2026-12-31'`. A Home mostra essa data como a da última atualização,
-   então só vai ao ar com a 2.09.00 em produção, confirmada pelo usuário.
+4. `apps.ts`: `tag: 'v2.09.01'`, `atualizadoEm: '2027-01-01'`. A Home mostra essa data como a da última atualização,
+   então só vai ao ar com a 2.09.01 em produção, confirmada pelo usuário.
 5. `/verify`; auditoria em paralelo (`site-qa`, `site-seo-perf`, `site-ux`).
 
 **Texto proposto.** Derivado dos Termos §4 @v2.09.00. O inglês usa os termos que o WP-44 fixar na tradução dos Termos;
@@ -88,7 +88,7 @@ turo pronto ja vou criar o wp la".
 - As frases de `src/i18n/lottoexpert.ts` são as aprovadas, literais.
 - Em (a) e (b), `grep -cE "Menos de R|Under R|2,91|2\.91" dist/lottoexpert.html dist/en/lottoexpert.html` dá 0 nos dois.
 - Em (b), `grep -cE "7[,.]90|34[,.]90|69[,.]90"` nas mesmas páginas dá 0.
-- `npm run build && python3 tools/check_site.py` sai 0, sem o aviso "LottoExpert: tag v2.09.00". `npm run
+- `npm run build && python3 tools/check_site.py` sai 0, sem o aviso de tag do LottoExpert. `npm run
   test:landing`, html-validate e contrato byte a byte verdes.
 - Em (b), `npm run test:landing` passa com 64 casos: sai "niveis.periodo só no pt", que só testava o campo removido.
 - `git diff --stat` contra `develop` só toca os arquivos-alvo e `.claude/context/`.
@@ -97,7 +97,7 @@ turo pronto ja vou criar o wp la".
 cartões sem o valor grande não parecem vazios e se o Anual segue em destaque. Na Home, a data do LottoExpert. O
 usuário reporta.
 
-**Quando vai ao ar:** `/release` depois de a 2.09.00 estar em produção (passo 4) e **antes** da primeira troca de
+**Quando vai ao ar:** `/release` depois de a 2.09.01 estar em produção (passo 4) e **antes** da primeira troca de
 preço. A H100 do app já manda esperar a maioria atualizar para mudar o preço, então há folga. Não segura o
 WP-44, que vai antes.
 
@@ -135,3 +135,11 @@ comentários corrigidos; `site-seo-perf`: Lighthouse 100/100/100/100 em `/lottoe
 
 **Por que `blocked`:** restam só passos do usuário: o roteiro "Só no navegador", o `/release` do WP-44 e a 2.09.00 em produção na Play,
 tudo antes de mesclar. Push e PR ainda não autorizados.
+
+## Emenda (2027-01-01): a versão é a 2.09.01
+
+O app gerou a 2.09.01 (tag `v2.09.01`, `3a499cb`) antes de este WP ser enviado. `apps.ts` e o comentário de origem passam
+para ela; nenhum texto da landing muda, e nenhum contradiz os Termos novos. Onde o veredito e a execução acima dizem 2.09.00,
+vale 2.09.01. A branch foi rebaseada sobre a do WP-46, então o PR deste WP leva também os Termos e a Política. Push e PR
+autorizados pelo usuário: "pode montar a versao completa vou subir a versao atualizada agora". O merge espera a 2.09.01 em
+produção na Play.
